@@ -1,6 +1,6 @@
 # Analytics integration (GA4)
 
-Updated 2026-10-28. The filename is retained for existing links; Umami is no longer configured. `GA_MEASUREMENT_ID` enables the GA4 tag in the shared header. `window.bfTrack(name, props)` sends custom events to GA4 and also PostHog when present. Blocking analytics must never prevent site actions.
+Updated 2026-11-30. The filename is retained for existing links; Umami is no longer configured. `GA_MEASUREMENT_ID` enables the GA4 tag in the shared header. `window.bfTrack(name, props)` sends custom events to GA4 and also PostHog when present. Blocking analytics must never prevent site actions.
 
 ## Outcomes and supporting actions
 
@@ -61,6 +61,52 @@ For server-side traffic triage, `scripts/traffic-log-summary.py` reads nginx com
 - Guide scroll tracking includes the live `article.guide-article` markup.
   Late-loading analytics initializes immediately; a PostHog context failure
   cannot prevent the GA listeners from initializing.
+
+### Marking referral clicks as a key event
+
+`R2_referral_click` is the site's booking-intent outcome and should be a GA4
+key event so referral clicks appear in Advertising, Acquisition and landing-page
+reports next to `sign_up` and `generate_lead`. This is a manual GA admin change;
+it is not done by code and has not been applied yet unless this note says so.
+
+1. In GA property 543500092 open **Admin → Data display → Key events** and
+   choose **New key event**. Enter `R2_referral_click` exactly (event names are
+   case-sensitive). If the event already appears under **Admin → Data display →
+   Events**, toggling **Mark as key event** there is equivalent.
+2. Set the counting method to **Once per session**. Visitors often open several
+   tours in a row; per-session counting keeps one visit from inflating the
+   number. Use the event count (not key events) when you need raw click volume.
+3. Leave the default value empty. A click is not a booking and has no known
+   commission; revenue comes from the Viator import at
+   `/admin/referrals?tab=revenue`.
+4. Do not mark `R1_referral_impression` as a key event. It is a viewability
+   signal, not an outcome.
+5. Register event-scoped custom dimensions for the parameters the click sends
+   (`referral_campaign`, `provider`, `placement`, `page_type`, `page_slug`)
+   if they are not already registered, so key-event reports can be broken
+   down by placement and page.
+
+Key-event marking applies from the time it is saved; GA does not reclassify
+earlier events. Expect up to 24–48 hours before new key-event counts show in
+standard reports. Record the date it was enabled here when it is done so later
+comparisons account for the change.
+
+### Page attribution in Viator reports
+
+Manual Viator links (campaign target URL plus `pid`/`mcid`/`campaign`) send
+`campaign=<campaign-slug>__<page_type>-<page_slug>`, for example
+`viator-tours-san-juan__beach-condado-beach`, so Viator's Campaign report shows
+which page drove the visit or booking. Without page context the value is the
+bare campaign slug. The page part is lowercased and limited to letters, digits and hyphens;
+the whole value is capped at 100 characters. API-generated product
+URLs are still used byte-for-byte and keep the campaign value Viator assigned.
+The revenue import keeps each page row separate and attributes it to the
+campaign before `__`. Viator rows from before this change carry the bare slug.
+
+Legacy guide CTAs (`affiliateCTA()` in `inc/affiliate.php`) now report the
+canonical guide slug from the locale route table and the visitor's language,
+instead of an empty slug and a hardcoded `en`. Pass a fourth `$context` argument
+to override `page_type`, `page_slug`, `placement` or `locale`.
 
 Client GA events, server redirects, Viator visitors, gross bookings, and paid
 commission are different measures. Blockers, consent, repeated clicks, source

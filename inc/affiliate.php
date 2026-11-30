@@ -36,9 +36,47 @@ function affiliateCampaignSlugByLegacyKey(string $key): string
 }
 
 /**
- * Legacy CTA renderer that now routes through /go when a matching campaign exists.
+ * Best-effort page context for legacy guide templates, which predate click
+ * context. The slug is resolved from the locale route table so English and
+ * Spanish URLs of the same guide report under one canonical slug (the script
+ * name is unreliable behind routers); the locale comes from the request so
+ * Spanish visitors are no longer recorded as English.
  */
-function affiliateCTA(string $key, string $label, string $style = 'primary'): string
+function affiliateLegacyContext(): array
+{
+    $path = (string) (parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?? '/');
+
+    $script = '';
+    $pageSlug = '';
+    if (function_exists('resolvePublicScriptFromLocalizedPath')) {
+        $resolved = resolvePublicScriptFromLocalizedPath($path);
+        $script = (string) ($resolved['script'] ?? '');
+        $pageSlug = (string) ($resolved['query']['slug'] ?? '');
+    }
+    if ($pageSlug === '' && $script !== '' && !str_contains($script, 'router')) {
+        $pageSlug = basename($script, '.php');
+    }
+    if ($pageSlug === '') {
+        $pageSlug = basename(rtrim($path, '/'));
+    }
+    $pageSlug = trim(strtolower((string) preg_replace('/[^A-Za-z0-9_-]+/', '-', $pageSlug)), '-');
+
+    $locale = function_exists('getCurrentLanguage') ? getCurrentLanguage() : 'en';
+
+    return [
+        'page_type' => 'guide',
+        'page_slug' => $pageSlug,
+        'locale' => referralNormalizeLocale($locale),
+    ];
+}
+
+/**
+ * Legacy CTA renderer that now routes through /go when a matching campaign exists.
+ *
+ * $context may override page_type, page_slug, locale or placement; anything
+ * omitted is derived from the current request.
+ */
+function affiliateCTA(string $key, string $label, string $style = 'primary', array $context = []): string
 {
     $campaignSlug = affiliateCampaignSlugByLegacyKey($key);
     if ($campaignSlug !== '') {
@@ -47,12 +85,11 @@ function affiliateCTA(string $key, string $label, string $style = 'primary'): st
             return referralRenderCampaignCta(
                 $campaign,
                 $label,
-                [
-                    'page_type' => 'guide',
-                    'page_slug' => '',
-                    'placement' => 'legacy_affiliate',
-                    'locale' => 'en',
-                ],
+                array_merge(
+                    ['placement' => 'legacy_affiliate'],
+                    affiliateLegacyContext(),
+                    array_filter($context, static fn($value): bool => trim((string) $value) !== '')
+                ),
                 $style
             );
         }

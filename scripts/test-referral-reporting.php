@@ -40,6 +40,12 @@ try {
     referralImportCampaignCsv($id,$file);
     $conversions = query('SELECT * FROM referral_conversions WHERE provider_id=:id', [':id'=>$id]);
     reportCheck(count($conversions)===1 && (float)$conversions[0]['commission_value']===5.6, 'Individual conversions must remain separate and idempotent');
+    file_put_contents($file, "Campaign Name,Source Type,Unique Visitors,Bookings,Gross Booking Value (USD),Gross Commission (USD)\ntest-campaign__beach-condado-beach,links,3,1,40,3\ntest-campaign__guide-spring-break,links,2,0,0,0\n");
+    $paged = referralImportCampaignCsv($id,$file,['start'=>'2026-11-01','end'=>'2026-11-30']);
+    reportCheck($paged['summary']['upserted']===2 && $paged['summary']['errors']===0, 'Page-suffixed campaign values must import: ' . json_encode($paged['summary']));
+    $pagedRows = query('SELECT campaign_id, campaign_value FROM referral_campaign_reports WHERE provider_id=:id AND period_start="2026-11-01" ORDER BY campaign_value', [':id'=>$id]);
+    reportCheck(count($pagedRows)===2 && $pagedRows[0]['campaign_id']===$campaignId && $pagedRows[1]['campaign_id']===$campaignId, 'Page rows must attribute to the base campaign');
+    reportCheck($pagedRows[0]['campaign_value']==='test-campaign__beach-condado-beach', 'Page rows must keep the full campaign value');
     echo "Referral CSV format, periods, source types, currency and repeat-import checks passed.\n";
 } finally {
     execute('DELETE FROM referral_providers WHERE id=:id', [':id'=>$id]);
