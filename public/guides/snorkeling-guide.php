@@ -7,6 +7,7 @@ require_once APP_ROOT . '/components/seo-schemas.php';
 require_once APP_ROOT . '/inc/i18n.php';
 require_once APP_ROOT . '/inc/locale_routes.php';
 require_once APP_ROOT . '/inc/guide_i18n.php';
+require_once APP_ROOT . '/inc/tours.php';
 
 $lang = getCurrentLanguage();
 
@@ -92,6 +93,7 @@ include APP_ROOT . '/components/hero-guide.php';
 <?= $content['why'] ?? '' ?>
 <?= $content['equipment'] ?? '' ?>
 <?= $content['technique'] ?? '' ?>
+<?= renderGuideInlineTours('snorkeling-guide', ['viator-product-san-juan-turtle-snorkel'], $lang, ['section' => 'technique', 'label' => $lang === 'es' ? '¿Primera vez? Haz snorkel con un guía' : 'First time? Snorkel with a guide']) ?>
 <h2 id="top-spots" class="text-3xl font-bold text-gray-900 mt-12 mb-6"><?= h(__('guide_snorkeling.toc_top_spots')) ?></h2>
 <?php if (!empty($snorkel_beaches)): ?>
 <div class="space-y-4 mb-8">
@@ -103,6 +105,7 @@ include APP_ROOT . '/components/hero-guide.php';
 <?php $counter++; endforeach; ?>
 </div>
 <?php endif; ?>
+<?= renderGuideInlineTours('snorkeling-guide', ['viator-product-rincon-snorkel', 'viator-product-culebra-snorkel'], $lang, ['section' => 'top-spots', 'label' => $lang === 'es' ? 'Excursiones guiadas a los mejores arrecifes' : 'Guided snorkel trips to top reefs']) ?>
 <?= $content['marine_life'] ?? '' ?>
 <?= $content['safety'] ?? '' ?>
 <h2 id="faq" class="text-3xl font-bold text-gray-900 mt-12 mb-6"><?= h(__('guide_common.faq_heading')) ?></h2>

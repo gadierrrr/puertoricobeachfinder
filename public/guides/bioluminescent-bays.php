@@ -7,6 +7,7 @@ require_once APP_ROOT . '/components/seo-schemas.php';
 require_once APP_ROOT . '/inc/i18n.php';
 require_once APP_ROOT . '/inc/locale_routes.php';
 require_once APP_ROOT . '/inc/guide_i18n.php';
+require_once APP_ROOT . '/inc/tours.php';
 
 $lang = getCurrentLanguage();
 
@@ -70,8 +71,11 @@ include APP_ROOT . '/components/hero-guide.php';
 <?= $content['intro'] ?? '' ?>
 <?= $content['overview'] ?? '' ?>
 <?= $content['mosquito_bay'] ?? '' ?>
+<?= renderGuideInlineTours('bioluminescent-bays', ['viator-product-vieques-biobay-kayak'], $lang, ['section' => 'mosquito-bay', 'label' => $lang === 'es' ? 'Reserva un tour en kayak en Mosquito Bay' : 'Book a Mosquito Bay kayak tour']) ?>
 <?= $content['laguna_grande'] ?? '' ?>
+<?= renderGuideInlineTours('bioluminescent-bays', ['viator-tours-fajardo'], $lang, ['section' => 'laguna-grande', 'label' => $lang === 'es' ? 'Tours a Laguna Grande desde Fajardo' : 'Laguna Grande tours from Fajardo']) ?>
 <?= $content['la_parguera'] ?? '' ?>
+<?= renderGuideInlineTours('bioluminescent-bays', ['viator-product-la-parguera-biobay'], $lang, ['section' => 'la-parguera', 'label' => $lang === 'es' ? 'Reserva un tour nocturno en La Parguera' : 'Book a La Parguera night boat tour']) ?>
 <?= $content['comparison'] ?? '' ?>
 <?= $content['tips'] ?? '' ?>
 <h2 id="faq" class="text-3xl font-bold text-gray-900 mt-12 mb-6"><?= h(__('guide_common.faq_heading')) ?></h2>

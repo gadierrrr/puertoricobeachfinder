@@ -736,6 +736,14 @@ function toursPlacementsForGuide(string $guideSlug): array
 function renderGuideToursSection(string $guideSlug, string $lang, array $opts = []): string
 {
     $placements = toursPlacementsForGuide($guideSlug);
+    // Cards already placed inline within the guide body don't repeat here.
+    $inline = toursGuideInlineRendered($guideSlug);
+    if ($inline !== []) {
+        $placements = array_values(array_filter(
+            $placements,
+            static fn(array $campaign): bool => !in_array((string) ($campaign['slug'] ?? ''), $inline, true)
+        ));
+    }
     if ($placements === []) {
         return '';
     }
@@ -788,4 +796,114 @@ function renderGuideToursSection(string $guideSlug, string $lang, array $opts = 
         . '<div class="space-y-3">' . $cards . '</div>'
         . '<p class="text-xs text-gray-500 italic mt-3">' . h($disclosure) . '</p>'
         . '</section>';
+}
+
+/**
+ * Campaign slugs already rendered inline on a guide page during this request,
+ * so the bottom renderGuideToursSection() can skip them instead of repeating
+ * the same card. Pass $add to record more slugs.
+ */
+function toursGuideInlineRendered(string $guideSlug, array $add = []): array
+{
+    static $rendered = [];
+    foreach ($add as $slug) {
+        $rendered[$guideSlug][(string) $slug] = true;
+    }
+    return array_keys($rendered[$guideSlug] ?? []);
+}
+
+/**
+ * Inline tour block placed inside a guide section (e.g. right after the
+ * Mosquito Bay write-up), so booking sits next to the content that creates
+ * the intent instead of only at the end of the page.
+ *
+ * $campaignSlugs must be active guide_tour_placements for $guideSlug; others
+ * are ignored, so admins can still switch a card off from the placements
+ * table. Renders nothing when none of the requested campaigns are active.
+ *
+ * $opts: label (small heading above the cards), section (anchor id of the
+ *        guide section, emitted as data-guide-section for QA/analytics).
+ *
+ * Clicks report placement=guide_inline so inline and end-of-page
+ * (guide_tours) performance can be compared.
+ */
+function renderGuideInlineTours(string $guideSlug, array $campaignSlugs, string $lang, array $opts = []): string
+{
+    $wanted = array_values(array_unique(array_map('strval', $campaignSlugs)));
+    if ($wanted === []) {
+        return '';
+    }
+
+    $bySlug = [];
+    foreach (toursPlacementsForGuide($guideSlug) as $campaign) {
+        $bySlug[(string) ($campaign['slug'] ?? '')] = $campaign;
+    }
+    $alreadyInline = toursGuideInlineRendered($guideSlug);
+    $campaigns = [];
+    foreach ($wanted as $slug) {
+        if (isset($bySlug[$slug]) && !in_array($slug, $alreadyInline, true)) {
+            $campaigns[] = $bySlug[$slug];
+        }
+    }
+    if ($campaigns === []) {
+        return '';
+    }
+
+    $isEs = $lang === 'es';
+    $section = trim((string) ($opts['section'] ?? ''));
+    $context = [
+        'page_type' => 'guide',
+        'page_slug' => $guideSlug,
+        'placement' => 'guide_inline',
+        'locale' => $isEs ? 'es' : 'en',
+    ];
+
+    $cards = '';
+    $position = 0;
+    $renderedSlugs = [];
+    foreach ($campaigns as $campaign) {
+        $isProduct = ($campaign['link_type'] ?? '') === 'tour_product';
+        if ($isProduct) {
+            $meta = toursCuratedOfferMeta((string) $campaign['slug'], $lang);
+            if ($meta === []) {
+                continue;
+            }
+            $meta += ['kind' => 'product'];
+            $matchType = 'curated_guide';
+        } else {
+            [$title, $desc] = toursCardCopy((string) $campaign['slug'], $lang);
+            if ($title === '') {
+                continue;
+            }
+            $meta = ['kind' => 'browse', 'title' => $title, 'description' => $desc];
+            $matchType = 'regional_browse';
+        }
+        $position++;
+        $cards .= toursRenderCard($campaign, $meta, [
+            'lang' => $lang,
+            'variant' => 'classic',
+            'position' => $position,
+            'match_type' => $matchType,
+            'context' => $context,
+        ]);
+        $renderedSlugs[] = (string) $campaign['slug'];
+    }
+    if ($cards === '') {
+        return '';
+    }
+    toursGuideInlineRendered($guideSlug, $renderedSlugs);
+
+    $label = trim((string) ($opts['label'] ?? ''));
+    if ($label === '') {
+        $label = $isEs ? 'Reserva un tour' : 'Book a tour';
+    }
+    $disclosure = referralDisclosureText($isEs ? 'es' : 'en', $campaigns[0]);
+
+    return '<aside class="guide-inline-tours my-8 rounded-xl bg-slate-50 p-4"'
+        . ($section !== '' ? ' data-guide-section="' . h($section) . '"' : '')
+        . ' aria-label="' . h($label) . '">'
+        . '<p class="text-xs font-bold uppercase tracking-wide text-teal-700 mb-3">' . h($label) . '</p>'
+        . '<div class="space-y-3">' . $cards . '</div>'
+        . '<p class="text-xs text-gray-500 italic mt-3">' . h($disclosure) . '</p>'
+        . '</aside>';
 }
