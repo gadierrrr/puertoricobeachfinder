@@ -135,7 +135,9 @@ for (const [requestPath, allowed] of [
   ['/admin/beaches', false], ['/api/admin/beaches.php', false],
   ['/api/reviews/list.php', false], ['/inc/helpers.php', false],
   ['/beach.php?slug=flamenco-beach', false], ['/best-beaches.php', false],
-  ['/go?c=viator&url=example', false], ['/ad-out?id=1', false], ['/local-out?id=1', false],
+  // /go must stay crawlable so Google can see its redirect and noindex header.
+  ['/go/viator-san-juan-snorkel', true], ['/go?c=viator&page_type=beach&page_slug=x', true],
+  ['/ad-out?id=1', false], ['/local-out?id=1', false],
   ['/api/beaches.php', true], ['/api/beaches.php?page=2', true],
 ]) expect(rules, requestPath, allowed);
 

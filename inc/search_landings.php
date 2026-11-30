@@ -10,12 +10,12 @@ function searchLandingCopy(?string $path = null, ?string $lang = null): ?array
     $path = localizePath($path, 'en');
     $copy = [
         '/beaches-near-san-juan' => [
-            'en' => ['San Juan Beaches: Compare Locations, Parking & Maps', 'Compare beaches around San Juan, Puerto Rico. Explore the map, check listed amenities and open directions to the beach that fits your plans.', 'Choosing a beach around San Juan', 'Use this list for a trip based in San Juan. Check the map for the actual beach entrance and compare the facilities on each beach page. Distances are geographic estimates, not driving times.'],
-            'es' => ['Playas cerca de San Juan: mapa, acceso y estacionamiento', 'Compara playas cerca de San Juan, Puerto Rico. Consulta el mapa, las facilidades registradas y cómo llegar a cada entrada antes de salir.', 'Escoge una playa cerca de San Juan', 'Esta lista parte de San Juan. Busca la entrada de cada playa en el mapa y compara las facilidades en su ficha. Las distancias son estimados geográficos, no tiempos de viaje.'],
+            'en' => ['Beaches Near San Juan, PR: Condado, Isla Verde & More Compared', 'Compare beaches near San Juan by area: Condado, Isla Verde, Ocean Park and Escambrón by Old San Juan. See swimming notes, facilities, maps and how to get there.', 'Choosing a beach around San Juan', 'Use this list for a trip based in San Juan. Check the map for the actual beach entrance and compare the facilities on each beach page. Distances are geographic estimates, not driving times.'],
+            'es' => ['Playas cerca de San Juan: Condado, Isla Verde, Escambrón y más', 'Compara las playas de San Juan por zona: Condado, Isla Verde, Ocean Park y El Escambrón junto al Viejo San Juan. Notas para nadar, facilidades, mapa y cómo llegar.', 'Escoge una playa cerca de San Juan', 'Esta lista parte de San Juan. Busca la entrada de cada playa en el mapa y compara las facilidades en su ficha. Las distancias son estimados geográficos, no tiempos de viaje.'],
         ],
         '/beaches-near-san-juan-airport' => [
-            'en' => ['Beaches Near San Juan Airport (SJU): Map & Visit Planning', 'Compare beaches near SJU airport, including the Isla Verde area. Find beach directions and plan transport, luggage and your return before leaving the airport.', 'A beach visit before or after your flight', 'Start with the Isla Verde and Carolina area on the map. Before leaving SJU, confirm your airline’s check-in requirements, luggage arrangements and a return ride. A short distance alone does not make a layover long enough for a beach visit.'],
-            'es' => ['Playas cerca del aeropuerto de San Juan (SJU): mapa y acceso', 'Compara playas cerca del aeropuerto SJU, incluyendo Isla Verde. Consulta cómo llegar y organiza transporte, equipaje y regreso antes de salir del aeropuerto.', 'Una visita a la playa antes o después de tu vuelo', 'Empieza por el área de Isla Verde y Carolina en el mapa. Antes de salir de SJU, confirma los requisitos de tu aerolínea, qué harás con el equipaje y el transporte de regreso. Una distancia corta no garantiza que tu escala sea suficiente.'],
+            'en' => ['Beaches Near San Juan Airport (SJU): Isla Verde & Carolina', 'The closest beaches to SJU are in Isla Verde and Carolina. Compare beach entrances and facilities, and plan luggage, transport and your return before your flight.', 'A beach visit before or after your flight', 'Start with the Isla Verde and Carolina area on the map. Before leaving SJU, confirm your airline’s check-in requirements, luggage arrangements and a return ride. A short distance alone does not make a layover long enough for a beach visit.'],
+            'es' => ['Playas cerca del aeropuerto de San Juan (SJU): Isla Verde y Carolina', 'Las playas más cercanas a SJU están en Isla Verde y Carolina. Compara entradas y facilidades, y organiza equipaje, transporte y regreso antes de tu vuelo.', 'Una visita a la playa antes o después de tu vuelo', 'Empieza por el área de Isla Verde y Carolina en el mapa. Antes de salir de SJU, confirma los requisitos de tu aerolínea, qué harás con el equipaje y el transporte de regreso. Una distancia corta no garantiza que tu escala sea suficiente.'],
         ],
         '/hidden-beaches-puerto-rico' => [
             'en' => ['Hidden Beaches in Puerto Rico: Access, Maps & Facilities', 'Find less-visited beaches in Puerto Rico. Compare access routes, listed amenities and locations before choosing a secluded beach for your trip.', 'Plan the access, not just the photo', 'Open a beach’s details before choosing a secluded spot. Check whether access is by road, trail or boat, and confirm the facilities you need. Save a second option nearby in case access or conditions change.'],
@@ -34,8 +34,8 @@ function searchLandingCopy(?string $path = null, ?string $lang = null): ?array
             'es' => ['Balneario de Dorado: estacionamiento, facilidades y acceso', 'Planifica tu visita al Balneario de Dorado. Consulta fotos, estacionamiento, facilidades registradas y cómo llegar a la entrada de la playa.', 'Antes de visitar el Balneario de Dorado', 'Usa la entrada indicada en cómo llegar y consulta el estacionamiento y las facilidades más abajo. Confirma el horario, las tarifas y los servicios antes de hacer un viaje especial; pueden cambiar.'],
         ],
         '/beach/playa-de-luquillo' => [
-            'en' => ['Luquillo Beach, Puerto Rico: Parking, Access & Visit Guide', 'Planning a visit to Luquillo Beach? See photos, parking and access details, beach directions, and what to confirm about opening hours before you go.', 'Luquillo Beach hours and access', 'Check which access point you plan to use: opening hours and services at a managed beach facility may differ from the surrounding shoreline. This page does not provide a verified live opening schedule. Confirm hours and parking charges before you travel.'],
-            'es' => ['Playa de Luquillo: estacionamiento, acceso y visita', 'Planifica tu visita a la playa de Luquillo con fotos, estacionamiento, cómo llegar y lo que debes confirmar sobre horarios antes de salir.', 'Horario y acceso a la playa de Luquillo', 'Identifica la entrada que vas a usar: el horario y los servicios de un balneario pueden ser distintos a los de la costa alrededor. Esta página no ofrece un horario en vivo verificado. Confirma el horario y el costo del estacionamiento antes de viajar.'],
+            'en' => ['Luquillo Beach, Puerto Rico: Which Beach to Visit, Parking & Map', '“Luquillo Beach” can mean the public balneario or the wider shoreline. Compare nearby Luquillo beaches, then check parking, facilities and directions before you go.', 'Which Luquillo beach are you heading to?', '“Luquillo Beach” is used both for the public balneario (Balneario La Monserrate) and for the wider Luquillo shoreline. Decide which entrance you are driving to: a managed balneario has its own hours, parking and services, which may differ from the surrounding shore. This page does not provide a verified live opening schedule, so confirm hours and parking charges before you travel.'],
+            'es' => ['Playa de Luquillo: cuál playa visitar, estacionamiento y mapa', '“Playa de Luquillo” puede ser el balneario público o la costa alrededor. Compara las playas cercanas de Luquillo y revisa estacionamiento, facilidades y cómo llegar.', '¿A cuál playa de Luquillo vas?', '“Playa de Luquillo” se usa tanto para el balneario público (Balneario La Monserrate) como para la costa de Luquillo en general. Decide a qué entrada vas: un balneario administrado tiene su propio horario, estacionamiento y servicios, que pueden ser distintos a los de la costa alrededor. Esta página no ofrece un horario en vivo verificado; confirma el horario y el costo del estacionamiento antes de viajar.'],
         ],
         '/guides/beach-safety-tips' => [
             'en' => ['Puerto Rico Beach Safety: Rip Currents, Flags & Jellyfish', 'Plan for beach hazards in Puerto Rico: rip currents, warning flags, jellyfish and changing conditions. Check current local advisories before entering the water.'],
@@ -46,7 +46,29 @@ function searchLandingCopy(?string $path = null, ?string $lang = null): ?array
             'es' => ['Cuándo visitar las playas de Puerto Rico: clima y temporadas', 'Compara las temporadas para visitar playas de Puerto Rico. Planifica según el clima, la afluencia y las condiciones del mar; revisa el pronóstico antes de salir.'],
         ],
     ];
+    // Nearby beach records to compare from the visit planner. Candidate slugs
+    // cover production and seed data; only published records are linked (see
+    // inc/beach_links.php). Records under location review are left out.
+    $related = [
+        '/beach/playa-de-luquillo' => [
+            'heading' => ['en' => 'Other Luquillo beaches to compare', 'es' => 'Otras playas de Luquillo para comparar'],
+            'beaches' => [
+                'monserrate' => ['balneario-la-monserrate-luquillo', 'luquillo-beach', 'balneario-la-monserrate-luquillo-luquillo-18383-65723'],
+                'la_pared' => ['la-pared-beach', 'la-pared', 'la-pared-luquillo-luquillo-18376-65716'],
+                'playa_azul' => ['playa-azul', 'playa-azul-luquillo', 'playa-azul-luquillo-luquillo-18371-65713'],
+                'fortuna' => ['playa-fortuna', 'playa-fortuna-luquillo-west-luquillo-18383-65734'],
+            ],
+        ],
+    ];
     if (!isset($copy[$path][$lang])) return null;
     $entry = $copy[$path][$lang];
-    return ['title'=>$entry[0], 'description'=>$entry[1], 'heading'=>$entry[2] ?? '', 'intro'=>$entry[3] ?? '', 'path'=>$path];
+    return [
+        'title' => $entry[0],
+        'description' => $entry[1],
+        'heading' => $entry[2] ?? '',
+        'intro' => $entry[3] ?? '',
+        'path' => $path,
+        'related_heading' => $related[$path]['heading'][$lang] ?? '',
+        'related_beaches' => $related[$path]['beaches'] ?? [],
+    ];
 }
