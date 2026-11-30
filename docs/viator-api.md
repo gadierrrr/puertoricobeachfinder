@@ -120,7 +120,9 @@ to `blocked`; rebuilds preserve blocked rows and never resurface them.
 - API `productUrl` values are stored and used exactly as returned by Viator.
 - `/go` resolution order for Viator product clicks: campaign-scoped link
   (`viator_product_links`) → product-level URL (`viator_products.product_url`)
-  → manual campaign URL + `pid`/`mcid`/`campaign` params. The local click ID
+  → manual campaign URL + `pid`/`mcid`/`campaign` params (`campaign` is
+  `<campaign-slug>__<page_type>-<page_slug>` when page context exists; see
+  `docs/analytics-umami.md`). The local click ID
   is never appended to API-generated URLs.
 - Viewport impressions land in `referral_impressions` with `match_type`
   (`curated_beach`, `curated_guide`, `auto_product`, `regional_browse`) and

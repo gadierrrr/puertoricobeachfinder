@@ -391,26 +391,70 @@ function referralLogClick(array $campaign, array $context = [], ?string $clickId
     return $clickId;
 }
 
+/** Separates our campaign slug from the page suffix in Viator's campaign value. */
+const REFERRAL_CAMPAIGN_PAGE_SEPARATOR = '__';
+
+/** Viator caps the campaign value; stay well inside it. */
+const REFERRAL_CAMPAIGN_VALUE_MAX = 100;
+
+/**
+ * Builds the Viator `campaign` value: `<campaign-slug>__<page_type>-<page_slug>`.
+ * The page suffix lets Viator's Campaign report show which page drove a
+ * booking. Falls back to the bare slug when there is no page context.
+ */
+function referralCampaignValue(string $campaignSlug, array $context = []): string
+{
+    $campaignSlug = trim($campaignSlug);
+    $clean = static fn(string $value): string => trim(
+        strtolower((string) preg_replace('/[^A-Za-z0-9-]+/', '-', $value)),
+        '-'
+    );
+
+    $page = implode('-', array_filter([
+        $clean((string) ($context['page_type'] ?? '')),
+        $clean((string) ($context['page_slug'] ?? '')),
+    ], static fn(string $part): bool => $part !== ''));
+
+    if ($campaignSlug === '' || $page === '') {
+        return $campaignSlug;
+    }
+
+    $value = $campaignSlug . REFERRAL_CAMPAIGN_PAGE_SEPARATOR . $page;
+    if (strlen($value) > REFERRAL_CAMPAIGN_VALUE_MAX) {
+        $value = rtrim(substr($value, 0, REFERRAL_CAMPAIGN_VALUE_MAX), '-_');
+    }
+    return $value;
+}
+
+/** Recovers our campaign slug from a Viator campaign value built above. */
+function referralCampaignSlugFromValue(string $value): string
+{
+    $value = trim($value);
+    $pos = strpos($value, REFERRAL_CAMPAIGN_PAGE_SEPARATOR);
+    return $pos === false ? $value : substr($value, 0, $pos);
+}
+
 /**
  * Provider-level tracking params appended at redirect time (never stored on
  * campaigns). Viator attribution activates when VIATOR_PID is set in .env —
  * until then links resolve fine, just unattributed. mcid 42383 + medium=link
  * is Viator's standard identifier for text-link affiliate traffic.
  */
-function referralProviderTrackingParams(array $campaign): array
+function referralProviderTrackingParams(array $campaign, array $context = []): array
 {
     $providerSlug = strtolower(trim((string) ($campaign['provider_slug'] ?? '')));
 
     if ($providerSlug === 'viator') {
         $pid = trim((string) env('VIATOR_PID', ''));
         if ($pid !== '') {
-            // campaign = our campaign slug so Viator's Performance reports
-            // break down by placement (viator-tours-san-juan, etc.).
+            // campaign = our campaign slug plus the originating page, so
+            // Viator's Performance reports break down by placement and page
+            // (viator-tours-san-juan__beach-condado-beach, etc.).
             return [
                 'pid' => $pid,
                 'mcid' => '42383',
                 'medium' => 'link',
-                'campaign' => (string) ($campaign['slug'] ?? ''),
+                'campaign' => referralCampaignValue((string) ($campaign['slug'] ?? ''), $context),
             ];
         }
     }
@@ -461,7 +505,7 @@ function referralResolveRedirect(string $campaignSlug, array $context = []): arr
 
     if ($target === '') {
         $target = referralBuildTargetUrl($campaign, array_merge(
-            referralProviderTrackingParams($campaign),
+            referralProviderTrackingParams($campaign, $context),
             $clickId !== '' ? ['bf_click_id' => $clickId] : []
         ));
     }

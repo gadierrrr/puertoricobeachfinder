@@ -40,6 +40,32 @@ try {
     $result = referralResolveRedirect($campaign['slug'], ['product_code'=>'99999P1','locale'=>'en']);
     trackingCheck($result['ok'] && $result['target_url']===$exactUrl && $result['attribution_mode']==='api_product_url', 'API attribution URL must remain byte-for-byte intact: ' . json_encode($result));
     trackingCheck($count()===$before+2, 'API redirect must write exactly one local click');
+
+    // Viator campaign value carries the originating page and round-trips to the slug.
+    trackingCheck(referralCampaignValue('viator-tours-san-juan') === 'viator-tours-san-juan', 'No page context must keep the bare slug');
+    $paged = referralCampaignValue('viator-tours-san-juan', ['page_type'=>'beach','page_slug'=>'Condado Beach!']);
+    trackingCheck($paged === 'viator-tours-san-juan__beach-condado-beach', 'Page context must be appended and sanitized: ' . $paged);
+    trackingCheck(referralCampaignSlugFromValue($paged) === 'viator-tours-san-juan', 'Campaign slug must be recoverable from the paged value');
+    $long = referralCampaignValue('viator-tours-san-juan', ['page_type'=>'guide','page_slug'=>str_repeat('x', 200)]);
+    trackingCheck(strlen($long) <= 100 && referralCampaignSlugFromValue($long) === 'viator-tours-san-juan', 'Long page context must be capped');
+    $savedEnv = $_ENV;
+    $_ENV['VIATOR_PID'] = 'test-pid';
+    $params = referralProviderTrackingParams(['provider_slug'=>'viator','slug'=>'viator-tours-san-juan'], ['page_type'=>'guide','page_slug'=>'bioluminescent-bays']);
+    trackingCheck(($params['campaign'] ?? '') === 'viator-tours-san-juan__guide-bioluminescent-bays', 'Viator link must carry the page in campaign: ' . json_encode($params));
+    $_ENV = $savedEnv;
+
+    // Legacy affiliateCTA must report the real page and language.
+    require_once APP_ROOT . '/inc/i18n.php';
+    require_once APP_ROOT . '/inc/affiliate.php';
+    $savedServer = $_SERVER;
+    $_SERVER['REQUEST_URI'] = '/es/guias/playas-spring-break-puerto-rico';
+    $legacy = affiliateLegacyContext();
+    $_SERVER['REQUEST_URI'] = '/guides/spring-break-beaches-puerto-rico?utm_source=x';
+    $legacyEn = affiliateLegacyContext();
+    $_SERVER = $savedServer;
+    trackingCheck($legacy['page_slug'] === 'spring-break-beaches-puerto-rico' && $legacyEn['page_slug'] === 'spring-break-beaches-puerto-rico', 'Legacy CTA must use one canonical guide slug: ' . json_encode([$legacy, $legacyEn]));
+    trackingCheck($legacy['page_type'] === 'guide', 'Legacy CTA must report a guide page');
+    trackingCheck($legacy['locale'] === 'es' && $legacyEn['locale'] === 'en', 'Legacy CTA must report the request language: ' . json_encode([$legacy, $legacyEn]));
     echo "Referral request filtering checks passed.\n";
 } finally {
     $db->exec('ROLLBACK');

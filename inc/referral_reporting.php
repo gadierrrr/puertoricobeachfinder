@@ -8,6 +8,7 @@ define('REFERRAL_REPORTING_INCLUDED', true);
 
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';
+require_once __DIR__ . '/referrals.php';
 
 function referralReportNormalizeHeader(string $header): string
 {
@@ -153,9 +154,13 @@ function referralImportCampaignCsv(string $providerId, string $filePath, array $
             }
 
             $campaignValue = referralReportCampaign(referralReportCell($row, $map, $campaignAliases));
-            $campaign = $campaignValue !== '' ? queryOne(
+            // Viator campaign values may carry a page suffix
+            // (`slug__page_type-page_slug`). Keep the full value so per-page
+            // rows stay distinct, but attribute them to the base campaign.
+            $campaignSlug = referralCampaignSlugFromValue($campaignValue);
+            $campaign = $campaignSlug !== '' ? queryOne(
                 'SELECT id, slug FROM referral_campaigns WHERE provider_id = :provider_id AND slug = :slug LIMIT 1',
-                [':provider_id' => $providerId, ':slug' => $campaignValue]
+                [':provider_id' => $providerId, ':slug' => $campaignSlug]
             ) : null;
             $campaignId = trim((string) ($campaign['id'] ?? ''));
 
