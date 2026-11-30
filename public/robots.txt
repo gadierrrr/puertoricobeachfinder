@@ -44,10 +44,13 @@ Disallow: /onboarding.php
 Disallow: /terms.php
 Disallow: /privacy.php
 Disallow: /profile.php
-Disallow: /go
 Disallow: /ad-out
 Disallow: /local-out
 Disallow: /guides/cms-router.php
+# /go outbound tracking links are deliberately crawlable: Google indexed
+# hundreds of them while blocked here because it could not see that they are
+# 302 redirects with X-Robots-Tag: noindex. Bot requests are excluded from the
+# referral click ledger (see referralResolveRedirect in inc/referrals.php).
 
 # Keep the beach-list API available when crawlers render the directory.
 # The query exception also wins over the public-page facet rules below.

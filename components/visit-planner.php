@@ -3,6 +3,14 @@ require_once APP_ROOT . '/inc/search_landings.php';
 $visitCopy = searchLandingCopy();
 if (!$visitCopy || $visitCopy['intro'] === '') return;
 $visitEs = getCurrentLanguage() === 'es';
+$visitRelated = [];
+if (!empty($visitCopy['related_beaches'])) {
+    require_once APP_ROOT . '/inc/beach_links.php';
+    $visitRelated = resolvePublishedBeachLinks($visitCopy['related_beaches'], getCurrentLanguage());
+    // Never link a page to itself.
+    $visitSelf = basename((string) $visitCopy['path']);
+    $visitRelated = array_filter($visitRelated, fn($b) => $b['slug'] !== $visitSelf);
+}
 ?>
 <section class="visit-planner" aria-labelledby="visit-planner-title">
     <h2 id="visit-planner-title"><?= h($visitCopy['heading']) ?></h2>
@@ -12,4 +20,12 @@ $visitEs = getCurrentLanguage() === 'es';
         <a href="<?= h(localizePath('/beaches/with-parking', getCurrentLanguage())) ?>" data-bf-track="planner"><?= h($visitEs ? 'Playas con estacionamiento' : 'Beaches with parking') ?></a>
         <a href="<?= h(localizePath('/guides/beach-safety-tips', getCurrentLanguage())) ?>" data-bf-track="planner"><?= h($visitEs ? 'Condiciones y seguridad' : 'Conditions and safety') ?></a>
     </nav>
+    <?php if ($visitRelated): ?>
+    <h3 class="visit-planner__subhead"><?= h($visitCopy['related_heading']) ?></h3>
+    <nav aria-label="<?= h($visitCopy['related_heading']) ?>">
+        <?php foreach ($visitRelated as $relatedBeach): ?>
+        <a href="<?= h($relatedBeach['url']) ?>" data-bf-track="planner"><?= h($relatedBeach['name']) ?></a>
+        <?php endforeach; ?>
+    </nav>
+    <?php endif; ?>
 </section>

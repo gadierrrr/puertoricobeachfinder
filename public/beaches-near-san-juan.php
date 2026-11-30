@@ -17,8 +17,12 @@ require_once APP_ROOT . '/components/seo-schemas.php';
 $lang = getCurrentLanguage();
 
 // Page metadata
-$pageTitle = __('pages.beaches_near_san_juan.title');
-$pageDescription = __('pages.beaches_near_san_juan.description');
+// The header applies the same title/description from inc/search_landings.php;
+// using them here keeps the structured data consistent with the snippet.
+require_once APP_ROOT . '/inc/search_landings.php';
+$searchCopy = searchLandingCopy('/beaches-near-san-juan', $lang);
+$pageTitle = $searchCopy['title'] ?? __('pages.beaches_near_san_juan.title');
+$pageDescription = $searchCopy['description'] ?? __('pages.beaches_near_san_juan.description');
 $canonicalUrl = absoluteUrl('/beaches-near-san-juan');
 
 $collectionKey = 'beaches-near-san-juan';
@@ -40,7 +44,8 @@ $extraHead = articleSchema(
     $pageDescription,
     '/beaches-near-san-juan',
     $sanJuanBeaches[0]['cover_image'] ?? null,
-    '2026-01-01'
+    '2026-01-01',
+    '2026-11-30'
 );
 $extraHead .= collectionPageSchema($pageTitle, $pageDescription, $sanJuanBeaches);
 $extraHead .= websiteSchema();
@@ -86,6 +91,8 @@ include APP_ROOT . '/components/header.php';
             <span class="text-warm-300">|</span>
             <a href="#neighborhoods" class="text-ocean-500 hover:underline"><?= h(__('pages.beaches_near_san_juan.jump_neighborhoods')) ?></a>
             <span class="text-warm-300">|</span>
+            <a href="#swimming" class="text-ocean-500 hover:underline"><?= h(__('pages.beaches_near_san_juan.jump_swimming')) ?></a>
+            <span class="text-warm-300">|</span>
             <a href="#getting-there" class="text-ocean-500 hover:underline"><?= h(__('pages.beaches_near_san_juan.jump_getting_there')) ?></a>
             <span class="text-warm-300">|</span>
             <a href="#faq" class="text-ocean-500 hover:underline"><?= h(__('pages.beaches_near_san_juan.jump_faq')) ?></a>
@@ -107,52 +114,79 @@ include APP_ROOT . '/components/header.php';
 </section>
 
 <!-- By Neighborhood -->
+<?php
+require_once APP_ROOT . '/inc/beach_links.php';
+// Candidate slugs cover production and seed data; only published records link.
+$sanJuanAreas = [
+    'puerta_de_tierra' => [
+        'escambron' => ['balneario-el-escambron', 'balneario-escambron', 'escambron-beach', 'balneario-del-escambr-n'],
+    ],
+    'condado' => [
+        'condado' => ['condado-beach', 'condado-beach-oceanfront-san-juan-18455-6608'],
+        'playita_condado' => ['playita-del-condado', 'playita-del-condado-san-juan-18458-66088'],
+    ],
+    'ocean_park' => [
+        'ocean_park' => ['ocean-park-beach', 'ocean-park-beach-san-juan-18452-6606'],
+        'ultimo_trolley' => ['ultimo-trolley', 'ultimo-trolley-beach', 'playa-ultimo-trolley'],
+    ],
+    'isla_verde' => [
+        'isla_verde' => ['isla-verde-beach'],
+        'carolina' => ['balneario-de-carolina', 'balneario-isla-verde', 'balneario-de-carolina-carolina-18442-65997'],
+        'pine_grove' => ['pine-grove-beach', 'isla-verde-pine-grove-carolina-18441-66017'],
+    ],
+];
+$sanJuanAreaCandidates = [];
+foreach ($sanJuanAreas as $area => $beaches) {
+    foreach ($beaches as $key => $slugs) {
+        $sanJuanAreaCandidates[$area . ':' . $key] = $slugs;
+    }
+}
+$sanJuanAreaLinks = resolvePublishedBeachLinks($sanJuanAreaCandidates, $lang);
+?>
 <section id="neighborhoods" class="py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl md:text-3xl font-bold text-warm-900 mb-8 text-center">
+        <h2 class="text-2xl md:text-3xl font-bold text-warm-900 mb-4 text-center">
             <?= h(__('pages.beaches_near_san_juan.neighborhoods_title')) ?>
         </h2>
+        <p class="text-warm-700 text-center max-w-3xl mx-auto mb-8"><?= h(__('pages.beaches_near_san_juan.neighborhoods_intro')) ?></p>
 
         <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <?php foreach (array_keys($sanJuanAreas) as $area):
+                $areaLinks = [];
+                foreach (array_keys($sanJuanAreas[$area]) as $key) {
+                    if (isset($sanJuanAreaLinks[$area . ':' . $key])) {
+                        $areaLinks[] = $sanJuanAreaLinks[$area . ':' . $key];
+                    }
+                }
+            ?>
             <div class="bg-white border border-warm-200 rounded-xl p-6 shadow-card">
-                <h3 class="text-lg font-bold text-warm-900 mb-3"><?= h(__('pages.beaches_near_san_juan.neighborhood_condado_title')) ?></h3>
-                <p class="text-warm-500 text-sm mb-3"><?= h(__('pages.beaches_near_san_juan.neighborhood_condado_desc')) ?></p>
-                <ul class="text-sm text-warm-700 space-y-1">
-                    <li><?= h(__('pages.beaches_near_san_juan.neighborhood_condado_1')) ?></li>
-                    <li><?= h(__('pages.beaches_near_san_juan.neighborhood_condado_2')) ?></li>
-                    <li><?= h(__('pages.beaches_near_san_juan.neighborhood_condado_3')) ?></li>
+                <h3 class="text-lg font-bold text-warm-900 mb-3"><?= h(__("pages.beaches_near_san_juan.neighborhood_{$area}_title")) ?></h3>
+                <p class="text-warm-700 text-sm mb-3"><?= h(__("pages.beaches_near_san_juan.neighborhood_{$area}_desc")) ?></p>
+                <p class="text-warm-500 text-sm mb-3"><?= h(__("pages.beaches_near_san_juan.neighborhood_{$area}_best_for")) ?></p>
+                <?php if ($areaLinks): ?>
+                <p class="text-xs font-semibold uppercase tracking-wide text-warm-500 mb-1"><?= h(__('pages.beaches_near_san_juan.neighborhood_links_label')) ?></p>
+                <ul class="text-sm space-y-1">
+                    <?php foreach ($areaLinks as $areaBeach): ?>
+                    <li><a href="<?= h($areaBeach['url']) ?>" class="text-ocean-500 hover:underline" data-bf-track="details"><?= h($areaBeach['name']) ?></a></li>
+                    <?php endforeach; ?>
                 </ul>
+                <?php else: ?>
+                <p class="text-sm text-warm-500"><?= h(__('pages.beaches_near_san_juan.neighborhood_no_links')) ?></p>
+                <?php endif; ?>
             </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
 
-            <div class="bg-white border border-warm-200 rounded-xl p-6 shadow-card">
-                <h3 class="text-lg font-bold text-warm-900 mb-3"><?= h(__('pages.beaches_near_san_juan.neighborhood_isla_verde_title')) ?></h3>
-                <p class="text-warm-500 text-sm mb-3"><?= h(__('pages.beaches_near_san_juan.neighborhood_isla_verde_desc')) ?></p>
-                <ul class="text-sm text-warm-700 space-y-1">
-                    <li><?= h(__('pages.beaches_near_san_juan.neighborhood_isla_verde_1')) ?></li>
-                    <li><?= h(__('pages.beaches_near_san_juan.neighborhood_isla_verde_2')) ?></li>
-                    <li><?= h(__('pages.beaches_near_san_juan.neighborhood_isla_verde_3')) ?></li>
-                </ul>
-            </div>
-
-            <div class="bg-white border border-warm-200 rounded-xl p-6 shadow-card">
-                <h3 class="text-lg font-bold text-warm-900 mb-3"><?= h(__('pages.beaches_near_san_juan.neighborhood_ocean_park_title')) ?></h3>
-                <p class="text-warm-500 text-sm mb-3"><?= h(__('pages.beaches_near_san_juan.neighborhood_ocean_park_desc')) ?></p>
-                <ul class="text-sm text-warm-700 space-y-1">
-                    <li><?= h(__('pages.beaches_near_san_juan.neighborhood_ocean_park_1')) ?></li>
-                    <li><?= h(__('pages.beaches_near_san_juan.neighborhood_ocean_park_2')) ?></li>
-                    <li><?= h(__('pages.beaches_near_san_juan.neighborhood_ocean_park_3')) ?></li>
-                </ul>
-            </div>
-
-            <div class="bg-white border border-warm-200 rounded-xl p-6 shadow-card">
-                <h3 class="text-lg font-bold text-warm-900 mb-3"><?= h(__('pages.beaches_near_san_juan.neighborhood_puerta_de_tierra_title')) ?></h3>
-                <p class="text-warm-500 text-sm mb-3"><?= h(__('pages.beaches_near_san_juan.neighborhood_puerta_de_tierra_desc')) ?></p>
-                <ul class="text-sm text-warm-700 space-y-1">
-                    <li><?= h(__('pages.beaches_near_san_juan.neighborhood_puerta_de_tierra_1')) ?></li>
-                    <li><?= h(__('pages.beaches_near_san_juan.neighborhood_puerta_de_tierra_2')) ?></li>
-                    <li><?= h(__('pages.beaches_near_san_juan.neighborhood_puerta_de_tierra_3')) ?></li>
-                </ul>
-            </div>
+<!-- Beachgoing vs swimming -->
+<section id="swimming" class="py-12">
+    <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-2xl md:text-3xl font-bold text-warm-900 mb-6 text-center"><?= h(__('pages.beaches_near_san_juan.swim_title')) ?></h2>
+        <div class="prose prose-lg max-w-none prose-brand">
+            <p><?= h(__('pages.beaches_near_san_juan.swim_p1')) ?></p>
+            <p><?= __('pages.beaches_near_san_juan.swim_p2') ?></p>
+            <p><a href="https://www.weather.gov/sju/" rel="noopener" target="_blank"><?= h(__('pages.beaches_near_san_juan.swim_nws_link')) ?></a></p>
         </div>
     </div>
 </section>
