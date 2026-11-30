@@ -294,6 +294,19 @@ try {
     $bioBays = renderGuideToursSection('bioluminescent-bays', 'en');
     $assert(substr_count($bioBays, 'View on Viator') === 2, 'Bio bays guide should render two curated products');
     $assert(str_contains($bioBays, 'match_type=regional_browse'), 'Bio bays guide should include its browse fallback');
+
+    // ---- Inline guide tours (inside guide sections) -------------------------
+    $inlineMosquito = renderGuideInlineTours('bioluminescent-bays', ['viator-product-vieques-biobay-kayak'], 'en', ['section' => 'mosquito-bay']);
+    $assert(str_contains($inlineMosquito, 'placement=guide_inline'), 'Inline guide cards should carry the guide_inline placement key');
+    $assert(str_contains($inlineMosquito, 'data-guide-section="mosquito-bay"'), 'Inline block should name its guide section');
+    $assert(str_contains($inlineMosquito, 'product_code=225672P1'), 'Mosquito Bay inline block should render the Vieques kayak product');
+    $assert(renderGuideInlineTours('bioluminescent-bays', ['viator-product-vieques-biobay-kayak'], 'en') === '', 'A campaign already placed inline should not render twice');
+    $assert(renderGuideInlineTours('bioluminescent-bays', ['viator-product-culebra-snorkel'], 'en') === '', 'Campaigns not placed on the guide should be ignored');
+    $bioBaysAfterInline = renderGuideToursSection('bioluminescent-bays', 'en');
+    $assert(!str_contains($bioBaysAfterInline, 'product_code=225672P1'), 'Bottom guide section should skip cards already shown inline');
+    $assert(str_contains($bioBaysAfterInline, 'match_type=regional_browse'), 'Bottom guide section keeps campaigns not shown inline');
+    $inlineEs = renderGuideInlineTours('culebra-vs-vieques', ['viator-product-culebra-snorkel'], 'es');
+    $assert(str_contains($inlineEs, 'Reserva un tour'), 'Spanish inline block should use the Spanish default label');
 } finally {
     $db->exec('ROLLBACK');
 }

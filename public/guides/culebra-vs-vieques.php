@@ -7,6 +7,7 @@ require_once APP_ROOT . '/components/seo-schemas.php';
 require_once APP_ROOT . '/inc/i18n.php';
 require_once APP_ROOT . '/inc/locale_routes.php';
 require_once APP_ROOT . '/inc/guide_i18n.php';
+require_once APP_ROOT . '/inc/tours.php';
 
 $lang = getCurrentLanguage();
 
@@ -89,6 +90,7 @@ include APP_ROOT . '/components/hero-guide.php';
 </div>
 <?php endif; ?>
 <?= $content['beaches_culebra_desc'] ?? '' ?>
+<?= renderGuideInlineTours('culebra-vs-vieques', ['viator-product-culebra-snorkel'], $lang, ['section' => 'culebra', 'label' => $lang === 'es' ? 'Conoce Culebra en un día de bote desde Fajardo' : 'See Culebra on a boat day from Fajardo']) ?>
 
 <h3 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Vieques</h3>
 <?php if (!empty($vieques_beaches)): ?>
@@ -103,6 +105,7 @@ include APP_ROOT . '/components/hero-guide.php';
 </div>
 <?php endif; ?>
 <?= $content['beaches_vieques_desc'] ?? '' ?>
+<?= renderGuideInlineTours('culebra-vs-vieques', ['viator-product-vieques-biobay-kayak'], $lang, ['section' => 'vieques', 'label' => $lang === 'es' ? 'Reserva el kayak en la bahía de Mosquito Bay' : 'Book the Mosquito Bay bio bay kayak']) ?>
 
 <?= $content['transportation'] ?? '' ?>
 <?= $content['accommodation'] ?? '' ?>

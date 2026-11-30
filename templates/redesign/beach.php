@@ -4,7 +4,7 @@
  * Rendered inside <main> (header.php already output <head> + body + rd nav).
  * Expects from beach.php scope: $beach (with tags/amenities/tips/gallery/
  * features), $faqs, $lang, $extendedSections, $reviews, $userReviewCount,
- * $avgUserRating, $beachReferralHero, $beachReferralBottom.
+ * $avgUserRating, $beachReferralHero, $beachReferralMid, $beachReferralBottom.
  *
  * Content parity with the classic beach page is a launch requirement — every
  * classic block (extended CMS sections, gallery, visitor photos, reviews,
@@ -505,6 +505,15 @@ $subnav = array_values(array_filter([
       <div class="tips">
         <?php foreach ($tipList as $t): ?><div class="tip"><span class="ck">✔</span><span><?= h($t) ?></span></div><?php endforeach; ?>
       </div>
+    </section>
+    <?php endif; ?>
+
+    <?php // Mid-content referral anchor (beach_referral_placements
+          // anchor_key='mid_content'), between the visitor content and the
+          // extended sections so offers sit beside planning intent. ?>
+    <?php if (($beachReferralMid ?? '') !== ''): ?>
+    <section class="block" aria-label="<?= h($isEs ? 'Opciones de reserva' : 'Booking options') ?>">
+      <div class="card refslot"><?= $beachReferralMid ?></div>
     </section>
     <?php endif; ?>
 
