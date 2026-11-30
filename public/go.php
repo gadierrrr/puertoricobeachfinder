@@ -5,6 +5,10 @@ require_once APP_ROOT . '/inc/session.php';
 require_once APP_ROOT . '/inc/helpers.php';
 require_once APP_ROOT . '/inc/referrals.php';
 
+// Outbound tracking URLs must never be indexed. Send the header on every
+// response (redirects and errors) so crawlers that fetch /go see it.
+header('X-Robots-Tag: noindex, nofollow', true);
+
 if (!in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET', 'HEAD'], true)) {
     header('Allow: GET, HEAD');
     http_response_code(405);

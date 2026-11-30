@@ -38,7 +38,7 @@ $guidesUrl = routeUrl('guides_index', $lang);
 $homeUrl = routeUrl('home', $lang);
 
 $extraHead = $extraHead ?? "";
-$extraHead .= articleSchema($pageTitle, $pageDescription, $guideUrl, null, '2024-01-15', '2026-10-28');
+$extraHead .= articleSchema($pageTitle, $pageDescription, $guideUrl, null, '2024-01-15', '2026-11-30');
 $extraHead .= faqSchema($faqs);
 $extraHead .= breadcrumbSchema([
     ['name' => __('guide_common.breadcrumb_home'),   'url' => $homeUrl],
@@ -64,7 +64,7 @@ include APP_ROOT . '/components/hero-guide.php';
 <main class="guide-layout">
 <aside class="guide-sidebar"><div class="guide-toc">
 <h2 class="text-lg font-bold text-gray-900 mb-4"><?= h(__('guide_common.toc_heading')) ?></h2>
-<nav class="space-y-2"><a href="#overview" class="guide-toc-link"><?= h(__('guide_bio_bays.toc_overview')) ?></a><a href="#mosquito-bay" class="guide-toc-link"><?= h(__('guide_bio_bays.toc_mosquito_bay')) ?></a><a href="#laguna-grande" class="guide-toc-link"><?= h(__('guide_bio_bays.toc_laguna_grande')) ?></a><a href="#la-parguera" class="guide-toc-link"><?= h(__('guide_bio_bays.toc_la_parguera')) ?></a><a href="#comparison" class="guide-toc-link"><?= h(__('guide_bio_bays.toc_comparison')) ?></a><a href="#tips" class="guide-toc-link"><?= h(__('guide_bio_bays.toc_tips')) ?></a><a href="#faq" class="guide-toc-link"><?= h(__('guide_bio_bays.toc_faq')) ?></a></nav>
+<nav class="space-y-2"><a href="#overview" class="guide-toc-link"><?= h(__('guide_bio_bays.toc_overview')) ?></a><a href="#mosquito-bay" class="guide-toc-link"><?= h(__('guide_bio_bays.toc_mosquito_bay')) ?></a><a href="#laguna-grande" class="guide-toc-link"><?= h(__('guide_bio_bays.toc_laguna_grande')) ?></a><a href="#la-parguera" class="guide-toc-link"><?= h(__('guide_bio_bays.toc_la_parguera')) ?></a><a href="#comparison" class="guide-toc-link"><?= h(__('guide_bio_bays.toc_comparison')) ?></a><a href="#choose" class="guide-toc-link"><?= h(__('guide_bio_bays.toc_choose')) ?></a><a href="#tips" class="guide-toc-link"><?= h(__('guide_bio_bays.toc_tips')) ?></a><a href="#faq" class="guide-toc-link"><?= h(__('guide_bio_bays.toc_faq')) ?></a></nav>
 </div></aside>
 <article class="guide-article bg-white rounded-lg shadow-card p-8">
 <div class="prose prose-lg max-w-none">
@@ -77,6 +77,7 @@ include APP_ROOT . '/components/hero-guide.php';
 <?= $content['la_parguera'] ?? '' ?>
 <?= renderGuideInlineTours('bioluminescent-bays', ['viator-product-la-parguera-biobay'], $lang, ['section' => 'la-parguera', 'label' => $lang === 'es' ? 'Reserva un tour nocturno en La Parguera' : 'Book a La Parguera night boat tour']) ?>
 <?= $content['comparison'] ?? '' ?>
+<?= $content['choose'] ?? '' ?>
 <?= $content['tips'] ?? '' ?>
 <h2 id="faq" class="text-3xl font-bold text-gray-900 mt-12 mb-6"><?= h(__('guide_common.faq_heading')) ?></h2>
 <div class="space-y-6"><?php foreach($faqs as $faq):?>
@@ -85,7 +86,11 @@ include APP_ROOT . '/components/hero-guide.php';
 <div class="bg-gradient-to-r from-green-50 to-blue-50 rounded-lg p-8 mt-12">
 <h2 class="text-2xl font-bold text-gray-900 mb-4"><?= h(__('guide_bio_bays.cta_title')) ?></h2>
 <p class="text-gray-700 mb-6"><?= h(__('guide_bio_bays.cta_desc')) ?></p>
-<a href="<?= h($homeUrl) ?>?municipality=Vieques" class="inline-block bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors"><?= h(__('guide_bio_bays.cta_button')) ?></a>
+<div class="flex flex-wrap gap-3">
+<?php foreach (['fajardo', 'vieques', 'lajas'] as $bayTown): ?>
+<a href="<?= h(routeUrl('municipality', $lang, ['municipality' => $bayTown])) ?>" class="inline-block bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors"><?= h(__("guide_bio_bays.cta_{$bayTown}")) ?></a>
+<?php endforeach; ?>
+</div>
 </div></div>
 <?php $guideToursSlug = 'bioluminescent-bays'; include APP_ROOT . '/components/guide/tours.php'; ?>
 <div class="mt-12 pt-8 border-t border-gray-200"><h3 class="text-xl font-bold text-gray-900 mb-4"><?= h(__('guide_common.related_heading')) ?></h3>
