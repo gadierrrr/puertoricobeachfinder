@@ -176,7 +176,9 @@ if ($hasLifeguard) {
 
 // Search query filter - searches name, municipality, and description
 if ($searchQuery) {
-    $where[] = '(b.name LIKE :search OR b.municipality LIKE :search2 OR b.description LIKE :search3)';
+    $where[] = '(fold_accents(b.name) LIKE fold_accents(:search)
+        OR fold_accents(b.municipality) LIKE fold_accents(:search2)
+        OR fold_accents(b.description) LIKE fold_accents(:search3))';
     $searchPattern = '%' . $searchQuery . '%';
     $params[':search'] = $searchPattern;
     $params[':search2'] = $searchPattern;

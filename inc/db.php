@@ -27,6 +27,10 @@ function getDB() {
         $db->exec('PRAGMA busy_timeout=5000;');
         $db->exec('PRAGMA foreign_keys=ON;');
 
+        // Visitors type "Boqueron" for "Boquerón". Use in searches as
+        // fold_accents(column) LIKE fold_accents(:term).
+        $db->createFunction('fold_accents', 'foldAccents', 1, SQLITE3_DETERMINISTIC);
+
         // WAL mode persists on the database file, so avoid rewriting it on every
         // request. Re-applying it conditionally prevents unnecessary lock churn.
         $journalMode = strtolower((string) $db->querySingle('PRAGMA journal_mode;'));
@@ -36,6 +40,13 @@ function getDB() {
     }
 
     return $db;
+}
+
+function foldAccents($text): string {
+    return strtr((string) $text, [
+        'á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', 'ü' => 'u', 'ñ' => 'n',
+        'Á' => 'A', 'É' => 'E', 'Í' => 'I', 'Ó' => 'O', 'Ú' => 'U', 'Ü' => 'U', 'Ñ' => 'N',
+    ]);
 }
 
 function normalizePathFromAppRoot(string $path): string {

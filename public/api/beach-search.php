@@ -4,6 +4,7 @@
  *
  * GET /api/beach-search.php?q=<term>&lang=en|es
  * Returns {results: [{n, m, u}]} — name, municipality, localized URL.
+ * Ignores accents and also matches a beach's other known names.
  * Public data, tiny LIKE query, capped at 8 rows.
  */
 
@@ -25,8 +26,12 @@ if (mb_strlen($q) < 2 || mb_strlen($q) > 60) {
 $like = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $q) . '%';
 $rows = query(
     "SELECT name, municipality, slug FROM beaches
-     WHERE publish_status = 'published' AND (name LIKE :q ESCAPE '\\' OR municipality LIKE :q ESCAPE '\\')
-     ORDER BY (name LIKE :qstart ESCAPE '\\') DESC, google_review_count DESC
+     WHERE publish_status = 'published' AND (
+         fold_accents(name) LIKE fold_accents(:q) ESCAPE '\\'
+         OR fold_accents(municipality) LIKE fold_accents(:q) ESCAPE '\\'
+         OR EXISTS (SELECT 1 FROM beach_aliases a WHERE a.beach_id = beaches.id
+                    AND fold_accents(a.alias) LIKE fold_accents(:q) ESCAPE '\\'))
+     ORDER BY (fold_accents(name) LIKE fold_accents(:qstart) ESCAPE '\\') DESC, google_review_count DESC
      LIMIT 8",
     [':q' => $like, ':qstart' => str_replace('%', '', $like) . '%']
 ) ?: [];

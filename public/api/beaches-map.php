@@ -176,9 +176,9 @@ if (!empty($validIds)) {
         $params[':search_name'] = $search;
         $params[':search_municipality'] = $search;
         $params[':search_description'] = $search;
-        $where[] = '(b.name LIKE :search_name
-            OR b.municipality LIKE :search_municipality
-            OR b.description LIKE :search_description)';
+        $where[] = '(fold_accents(b.name) LIKE fold_accents(:search_name)
+            OR fold_accents(b.municipality) LIKE fold_accents(:search_municipality)
+            OR fold_accents(b.description) LIKE fold_accents(:search_description))';
     }
 
     $whereClause = ' WHERE ' . implode(' AND ', $where);
