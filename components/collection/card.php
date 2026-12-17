@@ -93,7 +93,9 @@ if (!empty($cardEditorialNs) && is_string($cardEditorialNs) && $slug !== '' && $
 }
 ?>
 
-<article class="collection-card collection-card--<?= h($cardViewMode) ?><?= $guideFields !== null ? ' collection-card--guide' : '' ?>">
+<article class="collection-card collection-card--<?= h($cardViewMode) ?><?= $guideFields !== null ? ' collection-card--guide' : '' ?>"
+         data-bf-beach-id="<?= h($beach['id'] ?? '') ?>" data-bf-beach-slug="<?= h($beach['slug'] ?? '') ?>"
+         data-bf-municipality="<?= h($municipality) ?>" data-bf-source="collection_card">
     <div class="collection-card__media">
         <a class="collection-card__media-link" href="<?= h($beachUrl) ?>" aria-label="<?= h($_t ? __('collection.open_details', ['name' => $name]) : 'Open ' . $name . ' details') ?>">
             <img src="<?= h($imageUrl) ?>" alt="<?= h($name) ?>" loading="<?= intval($rank) <= 2 ? 'eager' : 'lazy' ?>" decoding="async">

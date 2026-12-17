@@ -1461,6 +1461,22 @@ document.addEventListener('keydown', (e) => {
         // No prefetching: each image load is a billable event.
     }
 
+    function trackUnavailable(slug, reason) {
+        if (typeof window.bfTrack === 'function') window.bfTrack('google_photos_unavailable', { beach_slug: slug, reason: reason });
+    }
+    // The buttons are hidden while the budget is spent, which would also hide
+    // the outage from analytics. Report it once per visit.
+    const HIDDEN_FOR = <?= json_encode((isset($showGooglePhotos) && !$showGooglePhotos && !empty($beach['place_id'])) ? (string) $beach['slug'] : '') ?>;
+    if (HIDDEN_FOR) {
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                if (sessionStorage.getItem('bf_photos_hidden')) return;
+                sessionStorage.setItem('bf_photos_hidden', '1');
+            } catch (e) {}
+            trackUnavailable(HIDDEN_FOR, 'button_hidden');
+        });
+    }
+
     function fail() {
         if (typeof showToast === 'function') showToast(MSG_UNAVAILABLE, 'info', 2500);
     }
@@ -1477,7 +1493,7 @@ document.addEventListener('keydown', (e) => {
         try {
             const res = await fetch('/api/beach-photos.php?beach=' + encodeURIComponent(slug));
             const data = await res.json();
-            if (!res.ok || !Array.isArray(data.photos) || !data.photos.length) { fail(); return; }
+            if (!res.ok || !Array.isArray(data.photos) || !data.photos.length) { trackUnavailable(slug, data.error || 'empty'); fail(); return; }
             state.photos = data.photos;
             state.slug = slug;
             state.i = 0;
@@ -1488,7 +1504,7 @@ document.addEventListener('keydown', (e) => {
             if (typeof window.bfTrack === 'function') {
                 window.bfTrack('google_photos_open', { beach_slug: slug, photo_count: data.photos.length });
             }
-        } catch (e) { fail(); }
+        } catch (e) { trackUnavailable(slug, 'network'); fail(); }
     };
     window.closeGooglePhotos = function() {
         const viewer = el('gp-viewer');
@@ -1507,6 +1523,7 @@ document.addEventListener('keydown', (e) => {
         if (!state.photos.length || state.failures >= 2) {
             state.photos = [];
             closeGooglePhotos();
+            trackUnavailable(state.slug, 'image_error');
             fail();
             return;
         }

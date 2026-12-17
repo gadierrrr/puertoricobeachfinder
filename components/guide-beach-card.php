@@ -45,7 +45,8 @@ if (in_array('showers', $amenities, true)) {
 }
 $traits = array_slice(array_values(array_unique($traits)), 0, 5);
 ?>
-<div class="guide-beach-card not-prose my-6 rounded-xl overflow-hidden transition-shadow bg-white border border-warm-200 shadow-sm">
+<div class="guide-beach-card not-prose my-6 rounded-xl overflow-hidden transition-shadow bg-white border border-warm-200 shadow-sm"
+     data-bf-beach-id="<?= h($beach['id'] ?? '') ?>" data-bf-beach-slug="<?= h($slug) ?>" data-bf-source="guide_card">
     <div class="flex flex-col sm:flex-row">
         <a href="/beach/<?= h($slug) ?>" class="block sm:w-64 flex-shrink-0">
             <picture>

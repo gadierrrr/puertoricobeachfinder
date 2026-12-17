@@ -12,8 +12,13 @@ Updated 2026-11-30. The filename is retained for existing links; Umami is no lon
 | `favorite_add` / `favorite_remove` | Successful favorite persistence | Saved/removed beach |
 | `nearby_beaches_click` | Sticky mobile Nearby link | Navigation to alternatives |
 | `visit_planner_click` | Practical planning links | Navigation to planning resources |
+| `A1_list_to_detail_click` | Any link to a different beach page, recognised by URL | Which lists send people to beaches (`ui_source`) |
+| `tours_cta_click` | "See tours" buttons on boat-access beaches | `ui_source` is `hero-tours` or `sticky-tours` |
+| `nav_search` | Finished menu search (`search_term`, `results_count`) | `results_count` 0 means a missing beach or name |
+| `google_photos_unavailable` | Photo viewer failed, or its button is hidden (`reason`) | `button_hidden` once per visit: monthly budget spent |
+| `L2_list_sent` | Beach list emailed successfully | Email capture |
 
-The first four positive events (`sign_up`, `generate_lead`, `A3_directions_click`, `favorite_add`) are marked as key events in GA property 543500092. Signups and inquiries have no default monetary value and count once per event. Existing unrelated key events were preserved. Old `S1_signup_from_quiz` / `S2_signup_from_checkin` settings remain historical; the URL-based implementation is removed because it counted returning users as signups.
+`sign_up`, `generate_lead`, `A3_directions_click`, `favorite_add`, `R2_referral_click` and `L2_list_sent` are key events in GA property 543500092 (the last two since December 17, 2026). On that date directions links on collection and guide cards also began counting, so `A3_directions_click` steps up from then. Signups and inquiries have no default monetary value and count once per event. Existing unrelated key events were preserved. The old `S1_signup_from_quiz` / `S2_signup_from_checkin` key events were removed in December 2026; the URL-based implementation is removed because it counted returning users as signups.
 
 `inc/analytics.php` queues verified signups/inquiries in the session. The next shared-header page consumes them; the client additionally deduplicates the event ID within the tab. Reloads, duplicate inquiries, failed verification and honeypot responses do not create another outcome. IDs are used locally for deduplication and are not analytics properties. Only method/source/package/category context is permitted. Delivery remains subject to consent, blockers and browser/network availability; this is not a replacement for the database as the outcome system of record.
 
@@ -66,8 +71,8 @@ For server-side traffic triage, `scripts/traffic-log-summary.py` reads nginx com
 
 `R2_referral_click` is the site's booking-intent outcome and should be a GA4
 key event so referral clicks appear in Advertising, Acquisition and landing-page
-reports next to `sign_up` and `generate_lead`. This is a manual GA admin change;
-it is not done by code and has not been applied yet unless this note says so.
+reports next to `sign_up` and `generate_lead`. Applied December 17, 2026, counted
+once per session. The steps below are kept for reference.
 
 1. In GA property 543500092 open **Admin → Data display → Key events** and
    choose **New key event**. Enter `R2_referral_click` exactly (event names are

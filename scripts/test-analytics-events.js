@@ -13,7 +13,7 @@ function boot(events = [], storage = new Map(), enabled = true, path = '/', opti
     addEventListener: (n, f) => (handlers[n] ||= []).push(f), querySelector: () => options.guide ? {} : null,
     querySelectorAll: () => options.nodes || [], getElementById: () => null };
   const window = { BF_OUTCOME_EVENTS: events, BF_CONFIG: { appEnv: 'dev' }, BeachFinderMeta: { authenticated: 1 },
-    location: { href: 'http://localhost' + path, pathname: path.split('?')[0], search: path.includes('?') ? '?' + path.split('?')[1] : '', protocol: 'http:', origin: 'http://localhost' },
+    location: { href: 'http://localhost' + path, pathname: path.split('?')[0], search: path.includes('?') ? '?' + path.split('?')[1] : '', protocol: 'http:', origin: 'http://localhost', hostname: 'localhost' },
     BF_ANALYTICS_INTERNAL: !!options.internal, innerHeight: 1000, scrollY: 500,
     addEventListener: (n, f) => { if (n === 'scroll') scrollHandlers.push(f); }, history: { replaceState() {} }, setTimeout() {} };
   function IntersectionObserver(callback, config) {
@@ -110,4 +110,80 @@ test('guide scroll events initialize on the served guide article', () => {
   const app=boot([], new Map(), true, '/guides/bioluminescent-bays', {guide:true});
   app.scrollHandlers.forEach(f=>f());
   assert.deepEqual(app.captured.map(e=>e[2].depth), [25,50]);
+});
+
+// Minimal DOM: `chain` is the clicked element followed by its ancestors.
+function element(chain) {
+  const nodes = chain.map(attrs => ({ attrs, getAttribute: k => attrs[k] ?? null, setAttribute: (k, v) => { attrs[k] = v; } }));
+  const matches = (n, s) => s === 'a[href]' ? 'href' in n.attrs : s.slice(1, -1) in n.attrs;
+  nodes.forEach((n, i) => { n.closest = s => nodes.slice(i).find(x => matches(x, s)) || null; });
+  return nodes[0];
+}
+function clicks(path, chain, event = { type: 'click', button: 0 }) {
+  const app = boot([], new Map(), true, path);
+  app.handlers[event.type].forEach(f => f({ ...event, target: element(chain) }));
+  // External links also send the separate outbound_click event.
+  return app.captured.filter(e => e[1] !== 'outbound_click').map(e => [e[1], e[2].beach_slug, e[2].ui_source]);
+}
+
+test('every link to a beach page counts once, labelled or not', () => {
+  const A1 = 'A1_list_to_detail_click';
+  assert.deepEqual(clicks('/best-beaches', [{ href: '/beach/jobos-beach' }]), [[A1, 'jobos-beach', 'page']]);
+  assert.deepEqual(clicks('/es/', [{ href: 'http://localhost/es/playa/jobos-beach' }]), [[A1, 'jobos-beach', 'page']]);
+  assert.deepEqual(clicks('/', [{ href: '/beach/jobos-beach', 'data-bf-track': A1, 'data-bf-source': 'card' }]), [[A1, 'jobos-beach', 'card']]);
+  assert.deepEqual(clicks('/beach/a', [{ href: '/beach/b' }, { 'data-bf-beach-id': '1', 'data-bf-beach-slug': 'a', 'data-bf-source': 'beach_detail' }]), [[A1, 'b', 'beach_detail']]);
+  assert.equal(clicks('/', [{ href: '/beach/b' }], { type: 'auxclick', button: 1 }).length, 1);
+});
+
+test('same beach, other pages and right-clicks are not beach visits', () => {
+  for (const [path, href] of [['/beach/a', '/es/playa/a'], ['/beach/a', '#tours'], ['/', '/best-beaches'], ['/', 'https://example.com/beach/a']]) {
+    assert.deepEqual(clicks(path, [{ href }]), []);
+  }
+  assert.deepEqual(clicks('/', [{ href: '/beach/b' }], { type: 'auxclick', button: 2 }), []);
+});
+
+test('directions count once with or without a label', () => {
+  const href = 'https://www.google.com/maps/dir/?api=1&destination=x';
+  const card = { 'data-bf-beach-id': '1', 'data-bf-beach-slug': 'a', 'data-bf-source': 'collection_card' };
+  assert.deepEqual(clicks('/best-beaches', [{ href }, card]), [['A3_directions_click', 'a', 'collection_card']]);
+  assert.deepEqual(clicks('/best-beaches', [{ href, 'data-bf-track': 'directions' }, card]), [['A3_directions_click', 'a', 'collection_card']]);
+});
+
+test('tour buttons report which one was used', () => {
+  const page = { 'data-bf-beach-id': '1', 'data-bf-beach-slug': 'a', 'data-bf-source': 'beach_detail' };
+  for (const kind of ['hero-tours', 'sticky-tours']) {
+    assert.deepEqual(clicks('/beach/a', [{ href: '#tours', 'data-bf-track': kind }, page]), [['tours_cta_click', 'a', kind]]);
+  }
+});
+
+function navSearch(results) {
+  const nav = fs.readFileSync(require('node:path').join(__dirname, '../components/redesign/nav.php'), 'utf8');
+  const script = nav.match(/\/\/ Nav beach-search typeahead[\s\S]*?\n\}\)\(\);/)[0];
+  const on = {}, timers = new Map(), sent = [];
+  let id = 0, opened = 0;
+  const input = { value: '', blur() {}, addEventListener: (n, f) => { on[n] = f; } };
+  const box = { querySelector: () => results.length ? { click: () => { opened++; } } : null };
+  vm.runInNewContext(script, { encodeURIComponent,
+    window: { bfTrack: (name, props) => sent.push([name, props.search_term, props.results_count]) },
+    document: { documentElement: { lang: 'en' }, getElementById: i => i === 'nav-search-input' ? input : box, addEventListener() {},
+      createElement: () => ({ set textContent(v) { this.innerHTML = v; } }) },
+    setTimeout: f => { timers.set(++id, f); return id; }, clearTimeout: t => timers.delete(t),
+    fetch: async () => ({ json: async () => ({ results }) }) });
+  const run = async () => { for (const [k, f] of [...timers]) { timers.delete(k); f(); } await new Promise(r => setImmediate(r)); };
+  return { on, sent, run, opened: () => opened, type: async q => { input.value = q; on.input(); await run(); } };
+}
+
+test('menu search reports the finished term once, including no results', async () => {
+  const s = navSearch([]);
+  await s.type('la'); await s.type('La Poza'); await s.run(); s.on.blur();
+  assert.deepEqual(s.sent, [['nav_search', 'la poza', 0]]);
+});
+
+test('menu search reports before opening a result and skips personal data', async () => {
+  const s = navSearch([{ u: '/beach/a', n: 'A', m: 'M' }]);
+  await s.type('jobos'); s.on.keydown({ key: 'Enter', preventDefault() {} });
+  assert.deepEqual(s.sent, [['nav_search', 'jobos', 1]]);
+  assert.equal(s.opened(), 1);
+  await s.type('me@example.com'); s.on.blur(); await s.type('7875551234'); s.on.blur();
+  assert.equal(s.sent.length, 1);
 });

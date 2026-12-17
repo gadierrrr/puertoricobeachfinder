@@ -183,6 +183,8 @@
         payload.ui_source = payload.source;
         delete payload.source;
       }
+      // GA's built-in "Search term" dimension reads search_term.
+      if (payload.query && !payload.search_term) payload.search_term = payload.query;
       if (eventName === "R1_referral_impression" || eventName === "R2_referral_click") {
         payload.referral_campaign = payload.campaign;
         delete payload.campaign;
@@ -261,12 +263,51 @@
     return props;
   }
 
+  // Slug of the beach page a link opens, or "" for anything else, including
+  // the current beach (language switch, in-page anchors).
+  function beachSlugFromLink(link) {
+    const pattern = /^\/(?:beach|es\/playa)\/([a-z0-9-]+)\/?$/i;
+    try {
+      const url = new URL(link.getAttribute("href") || "", window.location.href);
+      const match = url.origin === window.location.origin && url.pathname.match(pattern);
+      if (!match) return "";
+      const current = window.location.pathname.match(pattern);
+      return current && current[1] === match[1] ? "" : match[1];
+    } catch (e) {
+      return "";
+    }
+  }
+
   function initDelegatedClickTracking() {
+    // Labels that already describe the click, so the link must not count twice.
+    const ownClickKinds = ["directions", "planner", "share", "referral-click", "listing-click", "ad-click"];
+
     function trackClick(event) {
-      const target = event.target && event.target.closest ? event.target.closest("[data-bf-track]") : null;
+      if (!event.target || !event.target.closest) return;
+      const target = event.target.closest("[data-bf-track]");
+      const link = event.target.closest("a[href]");
+      const kind = target ? (target.getAttribute("data-bf-track") || "").trim() : "";
+
+      // Beach and directions links are recognised by URL, so new cards and
+      // lists are measured without needing their own tracking label.
+      if (link && ownClickKinds.indexOf(kind) === -1) {
+        const slug = beachSlugFromLink(link);
+        if (slug) {
+          if (event.type === "auxclick" && event.button !== 1) return;
+          const area = link.closest("[data-bf-source]");
+          window.bfTrack("A1_list_to_detail_click", {
+            beach_slug: slug,
+            source: (area && area.getAttribute("data-bf-source")) || "page",
+          });
+          return;
+        }
+        if (event.type === "click" && /^https:\/\/(www\.)?google\.com\/maps\/dir\//.test(link.getAttribute("href") || "")) {
+          window.bfTrack("A3_directions_click", beachPropsFromEl(link));
+          return;
+        }
+      }
       if (!target) return;
 
-      const kind = (target.getAttribute("data-bf-track") || "").trim();
       // Middle-click opens a new tab via auxclick; right-click is not a visit.
       if (event.type === "auxclick" && (event.button !== 1 || kind !== "referral-click")) return;
       const props = beachPropsFromEl(target);
@@ -281,13 +322,13 @@
         return;
       }
 
-      if (kind === "share") {
-        window.bfTrack("share_click", props);
+      if (kind === "hero-tours" || kind === "sticky-tours") {
+        window.bfTrack("tours_cta_click", Object.assign({}, props, { source: kind }));
         return;
       }
 
-      if (kind === "details") {
-        window.bfTrack("A1_list_to_detail_click", props);
+      if (kind === "share") {
+        window.bfTrack("share_click", props);
         return;
       }
 

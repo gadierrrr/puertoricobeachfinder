@@ -82,7 +82,7 @@ $rdNavTags = [
             <input type="search" id="nav-search-input" autocomplete="off" spellcheck="false"
                    placeholder="<?= h($currentLang === 'es' ? 'Buscar playa…' : 'Find a beach…') ?>"
                    aria-label="<?= h($currentLang === 'es' ? 'Buscar una playa' : 'Search for a beach') ?>">
-            <div class="nav-search-results" id="nav-search-results" hidden></div>
+            <div class="nav-search-results" id="nav-search-results" data-bf-source="nav_search" hidden></div>
         </div>
 
         <!-- Right Side - Language & Auth -->
@@ -177,6 +177,17 @@ $rdNavTags = [
     if (!input || !box) return;
     var lang = (document.documentElement.lang || 'en').indexOf('es') === 0 ? 'es' : 'en';
     var timer = null, lastQ = '';
+    // Report the finished search, not each keystroke: after a pause, on blur,
+    // or when a result is opened. Skip anything that looks personal.
+    var pending = null, searchTimer = null, reported = {};
+    function reportSearch() {
+        clearTimeout(searchTimer);
+        var s = pending;
+        pending = null;
+        if (!s || reported[s.q] || /@|\d{6,}/.test(s.q) || typeof window.bfTrack !== 'function') return;
+        reported[s.q] = true;
+        window.bfTrack('nav_search', { search_term: s.q, results_count: s.count });
+    }
     function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
     function close() { box.hidden = true; box.innerHTML = ''; }
     function render(results) {
@@ -189,13 +200,23 @@ $rdNavTags = [
     function run(q) {
         fetch('/api/beach-search.php?q=' + encodeURIComponent(q) + '&lang=' + lang)
             .then(function (r) { return r.json(); })
-            .then(function (d) { if (q === lastQ) render((d && d.results) || []); })
+            .then(function (d) {
+                if (q !== lastQ) return;
+                var results = (d && d.results) || [];
+                render(results);
+                if (!d || !d.results) return;
+                pending = { q: q.toLowerCase(), count: results.length };
+                clearTimeout(searchTimer);
+                searchTimer = setTimeout(reportSearch, 1500);
+            })
             .catch(close);
     }
     input.addEventListener('input', function () {
         var q = input.value.trim();
         lastQ = q;
+        pending = null;
         clearTimeout(timer);
+        clearTimeout(searchTimer);
         if (q.length < 2) { close(); return; }
         timer = setTimeout(function () { run(q); }, 220);
     });
@@ -203,12 +224,18 @@ $rdNavTags = [
         if (e.key === 'Escape') { close(); input.blur(); }
         if (e.key === 'Enter') {
             var first = box.querySelector('a');
-            if (first) { e.preventDefault(); window.location.href = first.href; }
+            if (first) {
+                e.preventDefault();
+                reportSearch();
+                // first.click() keeps the delegated beach-link tracking.
+                first.click();
+            }
         }
     });
     document.addEventListener('click', function (e) {
         if (!e.target.closest('#nav-search')) close();
     });
+    input.addEventListener('blur', reportSearch);
     input.addEventListener('focus', function () {
         if (typeof window.bfTrack === 'function') window.bfTrack('nav_search_focus', {});
     });
