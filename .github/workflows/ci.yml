@@ -105,7 +105,8 @@ jobs:
 
       - name: Verify analytics outcomes
         run: |
-          node --test scripts/test-analytics-events.js
+          node --test scripts/test-analytics-events.js scripts/test-google-photo-viewer.js
+          php scripts/test-google-photos.php
           php scripts/test-analytics-outcomes.php
           php scripts/test-beach-aliases.php
           php scripts/test-referral-tracking.php

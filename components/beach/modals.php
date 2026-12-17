@@ -1439,7 +1439,7 @@ document.addEventListener('keydown', (e) => {
 // endpoints are never hit by pageviews or crawlers.
 (function() {
     const MSG_UNAVAILABLE = <?= json_encode($gpEs ? 'Fotos no disponibles en este momento' : 'Photos unavailable right now') ?>;
-    const state = { photos: [], i: 0, slug: '' };
+    const state = { photos: [], i: 0, slug: '', failures: 0 };
     const el = (id) => document.getElementById(id);
 
     function show(i) {
@@ -1458,9 +1458,7 @@ document.addEventListener('keydown', (e) => {
         } else {
             author.style.display = 'none';
         }
-        // Prefetch only the next photo — each image load is a billable event.
-        const next = state.photos[(state.i + 1) % state.photos.length];
-        if (next && !next._pre) { next._pre = true; (new Image()).src = next.src; }
+        // No prefetching: each image load is a billable event.
     }
 
     function fail() {
@@ -1483,6 +1481,7 @@ document.addEventListener('keydown', (e) => {
             state.photos = data.photos;
             state.slug = slug;
             state.i = 0;
+            state.failures = 0;
             viewer.hidden = false;
             document.body.style.overflow = 'hidden';
             show(0);
@@ -1499,12 +1498,21 @@ document.addEventListener('keydown', (e) => {
     window.gpNext = function() { show(state.i + 1); };
 
     el('gp-img') && el('gp-img').addEventListener('error', function() {
-        // Drop a photo whose short-lived URI expired and move on.
+        // Skip one bad photo, but two failures in a row mean the service is
+        // unavailable (budget spent, rate limited): stop rather than request
+        // every remaining photo.
         if (!state.photos.length) return;
+        state.failures++;
         state.photos.splice(state.i, 1);
-        if (!state.photos.length) { closeGooglePhotos(); fail(); return; }
+        if (!state.photos.length || state.failures >= 2) {
+            state.photos = [];
+            closeGooglePhotos();
+            fail();
+            return;
+        }
         show(state.i);
     });
+    el('gp-img') && el('gp-img').addEventListener('load', function() { state.failures = 0; });
     document.addEventListener('keydown', function(e) {
         const viewer = el('gp-viewer');
         if (!viewer || viewer.hidden) return;
