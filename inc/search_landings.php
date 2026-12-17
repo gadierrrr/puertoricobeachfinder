@@ -2,6 +2,10 @@
 /** Focused landing-page copy from the September 2026 search-query review.
  * Keep practical details in the existing beach records; no invented hours,
  * guaranteed swimming conditions, prices, or driving times in search snippets.
+ *
+ * An empty title/description keeps the page's default metadata. The Spanish
+ * Salinas, Mayagüez and Dorado rewrites were removed in December 2026 after
+ * their click-through roughly halved at a similar search position.
  */
 function searchLandingCopy(?string $path = null, ?string $lang = null): ?array
 {
@@ -23,15 +27,15 @@ function searchLandingCopy(?string $path = null, ?string $lang = null): ?array
         ],
         '/beaches-in-salinas' => [
             'en' => ['Beaches in Salinas, Puerto Rico: Map, Access & Directions', 'Explore beaches in Salinas with photos, maps and listed amenities. Compare access points and open directions to plan a visit to Puerto Rico’s south coast.', 'Choose your Salinas beach access', 'Compare the access notes for each beach instead of navigating only to the town center. For an offshore stop, arrange the boat trip and return with the operator before setting out.'],
-            'es' => ['Playas en Salinas, Puerto Rico: mapa, acceso y cómo llegar', 'Encuentra playas en Salinas con fotos, mapa y facilidades registradas. Compara los accesos y consulta cómo llegar para planificar tu visita a la costa sur.', 'Escoge el acceso a tu playa en Salinas', 'Compara las notas de acceso de cada playa en vez de dirigirte solamente al centro del pueblo. Si vas a un cayo, acuerda el viaje y el regreso con el operador antes de salir.'],
+            'es' => ['', '', 'Escoge el acceso a tu playa en Salinas', 'Compara las notas de acceso de cada playa en vez de dirigirte solamente al centro del pueblo. Si vas a un cayo, acuerda el viaje y el regreso con el operador antes de salir.'],
         ],
         '/beaches-in-mayaguez' => [
             'en' => ['Beaches in Mayagüez, Puerto Rico: Photos, Access & Map', 'Compare beaches in Mayagüez with photos, locations and access details. Check listed facilities, save your favorites and open beach directions.', 'Find a specific beach in Mayagüez', 'Use the individual beach pin to plan your route. Compare the access notes and facilities, then keep nearby west-coast beaches as alternatives. A high review score is not a report of today’s water conditions.'],
-            'es' => ['Playas en Mayagüez, Puerto Rico: fotos, acceso y mapa', 'Compara playas en Mayagüez con fotos, ubicaciones y detalles de acceso. Consulta facilidades, guarda tus favoritas y abre las indicaciones para llegar.', 'Encuentra una playa específica en Mayagüez', 'Usa la ubicación de la playa para planificar la ruta. Compara el acceso y las facilidades y guarda alternativas cercanas en la costa oeste. Una buena puntuación no informa las condiciones del agua de hoy.'],
+            'es' => ['', '', 'Encuentra una playa específica en Mayagüez', 'Usa la ubicación de la playa para planificar la ruta. Compara el acceso y las facilidades y guarda alternativas cercanas en la costa oeste. Una buena puntuación no informa las condiciones del agua de hoy.'],
         ],
         '/beach/balneario-de-dorado' => [
             'en' => ['Balneario de Dorado: Parking, Facilities & Directions', 'Plan a visit to Balneario de Dorado in Puerto Rico. Find photos, listed facilities, parking information and directions to the beach entrance.', 'Before visiting Balneario de Dorado', 'Use the beach entrance shown in directions, then check the parking and facilities sections below. Confirm current opening hours, fees and services before making a special trip; availability can change.'],
-            'es' => ['Balneario de Dorado: estacionamiento, facilidades y acceso', 'Planifica tu visita al Balneario de Dorado. Consulta fotos, estacionamiento, facilidades registradas y cómo llegar a la entrada de la playa.', 'Antes de visitar el Balneario de Dorado', 'Usa la entrada indicada en cómo llegar y consulta el estacionamiento y las facilidades más abajo. Confirma el horario, las tarifas y los servicios antes de hacer un viaje especial; pueden cambiar.'],
+            'es' => ['', '', 'Antes de visitar el Balneario de Dorado', 'Usa la entrada indicada en cómo llegar y consulta el estacionamiento y las facilidades más abajo. Confirma el horario, las tarifas y los servicios antes de hacer un viaje especial; pueden cambiar.'],
         ],
         '/beach/playa-de-luquillo' => [
             'en' => ['Luquillo Beach, Puerto Rico: Which Beach to Visit, Parking & Map', '“Luquillo Beach” can mean the public balneario or the wider shoreline. Compare nearby Luquillo beaches, then check parking, facilities and directions before you go.', 'Which Luquillo beach are you heading to?', '“Luquillo Beach” is used both for the public balneario (Balneario La Monserrate) and for the wider Luquillo shoreline. Decide which entrance you are driving to: a managed balneario has its own hours, parking and services, which may differ from the surrounding shore. This page does not provide a verified live opening schedule, so confirm hours and parking charges before you travel.'],

@@ -27,7 +27,7 @@ $appUrl = getPublicBaseUrl();
 $currentLang = getCurrentLanguage();
 require_once APP_ROOT . '/inc/search_landings.php';
 $searchLanding = searchLandingCopy();
-if ($searchLanding !== null && http_response_code() < 400) {
+if ($searchLanding !== null && $searchLanding['title'] !== '' && http_response_code() < 400) {
     $pageTitle = $searchLanding['title'];
     $pageTitleNoBrandSuffix = true;
     $pageDescription = $searchLanding['description'];
@@ -294,8 +294,11 @@ if ($bodyVariant === 'collection-light') {
         gtag('js', new Date());
         // Label explicit tests without deleting historical traffic or guessing
         // that every visitor from a particular country is automated.
+        // The listed screen sizes are headless-browser defaults: ~5,570 sessions
+        // from Sep 18 to Dec 16, 2026 with no key events and one search visit.
         window.BF_ANALYTICS_INTERNAL = <?= appEnv() !== 'prod' ? 'true' : 'false' ?>
             || navigator.webdriver === true
+            || ['1280x1280', '1280x1200', '1366x1366', '800x600'].includes(screen.width + 'x' + screen.height)
             || new URLSearchParams(location.search).has('bf_analytics_probe')
             || new URLSearchParams(location.search).has('design');
         if (window.BF_ANALYTICS_INTERNAL) {
