@@ -32,6 +32,46 @@ function googlePhotosDetailsMonthlyCap(): int
 }
 
 /**
+ * Photos offered each time a visitor opens the viewer. Most visitors swipe
+ * through everything they are given, so this is what paces the media cap
+ * across the month: ~25 opens/day x 3 photos x 30 days = ~2,200 images.
+ * Raise it together with GOOGLE_PHOTOS_MEDIA_MONTHLY_CAP.
+ */
+function googlePhotosPerOpen(): int
+{
+    return min(10, max(1, (int) env('GOOGLE_PHOTOS_PER_OPEN', '3')));
+}
+
+/** Read-only check: is there any of this month's budget left for $kind? */
+function googlePhotosBudgetRemaining(string $kind, int $cap): bool
+{
+    if ($cap <= 0) {
+        return false;
+    }
+    try {
+        $row = queryOne(
+            'SELECT count FROM api_usage_counters WHERE period = :p AND kind = :k',
+            [':p' => gmdate('Y-m'), ':k' => $kind]
+        );
+        return (int) ($row['count'] ?? 0) < $cap;
+    } catch (\Throwable $e) {
+        error_log('googlePhotosBudgetRemaining failed: ' . $e->getMessage());
+        return false;
+    }
+}
+
+/**
+ * Whether the viewer can show photos right now. Pages use this to hide the
+ * photo buttons once the month's budget is spent. Consumes nothing.
+ */
+function googlePhotosAvailable(): bool
+{
+    return googlePhotosApiKey() !== ''
+        && googlePhotosBudgetRemaining('media', googlePhotosMediaMonthlyCap())
+        && googlePhotosBudgetRemaining('details', googlePhotosDetailsMonthlyCap());
+}
+
+/**
  * Atomically consume one unit of this month's budget for $kind.
  * Returns false (and consumes nothing) once the cap is reached.
  */
@@ -116,7 +156,7 @@ function googlePhotosHttpGetJson(string $url, array $headers): ?array
 
 /**
  * Live Place Details (New) request with a photos-only field mask.
- * Returns up to 10 photo descriptors, or null on failure.
+ * Returns up to googlePhotosPerOpen() photo descriptors, or null on failure.
  */
 function googlePhotosFetchList(string $placeId): ?array
 {
@@ -132,7 +172,7 @@ function googlePhotosFetchList(string $placeId): ?array
         return null;
     }
     $photos = [];
-    foreach (array_slice(is_array($data['photos'] ?? null) ? $data['photos'] : [], 0, 10) as $photo) {
+    foreach (array_slice(is_array($data['photos'] ?? null) ? $data['photos'] : [], 0, googlePhotosPerOpen()) as $photo) {
         $name = (string) ($photo['name'] ?? '');
         if ($name === '') {
             continue;

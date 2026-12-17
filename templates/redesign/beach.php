@@ -16,6 +16,7 @@ require_once APP_ROOT . '/inc/island_chart.php';
 require_once APP_ROOT . '/inc/weather.php';
 require_once APP_ROOT . '/inc/tours.php';
 require_once APP_ROOT . '/inc/listings.php';
+require_once APP_ROOT . '/inc/google_photos.php';
 
 $isEs = ($lang ?? 'en') === 'es';
 $tags = $beach['tags'] ?? [];
@@ -202,6 +203,7 @@ $cardImageUrl = function (array $row, string $size = 'medium'): string {
 $userPhotos = query("SELECT p.id, p.filename, p.caption, p.created_at, u.name as user_name FROM beach_photos p LEFT JOIN users u ON p.user_id = u.id WHERE p.beach_id = :beach_id AND p.status = 'published' ORDER BY p.created_at DESC LIMIT 12", [':beach_id' => $beach['id']]);
 $totalUserPhotos = (int) (queryOne("SELECT COUNT(*) as count FROM beach_photos WHERE beach_id = :beach_id AND status = 'published'", [':beach_id' => $beach['id']])['count'] ?? 0);
 $hasGallery = !empty($beach['gallery']);
+$showGooglePhotos = !empty($beach['place_id']) && googlePhotosAvailable();
 $hasPhotosContent = $hasGallery || !empty($userPhotos);
 $hasReviewsContent = !empty($reviews);
 $beachDetailUrl = routeUrl('beach_detail', $lang, ['slug' => $beach['slug']]);
@@ -391,7 +393,7 @@ $subnav = array_values(array_filter([
   <?php endif; ?>
   <div class="hero-scrim"></div>
   <?php if ($isBoat && !$accessBookingUnconfirmed): ?><div class="h-sticker">solo en bote<small>boat access only</small></div><?php endif; ?>
-  <?php if (!empty($beach['place_id'])): ?>
+  <?php if ($showGooglePhotos): ?>
   <button type="button" class="hero-photos-pill" data-action="openGooglePhotos" data-action-args='["<?= h($beach['slug']) ?>"]'>📷 <?= h($isEs ? 'Ver fotos' : 'View photos') ?></button>
   <?php endif; ?>
 
@@ -545,7 +547,7 @@ $subnav = array_values(array_filter([
         <h2 class="h2"><?= h($isEs ? 'Fotos' : 'Photos') ?><?php if ($totalUserPhotos > 0): ?> <small>(<?= $totalUserPhotos ?>)</small><?php endif; ?></h2>
         <?php // Contribution CTAs live in the contrib band above — this row
               // keeps only the Google photos viewer. ?>
-        <?php if (!empty($beach['place_id'])): ?>
+        <?php if ($showGooglePhotos): ?>
         <button class="btn" type="button" data-action="openGooglePhotos" data-action-args='["<?= h($beach['slug']) ?>"]'>📷 <?= h($isEs ? 'Fotos de Google Maps' : 'Photos from Google Maps') ?></button>
         <?php endif; ?>
       </div>

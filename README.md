@@ -100,6 +100,7 @@ Feature-specific groups are optional until that feature is enabled:
 - Retention and push: `APP_SECRET`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`
 - Referrals: `REFERRAL_ALLOWED_HOSTS`
 - Viator product hydration: `VIATOR_PID`, `VIATOR_API_KEY`, `VIATOR_API_BASE_URL`, `VIATOR_API_ENABLED`, `VIATOR_SYNC_TTL_HOURS`
+- Google photo viewer: `GOOGLE_PHOTOS_PER_OPEN` (default 3), `GOOGLE_PHOTOS_MEDIA_MONTHLY_CAP` (default 2200), `GOOGLE_PHOTOS_DETAILS_MONTHLY_CAP` (default 4500); see `inc/google_photos.php` for the cost of raising them
 - Backups: `BACKUP_DIR`, `BACKUP_KEEP_DAYS`
 
 Never commit `.env`, API keys, OAuth secrets, webhook secrets, or production database files.

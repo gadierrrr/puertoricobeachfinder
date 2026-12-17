@@ -62,6 +62,11 @@ if ($placeId === '') {
 if (googlePhotosApiKey() === '') {
     beachPhotosFail(503, 'not_configured');
 }
+// A photo list is useless without image budget. Pages cached at the edge can
+// still show the button for a while after the cap is hit, so check here too.
+if (!googlePhotosBudgetRemaining('media', googlePhotosMediaMonthlyCap())) {
+    beachPhotosFail(503, 'budget');
+}
 if (!googlePhotosBudgetConsume('details', googlePhotosDetailsMonthlyCap())) {
     beachPhotosFail(503, 'budget');
 }
