@@ -1,0 +1,3370 @@
+{
+ "aguada-malecon-strip": [
+  "9380c8d8-f78b-4971-b8aa-0dab8cdb0a1c",
+  18.391593,
+  -67.196274,
+  "Aguada",
+  "review",
+  27.3
+ ],
+ "aguada-town-beach": [
+  "d62ece9c-8768-4385-8908-2eafea8494b9",
+  18.38158,
+  -67.218218,
+  "Aguada",
+  "prior",
+  4.2
+ ],
+ "aguirre-bay-shore": [
+  "2d0ac20c-f2a7-4197-8f68-c55c930556a6",
+  17.9564,
+  -66.1968,
+  "Guayama",
+  "review",
+  170.4
+ ],
+ "airport-beach-vieques": [
+  "43d5a40b-43f6-4617-8c0b-87232fbdd726",
+  18.135,
+  -65.494,
+  "Vieques",
+  "review",
+  55.4
+ ],
+ "almendros-beach": [
+  "3d3383e7-75cd-4afa-948e-02affc86ee17",
+  18.309988,
+  -67.240422,
+  "Rincon",
+  "checked",
+  7.7
+ ],
+ "amas-beach": [
+  "7eadde3a-0ee5-41a4-8748-b5b316e4614a",
+  18.327361,
+  -67.250431,
+  "Rincon",
+  "checked",
+  3.1
+ ],
+ "ardilla-north-pocket": [
+  "5af58fb9-553b-4762-ae7f-52f2379e03a6",
+  18.4755,
+  -67.1519,
+  "Aguadilla",
+  "review",
+  1688.4
+ ],
+ "arecibo-harbor": [
+  "589b9469-80ee-4980-a3bc-b51b42f0d760",
+  18.480861,
+  -66.701513,
+  "Arecibo",
+  "review",
+  20.2
+ ],
+ "arecibo-oceanfront-paradise": [
+  "5e337067-ffae-47cf-8639-b642e57b4a33",
+  18.492439,
+  -66.633602,
+  "Caguas",
+  "town",
+  43.9
+ ],
+ "aviones-beach": [
+  "6fa32b13-e569-451e-a4f3-2ea784333e0f",
+  18.4577,
+  -65.9807,
+  "Loiza",
+  "changed",
+  18.8
+ ],
+ "bahia-de-aguadilla": [
+  "7e3d8c91-f154-426d-b638-cf20e90068a7",
+  18.426273,
+  -67.183491,
+  "Aguadilla",
+  "review",
+  2335.3
+ ],
+ "bahia-de-toa-baja-shore-pr-165": [
+  "4f5ccaae-1a9d-447d-9678-3d454f1121cd",
+  18.4489,
+  -66.2409,
+  "Toa Baja",
+  "review",
+  865.5
+ ],
+ "bahia-lima-beach": [
+  "8feba5fa-3394-4afc-b818-95b9d9d38d63",
+  18.184449,
+  -65.698379,
+  "Naguabo",
+  "checked",
+  9.3
+ ],
+ "bahia-salinas-beach": [
+  "3c70442d-364a-4ad6-9a37-28d1dc3b391d",
+  17.950799,
+  -67.195735,
+  "Salinas",
+  "town",
+  3.9
+ ],
+ "bahia-sucia-flats": [
+  "daba38b9-411f-487b-881c-cb687112cba1",
+  17.936,
+  -67.189,
+  "Cabo Rojo",
+  "checked",
+  3.7
+ ],
+ "bajuras-beach": [
+  "5b5d7c8b-7a1f-4a1d-9372-ab2c922f29e9",
+  18.515113,
+  -67.092828,
+  "Isabela",
+  "prior",
+  77.3
+ ],
+ "balneario-cana-gorda": [
+  "c9c149a3-63b7-422b-b6a9-48429941e23a",
+  17.9529302,
+  -66.884031,
+  "Guanica",
+  "checked",
+  11.4
+ ],
+ "balneario-cerro-gordo": [
+  "beccaa9b-2b0a-4124-9d90-56ad82c9ae36",
+  18.4815,
+  -66.3397,
+  "Vega Alta",
+  "checked",
+  13.3
+ ],
+ "balneario-de-arroyo": [
+  "5f3c5b7f-6f0e-40dd-b3e0-664ff8404eb8",
+  17.96219,
+  -66.039053,
+  "Arroyo",
+  "review",
+  50.6
+ ],
+ "balneario-de-boqueron": [
+  "b225eae8-1627-4a33-8f66-239338be77e0",
+  18.0245,
+  -67.1735,
+  "Cabo Rojo",
+  "review",
+  3.1
+ ],
+ "balneario-de-carolina": [
+  "d426c8d0-6f19-4777-a4db-56a7600e6072",
+  18.4494,
+  -65.9971,
+  "Carolina",
+  "checked",
+  40.4
+ ],
+ "balneario-de-dorado": [
+  "a28f8593-ba80-4d7e-bde3-290a19712776",
+  18.475066,
+  -66.280228,
+  "Dorado",
+  "checked",
+  17.6
+ ],
+ "balneario-de-punta-santiago": [
+  "ee30b220-f814-4032-abd0-ae264dbb76a6",
+  18.154961,
+  -65.762384,
+  "Humacao",
+  "checked",
+  148.0
+ ],
+ "balneario-el-escambron": [
+  "d2ed3739-0e0c-45e6-9a08-975c6618ea35",
+  18.4669267,
+  -66.0899411,
+  "San Juan",
+  "checked",
+  27.6
+ ],
+ "balneario-el-tuque": [
+  "8246cbc7-d3aa-49c3-8ed6-d6a39325f631",
+  17.9808,
+  -66.643229,
+  "Ponce",
+  "review",
+  25.2
+ ],
+ "balneario-la-monserrate-luquillo": [
+  "1769058c-2428-4eb6-814d-38bc53c840c4",
+  18.3828,
+  -65.7298,
+  "Luquillo",
+  "checked",
+  172.8
+ ],
+ "balneario-manuel-nolo-morales-dorado-public-beach": [
+  "a0061a3a-8f66-4621-b7ea-144110fd7405",
+  18.4736874,
+  -66.2815264,
+  "Dorado",
+  "checked",
+  25.1
+ ],
+ "balneario-municipal-de-aguda": [
+  "04c0ae4c-0a27-4b99-abcc-284db2cdeb73",
+  18.395502,
+  -67.191848,
+  "Aguada",
+  "review",
+  9.8
+ ],
+ "balneario-publico-de-boqueron": [
+  "ff03fc71-2b0a-4478-8d65-653b49fbc13d",
+  18.013296,
+  -67.171846,
+  "Cabo Rojo",
+  "checked",
+  124.5
+ ],
+ "balneario-punta-guilarte": [
+  "fe7a23de-2642-402f-99c3-7485b1b16ef7",
+  17.9637985,
+  -66.0378481,
+  "Arroyo",
+  "checked",
+  114.8
+ ],
+ "balneario-punta-salinas": [
+  "59b87cfb-6140-4e3f-9d40-fd72713a2544",
+  18.4738,
+  -66.1861,
+  "Toa Baja",
+  "checked",
+  15.8
+ ],
+ "balneario-punta-santiago-humacao": [
+  "1aa13859-08b7-4719-8fa6-438812e9b110",
+  18.1693,
+  -65.741,
+  "Humacao",
+  "review",
+  6.6
+ ],
+ "balneario-tres-hermanos": [
+  "a7146fad-dc91-4519-b5cb-34660ad18579",
+  18.290266,
+  -67.191718,
+  "Rincon",
+  "town",
+  318.1
+ ],
+ "bandera-de-playa-buye": [
+  "8f7bb232-3f90-44f3-8498-57030c9dd04f",
+  18.052147,
+  -67.199908,
+  "Cabo Rojo",
+  "checked",
+  9.4
+ ],
+ "banquito-frente-al-mar": [
+  "a828c7e4-cd07-4ba2-acd0-5c5513032e30",
+  18.360009,
+  -67.270254,
+  "Aguada",
+  "town",
+  31.6
+ ],
+ "barrero-los-almendros": [
+  "74cc1914-ba18-4f76-b8a5-fc02f5deaed8",
+  18.3345,
+  -67.246,
+  "Rincon",
+  "review",
+  522.1
+ ],
+ "bizarreta-beach": [
+  "9a7250af-801a-42d8-9554-0e9b052b0e73",
+  17.990574,
+  -66.461982,
+  "Juana Diaz",
+  "checked",
+  24.2
+ ],
+ "black-eagle-beach": [
+  "543548cf-0872-4bca-88e1-869285036479",
+  18.344204,
+  -67.260694,
+  "Rincon",
+  "checked",
+  3.4
+ ],
+ "blue-hole-reef-access": [
+  "aedd029a-857c-49ed-b196-09ace66d5317",
+  18.4868,
+  -67.0632,
+  "Isabela",
+  "changed",
+  4.6
+ ],
+ "boca-de-camuy-river-mouth": [
+  "8637764b-7065-4037-9f7e-7d8065b088e9",
+  18.489,
+  -66.9026,
+  "Camuy",
+  "changed",
+  6.7
+ ],
+ "boca-de-cangrejos-east-spit-loiza-side": [
+  "f0e4c064-5426-4336-a36f-69fd47512c60",
+  18.4599,
+  -65.993,
+  "Loiza",
+  "review",
+  45.8
+ ],
+ "boca-de-cangrejos-mouth": [
+  "b41d1399-019a-4631-88ba-8fdacb69af6b",
+  18.4585359,
+  -65.9939419,
+  "Carolina",
+  "checked",
+  115.9
+ ],
+ "boca-quebrada-vieques": [
+  "e69ce8d5-c197-45b6-b8f0-4a2d2b129e5a",
+  18.0885,
+  -65.4703,
+  "Vieques",
+  "review",
+  125.7
+ ],
+ "boqueron-north-spit": [
+  "7874c79e-4642-454e-8fc7-7aa8206a0fb3",
+  18.0356,
+  -67.164,
+  "Cabo Rojo",
+  "review",
+  1203.6
+ ],
+ "boqueron-south-flats": [
+  "eb91bcd4-7119-4a5f-b043-e90914f36138",
+  18.0109,
+  -67.1748,
+  "Cabo Rojo",
+  "review",
+  1.5
+ ],
+ "boquillas-beach": [
+  "4aae0360-54b7-4f95-a410-45b2ae2e5e18",
+  18.477952,
+  -66.509275,
+  "Manati",
+  "review",
+  19.0
+ ],
+ "borinquen-beach": [
+  "06e1d7dc-2490-4c5e-8b34-43486f094e5b",
+  18.4906436,
+  -67.1557946,
+  "Aguadilla",
+  "checked",
+  15.4
+ ],
+ "boulder-beach": [
+  "4087039b-6184-45c8-ba62-775870dbd520",
+  18.441835,
+  -67.157492,
+  "Aguadilla",
+  "prior",
+  2.4
+ ],
+ "buye-beach": [
+  "62898af8-8601-489e-9dee-675b6dd76a77",
+  18.0497,
+  -67.1985,
+  "Cabo Rojo",
+  "checked",
+  21.8
+ ],
+ "buye-south-point": [
+  "bc542d1b-ab24-4437-9a1c-e0475023ccf1",
+  18.0749,
+  -67.1927,
+  "Cabo Rojo",
+  "review",
+  41.4
+ ],
+ "buyones-beach": [
+  "63dc5424-b65e-421c-96ca-8a4c97cf49a6",
+  17.973839,
+  -66.550589,
+  "Ponce",
+  "checked",
+  10.5
+ ],
+ "cabezas-de-san-juan-reserve-shore": [
+  "80a0d8ae-8860-44db-b6c7-78c3ae50de69",
+  18.38134,
+  -65.6179393,
+  "Fajardo",
+  "review",
+  232.3
+ ],
+ "caja-de-muertos-beach": [
+  "2607f474-38e1-43a4-8ab3-d8d7204651af",
+  17.888649,
+  -66.526789,
+  "Ponce",
+  "prior",
+  55.3
+ ],
+ "camuy-playa-spot": [
+  "194357bf-18b2-4d92-bd00-b345a51c00ee",
+  18.489999,
+  -66.856059,
+  "Camuy",
+  "review",
+  58.6
+ ],
+ "canal-beach": [
+  "c1a2aed8-d8d9-48a0-9c1a-d5c05e230947",
+  18.333598,
+  -67.253219,
+  "Rincon",
+  "checked",
+  18.2
+ ],
+ "canto-las-piedras-beach": [
+  "bf9532ca-447c-42dc-a2ce-1c9aa650f3f1",
+  18.438665,
+  -67.156176,
+  "Aguadilla",
+  "changed",
+  3.1
+ ],
+ "caracas-beach": [
+  "fe8283ad-a8a5-4b6c-a503-1dc5fe612cbd",
+  18.10839,
+  -65.41307,
+  "Vieques",
+  "checked",
+  0.2
+ ],
+ "caracas-red-beach": [
+  "e2e9ede2-8558-4330-9b7a-66eed013cc2b",
+  18.1166,
+  -65.4404,
+  "Vieques",
+  "review",
+  1121.0
+ ],
+ "carlos-rosario-beach": [
+  "30958a5b-c2c6-4678-9312-1c0e84e71e88",
+  18.3245,
+  -65.3298,
+  "Culebra",
+  "checked",
+  15.4
+ ],
+ "carrizal-shore": [
+  "18319bdb-8c8f-461d-b439-95adf9b6eb1c",
+  18.4972,
+  -66.8429,
+  "Hatillo",
+  "review",
+  811.8
+ ],
+ "cayo-aurora-gilligans-island": [
+  "679d37a5-61a3-4000-9478-06398470f60a",
+  17.9422019,
+  -66.8730541,
+  "Guanica",
+  "checked",
+  3.7
+ ],
+ "cayo-caracoles-sandbar": [
+  "0a84e9a9-b8b7-4857-811f-8ab8b226da3c",
+  17.9678,
+  -67.04,
+  "Lajas",
+  "changed",
+  18.1
+ ],
+ "cayo-diablo-reef-stop": [
+  "80c95604-bf01-44e3-8f17-71267e884a39",
+  18.3708,
+  -65.5588,
+  "Fajardo",
+  "review",
+  232.1
+ ],
+ "cayo-enrique": [
+  "62eaf96b-f62e-4efe-909b-d2c7e8db4805",
+  17.9573231,
+  -67.0427504,
+  "Lajas",
+  "prior",
+  8.4
+ ],
+ "cayo-icacos-la-cordillera": [
+  "e7c87206-2f4b-49f5-9e98-687be15c882e",
+  18.38634,
+  -65.5887727,
+  "Fajardo",
+  "changed",
+  39.3
+ ],
+ "cayo-matias-salinas": [
+  "1ccd1e8b-fb77-4a4b-b68c-5fe287e4efdc",
+  17.9353628,
+  -66.2879745,
+  "Salinas",
+  "checked",
+  1.2
+ ],
+ "caza-y-pesca-beach": [
+  "de5a01dc-d2fc-472e-beb5-f8c340b848ab",
+  18.473437,
+  -66.714407,
+  "Arecibo",
+  "review",
+  32.4
+ ],
+ "caza-y-pesca-playa": [
+  "dc0e41c0-b740-4448-9eb4-266104a4db9c",
+  18.481212,
+  -66.684288,
+  "Arecibo",
+  "checked",
+  7.0
+ ],
+ "cerro-gordo-east-cove": [
+  "75cec479-ed23-4e6e-b3a2-932ce87e46e5",
+  18.4833,
+  -66.3474,
+  "Vega Alta",
+  "review",
+  14.3
+ ],
+ "cerro-gordo-shore-north-aerostat": [
+  "5551c24d-3cd5-485e-a6e1-87927a61ca0e",
+  18.5032,
+  -67.1579,
+  "Aguadilla",
+  "review",
+  987.2
+ ],
+ "cerro-gordo-west-point": [
+  "328044b9-ebea-4682-906f-08239d2b17df",
+  18.4813,
+  -66.3591,
+  "Vega Alta",
+  "review",
+  488.6
+ ],
+ "charco-el-hippie": [
+  "a8219a0f-358e-4195-9892-25905b189774",
+  18.2458405,
+  -65.7870139,
+  "Naguabo",
+  "review",
+  7615.5
+ ],
+ "cibuco-mouth-west-side": [
+  "a86ec5b6-7fa3-4c24-8b7e-6cd1d8ebd77f",
+  18.4686,
+  -66.4339,
+  "Vega Baja",
+  "review",
+  1319.8
+ ],
+ "colon-beach": [
+  "bf72212f-5771-444e-8007-4c3161441bda",
+  18.414181,
+  -67.161684,
+  "Aguadilla",
+  "town",
+  11.1
+ ],
+ "columpio-playa-escalera": [
+  "0f15cf38-de92-4bd5-b1cb-a261fbf0d1db",
+  18.347296,
+  -67.26313,
+  "Aguada",
+  "town",
+  3.2
+ ],
+ "combate-beach": [
+  "92087461-079b-4087-9b8f-61fe8a70f80c",
+  17.9766404,
+  -67.2127867,
+  "Cabo Rojo",
+  "checked",
+  7.8
+ ],
+ "combate-playa-bohios-el-poblado-combate": [
+  "69d8fd05-4ab6-4242-a0ad-5e60ce432066",
+  17.981456,
+  -67.214266,
+  "Cabo Rojo",
+  "checked",
+  8.4
+ ],
+ "condado-beach": [
+  "a1a63138-ce11-4aed-a395-539485fde9c5",
+  18.4599451,
+  -66.0779437,
+  "San Juan",
+  "checked",
+  0.4
+ ],
+ "condado-playita-ochoa-pocket": [
+  "a9d0727f-9b1e-4524-946a-0767724b3a69",
+  18.4561,
+  -66.0835,
+  "San Juan",
+  "review",
+  169.7
+ ],
+ "corazon-de-isabela": [
+  "21dc5d6f-fb3d-41a5-8aa7-c90e92d3e800",
+  18.514858,
+  -67.052576,
+  "Isabela",
+  "prior",
+  41.6
+ ],
+ "corcega-beach": [
+  "5976826c-f29c-448d-ab8e-3bf57582c4e2",
+  18.3194338,
+  -67.2463354,
+  "Rincon",
+  "checked",
+  17.3
+ ],
+ "crash-boat-beach": [
+  "18ca775f-4e0c-4f92-b913-8a73e1b3fede",
+  18.458731,
+  -67.164016,
+  "Aguadilla",
+  "checked",
+  35.4
+ ],
+ "crash-boat-north-reef-outer": [
+  "b6c9fe4e-1319-482d-be20-57c97b99ad9b",
+  18.4571273,
+  -67.1626734,
+  "Aguadilla",
+  "review",
+  32.4
+ ],
+ "crash-boat-south-almirante-beach": [
+  "bff24c43-c392-47f0-a0d1-92fbde4c603b",
+  18.4536,
+  -67.1668,
+  "Aguadilla",
+  "review",
+  412.1
+ ],
+ "cueva-de-las-golondrinas-cove": [
+  "a9319ed6-d4ea-437b-bf2c-3d0f79622d23",
+  18.492,
+  -66.98,
+  "Isabela",
+  "checked",
+  57.2
+ ],
+ "cueva-del-indio-shore": [
+  "07c6a004-6675-4da2-831f-ad376e3f3ae0",
+  18.4826,
+  -66.9618,
+  "Arecibo",
+  "changed",
+  22.3
+ ],
+ "cueva-maria-de-la-cruz-shore": [
+  "079774c2-e100-4b3a-a74d-c5ed51a646cf",
+  18.4413,
+  -65.9017,
+  "Loiza",
+  "review",
+  868.9
+ ],
+ "dogmans-beach": [
+  "034e28ac-b62f-493c-beb4-dd6574ec4949",
+  18.3579,
+  -67.2637,
+  "Rincon",
+  "review",
+  592.4
+ ],
+ "domes-beach": [
+  "05e5ad02-6346-4ae2-af26-3c8e522e3890",
+  18.3646,
+  -67.2697,
+  "Rincon",
+  "checked",
+  18.4
+ ],
+ "don-antonios-beach": [
+  "6ffe3bc4-c78f-480a-998d-6523131d8584",
+  18.371494,
+  -67.253774,
+  "Rincon",
+  "checked",
+  22.2
+ ],
+ "dorado-beach-a-ritz-carlton-reserve": [
+  "34ad2c34-d46b-498a-889b-66711dce34e9",
+  18.475373,
+  -66.300461,
+  "Dorado",
+  "prior",
+  87.7
+ ],
+ "dorado-beach-east-north-gate": [
+  "73e378f6-3a0a-4f0d-a6fc-4eb93f576653",
+  18.466393,
+  -66.290001,
+  "Dorado",
+  "review",
+  635.8
+ ],
+ "dorado-beach-east-south-gate": [
+  "fc226761-923e-4368-a299-44cf3aa5eef8",
+  18.455438,
+  -66.289806,
+  "Dorado",
+  "review",
+  1832.9
+ ],
+ "dorado-east-reef-shore": [
+  "228a7cae-2cbf-4906-b0c0-f978b9cc3d70",
+  18.4615,
+  -66.2641,
+  "Dorado",
+  "review",
+  536.6
+ ],
+ "dorado-reef-beach-playa-publica": [
+  "61c37c73-7e9b-4c4b-8c28-cf201a82387d",
+  18.474288,
+  -66.311717,
+  "Dorado",
+  "review",
+  81.3
+ ],
+ "el-cocal-beach": [
+  "160c6caf-b7a4-4fdd-bb01-720fca4915ec",
+  18.013261,
+  -65.847704,
+  "Maunabo",
+  "town",
+  3.7
+ ],
+ "el-faro-beach": [
+  "c561022a-35e5-43d0-9290-7519fe3c33b3",
+  18.479037,
+  -66.700083,
+  "Arecibo",
+  "checked",
+  22.6
+ ],
+ "el-faro-de-rincon": [
+  "a4f52267-3166-47d1-9f3f-6e923da234f1",
+  18.362904,
+  -67.271112,
+  "Aguada",
+  "town",
+  17.2
+ ],
+ "el-faro-los-morrillos-cove-east": [
+  "ede17c5c-1a40-40b4-8d03-7e8a85793486",
+  17.9398,
+  -67.1984,
+  "Cabo Rojo",
+  "review",
+  275.4
+ ],
+ "el-gallito-gringo-beach": [
+  "d8738ac3-4a02-42ed-8541-74baaa6187cb",
+  18.141831,
+  -65.475514,
+  "Vieques",
+  "checked",
+  9.8
+ ],
+ "el-mani-beach": [
+  "666bb351-07cf-400d-930e-530b2898bb3a",
+  18.2255,
+  -67.16,
+  "Mayaguez",
+  "changed",
+  66.9
+ ],
+ "el-tuque-beach": [
+  "01a976b0-cd1e-4b7d-b094-98b97a94629e",
+  17.9865,
+  -66.6952,
+  "Ponce",
+  "review",
+  1037.4
+ ],
+ "emajaguas-beach-house": [
+  "816228fa-8847-4e0a-9cb0-9e2e105c9032",
+  18.006662,
+  -65.870365,
+  "Maunabo",
+  "prior",
+  12.0
+ ],
+ "embassy-suites-by-hilton-dorado-del-mar-beach-resort": [
+  "470e1752-b8df-41bc-8179-8cf37fe3a5a2",
+  18.478981,
+  -66.273776,
+  "Dorado",
+  "prior",
+  6.5
+ ],
+ "escondida-beach": [
+  "0842768e-e53f-483a-abe4-d9cd1185ac37",
+  18.46885,
+  -66.469191,
+  "Manati",
+  "checked",
+  17.9
+ ],
+ "esperanza-beach-malecon": [
+  "36dd3e62-b179-4b3d-95a4-e4baf0f98863",
+  18.0946399,
+  -65.4721588,
+  "Vieques",
+  "checked",
+  25.9
+ ],
+ "esperanza-idrach": [
+  "7b1c007a-ec93-4968-8952-558a47e94fd4",
+  17.964709,
+  -66.908027,
+  "Guanica",
+  "checked",
+  0.3
+ ],
+ "espinar-beach": [
+  "3a5f2682-8e82-4106-b6e7-b4cc96a2421e",
+  18.3915925,
+  -67.1962738,
+  "Aguada",
+  "review",
+  27.3
+ ],
+ "esquinita-maria-playita": [
+  "42fc8726-4c43-4edf-b7f0-8b89b75e0904",
+  17.96397,
+  -66.613746,
+  "Ponce",
+  "prior",
+  2.5
+ ],
+ "estacionamiento-playa-penon-amador": [
+  "96861085-457f-40ee-9be5-d717392f52f2",
+  18.49085,
+  -66.867028,
+  "Camuy",
+  "review",
+  9.1
+ ],
+ "fishing-spot-la-guancha": [
+  "993906b3-0709-40a3-b372-526615296902",
+  17.967124,
+  -66.608942,
+  "Ponce",
+  "prior",
+  5.8
+ ],
+ "flamenco-beach": [
+  "d5d51681-f744-4054-b76a-2f9b98a7b2f6",
+  18.328,
+  -65.3153,
+  "Culebra",
+  "checked",
+  99.1
+ ],
+ "flechas-beach-house": [
+  "7d134690-67c0-4467-b072-597891d14891",
+  18.157794,
+  -65.760012,
+  "Humacao",
+  "review",
+  226.9
+ ],
+ "fuerte-capron": [
+  "efd30444-0236-434d-a3b6-e82bab59e013",
+  17.960999,
+  -66.902863,
+  "Guanica",
+  "review",
+  363.9
+ ],
+ "gas-chambers": [
+  "f86a2f8f-5a07-40a8-bdfa-523b422e1d3a",
+  18.460193,
+  -67.165582,
+  "Aguadilla",
+  "checked",
+  14.9
+ ],
+ "gasolina-beach-club": [
+  "fb175f68-0117-45c6-89a4-e0c2b27cedf5",
+  18.422888,
+  -66.074363,
+  "Arecibo",
+  "review",
+  567.2
+ ],
+ "gilligans-island": [
+  "74028052-6a0a-450f-b6b1-ef12d71b1464",
+  17.942468,
+  -66.871009,
+  "Guanica",
+  "checked",
+  30.7
+ ],
+ "guajataca-beach-quebradillas-side": [
+  "1f14493a-cfc4-406d-a409-203a848cc1f2",
+  18.489,
+  -66.9594,
+  "Quebradillas",
+  "changed",
+  9.1
+ ],
+ "guanica": [
+  "ad2fbfba-e37b-4c86-b6e6-0f108549e8b1",
+  17.998127,
+  -66.927319,
+  "Guanica",
+  "review",
+  2792.9
+ ],
+ "guaniquilla-reserve-shore": [
+  "83eb2483-a20c-4d92-ac93-4f3376d976d1",
+  18.0414439,
+  -67.2027776,
+  "Cabo Rojo",
+  "review",
+  166.0
+ ],
+ "heaven-beach": [
+  "11060a0d-de2b-4249-b560-b8aca884e417",
+  17.931695,
+  -66.935534,
+  "Guanica",
+  "checked",
+  5.4
+ ],
+ "hidden-beach": [
+  "7753699a-f244-45c8-8434-42cd514ab025",
+  17.934151,
+  -66.956684,
+  "Guanica",
+  "review",
+  2.2
+ ],
+ "hobie-beach": [
+  "d78adbd6-56d3-4a83-b80a-6d4f8e2d8747",
+  18.443908,
+  -66.024006,
+  "Carolina",
+  "checked",
+  58.1
+ ],
+ "hoya-mala-pocket-hatillo": [
+  "a6435bb8-dadf-42b4-84b4-f273af4f6df0",
+  18.5028,
+  -66.8168,
+  "Hatillo",
+  "review",
+  1000.0
+ ],
+ "humacao-nature-preserve": [
+  "3a52834d-a05b-4ddd-a3cf-a0a74d862c11",
+  18.150645,
+  -65.772092,
+  "Humacao",
+  "checked",
+  318.8
+ ],
+ "ishibori-jobos-east-pocket": [
+  "45c8038a-d8d5-4309-8cd2-598c298ab5a9",
+  18.5112,
+  -67.0819,
+  "Isabela",
+  "review",
+  291.3
+ ],
+ "isla-caja-de-muertos-coffin-island": [
+  "fda0b59b-110a-4283-b49a-d869f3018c2a",
+  17.893189,
+  -66.521111,
+  "Ponce",
+  "review",
+  219.8
+ ],
+ "isla-culebrita-tortuga-beach": [
+  "cc867644-ea79-4dc4-99d3-4bfd9809eebd",
+  18.3184249,
+  -65.2280577,
+  "Culebra",
+  "changed",
+  6.8
+ ],
+ "isla-de-cabras": [
+  "ab69a40e-be6b-40cc-b810-7b37881861df",
+  18.4709295,
+  -66.1363211,
+  "Toa Baja",
+  "checked",
+  59.1
+ ],
+ "isla-de-ratones-cayo-ratones": [
+  "2633c18e-8a10-4657-93cd-112c54e65e65",
+  18.1976,
+  -67.1608,
+  "Cabo Rojo",
+  "changed",
+  10.1
+ ],
+ "isla-verde-alambique": [
+  "1942f331-97fe-41ee-bd3a-ce2624c4aa80",
+  18.4438415,
+  -66.0214356,
+  "Carolina",
+  "checked",
+  54.0
+ ],
+ "isla-verde-balneario-west-sector": [
+  "0d1ed542-4e52-43d0-bf3b-cab40570fe62",
+  18.4447958,
+  -66.0186136,
+  "Carolina",
+  "review",
+  16.5
+ ],
+ "isla-verde-beach": [
+  "0b4f5888-f849-4c25-82f8-b5e759b82f02",
+  18.444946,
+  -66.014054,
+  "Carolina",
+  "checked",
+  10.3
+ ],
+ "isla-verde-east-sector-near-boca": [
+  "fe27dfb3-f9c5-452d-b6df-2976a4d5a56f",
+  18.4489,
+  -65.9947,
+  "Carolina",
+  "review",
+  255.7
+ ],
+ "isla-verde-pine-grove": [
+  "e8ab8cda-8bf9-44bf-9620-b8708e98bd32",
+  18.4437536,
+  -66.011133,
+  "Carolina",
+  "checked",
+  44.2
+ ],
+ "islabela-beach-resort": [
+  "13487400-4d87-4432-9921-677394193394",
+  18.512663,
+  -67.067364,
+  "Isabela",
+  "prior",
+  45.1
+ ],
+ "islote-beach": [
+  "fb30d4f2-2a7c-46f0-b01b-e568a71db4df",
+  18.4853,
+  -66.7355,
+  "Arecibo",
+  "review",
+  1211.1
+ ],
+ "jagdish-pena-brava-pocket": [
+  "0472de58-cc60-46ec-9d03-9d4a7ca4f78d",
+  18.4719,
+  -67.1572,
+  "Aguadilla",
+  "review",
+  1203.8
+ ],
+ "jobos-beach": [
+  "35f5415d-c1e6-4cb9-9ec8-b4f89b5c3029",
+  18.5142,
+  -67.0753,
+  "Isabela",
+  "checked",
+  26.5
+ ],
+ "joyuda-beach": [
+  "08732079-3122-46d7-bacd-ab1c936355b2",
+  18.113292,
+  -67.182124,
+  "Cabo Rojo",
+  "review",
+  32.7
+ ],
+ "joyuda-strip-beaches": [
+  "9da55246-75f4-438a-a7ce-84dcb8d39385",
+  18.205,
+  -67.16,
+  "Cabo Rojo",
+  "review",
+  541.8
+ ],
+ "kikita-beach": [
+  "cbce3540-44d3-4638-99a6-29b2e03cdc85",
+  18.4775248,
+  -66.2622866,
+  "Dorado",
+  "prior",
+  28.2
+ ],
+ "kikita-beach-house": [
+  "13041750-3e67-42cb-bbaa-0da76fec6281",
+  18.477303,
+  -66.259573,
+  "Dorado",
+  "review",
+  14.3
+ ],
+ "la-boca-rio-grande-de-arecibo": [
+  "b27064d9-68a5-4910-a034-9796d5b93972",
+  18.4728,
+  -66.713,
+  "Arecibo",
+  "changed",
+  42.2
+ ],
+ "la-chata-vieques": [
+  "3c1c8d0f-eb75-44b4-ac85-aebd7ccb45a0",
+  18.157901,
+  -65.4350217,
+  "Vieques",
+  "checked",
+  7.6
+ ],
+ "la-chiva-blue-beach": [
+  "55ee2125-b27e-45b0-a83f-f9ab53421d49",
+  18.1129,
+  -65.3875,
+  "Vieques",
+  "checked",
+  1.6
+ ],
+ "la-cueva-del-indio-cove-isabela-side": [
+  "171005a5-d8ff-4ad7-a63b-6abaa334ac77",
+  18.5059,
+  -67.0252,
+  "Isabela",
+  "review",
+  298.1
+ ],
+ "la-endija-de-blanca": [
+  "9702946d-2b18-45dc-b341-bb5b913b6a73",
+  18.35794,
+  -67.269533,
+  "Aguada",
+  "town",
+  10.2
+ ],
+ "la-guancha-waterfront": [
+  "7c8d661e-090c-46f8-9612-f8cd5d00b543",
+  17.9697,
+  -66.6181,
+  "Ponce",
+  "review",
+  79.1
+ ],
+ "la-marginal": [
+  "9482d550-4923-4497-a6e2-fd9185cbc5c0",
+  18.474208,
+  -66.726763,
+  "Arecibo",
+  "prior",
+  23.5
+ ],
+ "la-ocho-escambron-east-reef": [
+  "5ade0a6b-534d-43b5-a7a4-b6e9cea33579",
+  18.4666,
+  -66.0849,
+  "San Juan",
+  "review",
+  84.8
+ ],
+ "la-pared-luquillo": [
+  "93e8fe8d-b714-4901-8aed-a4a00e64a1aa",
+  18.377,
+  -65.7151,
+  "Luquillo",
+  "checked",
+  21.0
+ ],
+ "la-parguera-bioluminescent-bay-entry": [
+  "eab4f1cc-54a7-4a28-94db-db2aa757ebb2",
+  17.9738,
+  -67.0289,
+  "Lajas",
+  "review",
+  144.5
+ ],
+ "la-parguera-waterfront": [
+  "5469d0db-30d2-4db1-97a0-77f2cda3ee7c",
+  17.9722,
+  -67.0458,
+  "Lajas",
+  "changed",
+  15.4
+ ],
+ "la-plata-platita": [
+  "18d6eb00-0f09-43b2-9191-03f9c9a799f1",
+  18.0958,
+  -65.4046,
+  "Vieques",
+  "review",
+  1294.5
+ ],
+ "la-playuela-cabo-rojo-puerto-rico": [
+  "6ba10f05-2912-4197-b8b3-4fc87abf9bfa",
+  18.086627,
+  -67.145735,
+  "Cabo Rojo",
+  "review",
+  4418.6
+ ],
+ "la-playuela-playa-sucia": [
+  "7ee92e9a-71fa-4127-bd5c-fc961fe68ab5",
+  17.936031,
+  -67.189038,
+  "Cabo Rojo",
+  "checked",
+  6.1
+ ],
+ "la-pocita-de-mimosa": [
+  "69907ee7-2d30-4b30-9327-e332f1385405",
+  18.380396,
+  -65.626722,
+  "Fajardo",
+  "prior",
+  19.8
+ ],
+ "la-pocita-de-pinones-east-pool": [
+  "2029990c-6a2f-4d15-be51-e98ad4fdcb18",
+  18.4631,
+  -65.9637,
+  "Loiza",
+  "review",
+  1052.1
+ ],
+ "la-posita-pinones": [
+  "c0a27892-6a9a-426e-8a5c-6650e7e3a236",
+  18.4544601,
+  -65.9686675,
+  "Loiza",
+  "prior",
+  1.4
+ ],
+ "la-villa-pesquera-mayaguez": [
+  "4e18b90a-28a1-4417-95ae-0ffd04f7c175",
+  18.1999,
+  -67.1519,
+  "Mayaguez",
+  "changed",
+  49.7
+ ],
+ "lamela-beach": [
+  "e1865da8-e26e-4567-9238-9c638374bf47",
+  18.065794,
+  -67.196847,
+  "Cabo Rojo",
+  "review",
+  18.3
+ ],
+ "las-criollas-beach": [
+  "53ed3b76-f8f6-4d39-bb65-7039b89e7bc3",
+  18.4844,
+  -66.577458,
+  "Barceloneta",
+  "checked",
+  8.2
+ ],
+ "las-croabas-waterfront": [
+  "92036e31-0527-42a7-b87a-66bb70e8c797",
+  18.371841,
+  -65.649139,
+  "Fajardo",
+  "changed",
+  36.1
+ ],
+ "las-palmas-beach": [
+  "cb638082-4150-4623-a52f-583af62aa8fd",
+  18.475225,
+  -66.500422,
+  "Manati",
+  "checked",
+  16.5
+ ],
+ "las-palmitas-barceloneta": [
+  "3c6f22e6-1f3a-4fa6-b8be-2247696b4e3d",
+  18.4714,
+  -66.5471,
+  "Barceloneta",
+  "review",
+  103.3
+ ],
+ "las-positas-del-lido": [
+  "7bbb76a2-99fb-4ef4-ac0a-ed18fc538b35",
+  18.489733,
+  -66.409918,
+  "Vega Baja",
+  "checked",
+  10.9
+ ],
+ "las-salinas-shore": [
+  "ca85931b-7892-4a1c-b7c0-f645eefe0b0d",
+  17.9819,
+  -67.1859,
+  "Cabo Rojo",
+  "review",
+  1596.2
+ ],
+ "litoral-north-pocket": [
+  "2a373ad5-6152-459f-8088-1e95ac0e8b09",
+  18.2059,
+  -67.1459,
+  "Mayaguez",
+  "review",
+  54.3
+ ],
+ "little-malibu": [
+  "aea136d0-9e2e-4e53-9890-b0bf0a8de010",
+  18.340396,
+  -67.254975,
+  "Rincon",
+  "review",
+  76.5
+ ],
+ "los-morrillos-arecibo": [
+  "f43b2f2e-2c15-482c-b97b-b070950fe587",
+  18.4824446,
+  -66.7004526,
+  "Arecibo",
+  "checked",
+  15.0
+ ],
+ "los-pescadores": [
+  "1aba91db-24d2-4114-a20f-152d6bac3d0d",
+  17.972549,
+  -67.051449,
+  "Lajas",
+  "review",
+  28.8
+ ],
+ "los-pinos-beach": [
+  "182248a0-186d-4785-897e-b2edffdf40bd",
+  18.490587,
+  -66.849887,
+  "Camuy",
+  "prior",
+  29.3
+ ],
+ "los-pozos": [
+  "39dcee27-4d99-4285-9c77-0a75c088948d",
+  17.999632,
+  -67.203272,
+  "Cabo Rojo",
+  "checked",
+  1.5
+ ],
+ "los-pozos-beach": [
+  "86c6dbbc-88a6-4787-86d7-553f23774896",
+  18.002186,
+  -67.19768,
+  "Cabo Rojo",
+  "checked",
+  10.7
+ ],
+ "los-tubos-beach": [
+  "926f5d77-8af9-4b04-a8e1-c547b262a2d3",
+  18.469254,
+  -66.454645,
+  "Manati",
+  "checked",
+  32.0
+ ],
+ "los-tubos-manati": [
+  "7c1eface-09be-486b-8f06-7ce7d0bf9a8a",
+  18.4519,
+  -66.4856,
+  "Manati",
+  "review",
+  2178.1
+ ],
+ "lucia-beach-resort": [
+  "e1baef52-9e2e-424f-ae38-e274f22d3bf3",
+  18.043534,
+  -65.835012,
+  "Yabucoa",
+  "review",
+  177.7
+ ],
+ "luis-pena-beach": [
+  "796658e6-c53b-4c60-abc9-f9b7227d10e1",
+  18.311067,
+  -65.332936,
+  "Culebra",
+  "checked",
+  29.5
+ ],
+ "macho-beach": [
+  "eb393f52-b69c-422d-82d7-52285e363274",
+  18.263567,
+  -65.630715,
+  "Ceiba",
+  "checked",
+  23.7
+ ],
+ "mameyal-beach": [
+  "00a932ae-7fe6-414f-aa20-8c74c8c8e116",
+  18.479338,
+  -66.267235,
+  "Dorado",
+  "checked",
+  15.1
+ ],
+ "mameyes-river-mouth": [
+  "a29f192f-5130-4faf-845a-7087e9c683dc",
+  18.4029,
+  -65.7522,
+  "Rio Grande",
+  "changed",
+  14.9
+ ],
+ "mameyito-aguada-pocket": [
+  "af2e2a6f-3404-42fb-a794-6ce83760f290",
+  18.3916775,
+  -67.1959535,
+  "Aguada",
+  "checked",
+  23.3
+ ],
+ "manglillo-chiquito": [
+  "5db9adc9-d180-4238-b28d-ea4cac27d966",
+  17.932838,
+  -66.952077,
+  "Guanica",
+  "checked",
+  13.3
+ ],
+ "mar-chiquita": [
+  "2525903c-85b5-4d60-b0ad-05c6f8f47d4a",
+  18.4727,
+  -66.4854,
+  "Manati",
+  "checked",
+  5.4
+ ],
+ "mar-chiquita-east-ledge": [
+  "acaa3114-3479-4178-ab50-0660958aaf51",
+  18.4959,
+  -66.5377,
+  "Manati",
+  "review",
+  1256.6
+ ],
+ "mar-chiquita-village": [
+  "7de556cb-3e91-4b21-b8e9-3f3e0bb08ec5",
+  18.468356,
+  -66.481789,
+  "Manati",
+  "review",
+  312.5
+ ],
+ "mar-chiquita-west-flats": [
+  "99a55a78-55d4-41f4-9e4b-7e17f8a6cafd",
+  18.4931,
+  -66.5436,
+  "Manati",
+  "review",
+  687.9
+ ],
+ "marias-beach": [
+  "06d0bfb4-3ba9-46dc-97a3-b8113259665d",
+  18.35794,
+  -67.2695332,
+  "Rincon",
+  "checked",
+  10.2
+ ],
+ "marina-de-salinas-shore": [
+  "94737a86-defc-4735-a417-aae5c17c2468",
+  17.9708,
+  -66.2972,
+  "Salinas",
+  "changed",
+  14.3
+ ],
+ "martinica-beach": [
+  "21da5e24-4644-436c-8062-86d06b120468",
+  18.4455,
+  -67.1545,
+  "Aguadilla",
+  "changed",
+  2.8
+ ],
+ "mata-la-gata": [
+  "71994220-a787-4276-9b22-23e37ffc6d04",
+  17.959968,
+  -67.0382413,
+  "Lajas",
+  "checked",
+  11.0
+ ],
+ "media-luna-vieques": [
+  "6de1cf9b-2996-4394-a2ea-52a49c193d0f",
+  18.0913,
+  -65.4501,
+  "Vieques",
+  "checked",
+  5.6
+ ],
+ "melones-beach": [
+  "d90a9446-4d46-43f5-9dbf-5bc82c71dad5",
+  18.303,
+  -65.3107,
+  "Culebra",
+  "changed",
+  8.5
+ ],
+ "middles": [
+  "507a9563-39f0-4bd3-9d97-f5f09dc969ec",
+  18.5175,
+  -67.0978,
+  "Isabela",
+  "review",
+  228.6
+ ],
+ "middles-beach": [
+  "43520f41-ed01-4d4f-90ca-d12b75eeb750",
+  18.512524,
+  -67.041251,
+  "Isabela",
+  "checked",
+  65.1
+ ],
+ "montones-beach": [
+  "e1755b9e-3a09-4ee0-ac87-6932ea8d330b",
+  18.5135,
+  -67.0655,
+  "Isabela",
+  "checked",
+  0.8
+ ],
+ "mosquito-bay-beach": [
+  "c3d06ad2-8642-4d04-a0a8-a2641d70af95",
+  18.09802,
+  -65.44127,
+  "Vieques",
+  "review",
+  35.4
+ ],
+ "mosquito-pier-rompeolas": [
+  "b57451b0-f28c-41a7-9e16-7de254c9d24a",
+  18.1577,
+  -65.4704,
+  "Vieques",
+  "changed",
+  13.0
+ ],
+ "muelle-de-azucar-beach": [
+  "19fc86c5-e300-454c-b95a-c413d4f96448",
+  18.445492,
+  -67.159515,
+  "Aguadilla",
+  "prior",
+  4.6
+ ],
+ "navio-beach": [
+  "6cc2ad3b-fd91-489f-a03e-8fd55016b252",
+  18.0922021,
+  -65.4442909,
+  "Vieques",
+  "checked",
+  7.4
+ ],
+ "ocean-park-barbosa-segment": [
+  "175baa52-b784-4b1b-bbe5-7b71fdea47c5",
+  18.4529,
+  -66.0657,
+  "San Juan",
+  "review",
+  409.3
+ ],
+ "ocean-park-beach": [
+  "d1bb8b4d-64f4-4d4d-8fa0-ce4d129ca1fa",
+  18.453,
+  -66.0495,
+  "San Juan",
+  "checked",
+  3.0
+ ],
+ "ojo-del-buey": [
+  "93e0e393-57dc-4f40-9e44-568370cb7d75",
+  18.4638,
+  -66.273,
+  "Dorado",
+  "changed",
+  18.2
+ ],
+ "palmas-del-mar-beach": [
+  "eb5256a8-4101-4542-99ec-d5e80d88b8d5",
+  18.087924,
+  -65.794237,
+  "Humacao",
+  "checked",
+  9.8
+ ],
+ "palmas-del-mar-harbor-cove": [
+  "bb3f3a4d-d6f2-477e-8cc7-6e8f6ae13bb6",
+  18.0919,
+  -65.8093,
+  "Humacao",
+  "review",
+  1565.4
+ ],
+ "parada-vista-al-mar": [
+  "fb0a9a37-6f68-49af-b68b-04aaca49dbf2",
+  17.977235,
+  -66.697272,
+  "Ponce",
+  "prior",
+  3.9
+ ],
+ "parda-beach": [
+  "f7ff41e9-9189-4524-83b0-101cb6ada020",
+  17.942476,
+  -66.931484,
+  "Guanica",
+  "checked",
+  5.4
+ ],
+ "parque-del-litoral-shore": [
+  "6f74a726-292b-4c8b-92c7-2dbb993b310b",
+  18.201,
+  -67.142,
+  "Mayaguez",
+  "changed",
+  78.3
+ ],
+ "paseo-de-aguadilla": [
+  "b8e4b2ec-89ad-4114-9a25-84e7cecb0edc",
+  18.41956,
+  -67.156253,
+  "Aguadilla",
+  "checked",
+  17.8
+ ],
+ "paseo-lineal-isabela": [
+  "78416e87-ab39-44bd-bd5a-b47c2c0da4ad",
+  18.512168,
+  -67.046742,
+  "Isabela",
+  "prior",
+  169.4
+ ],
+ "pastillo-beach": [
+  "3ad6231e-1213-471d-aae9-e0b44bc24bb0",
+  18.4736,
+  -66.9489,
+  "Isabela",
+  "changed",
+  47.8
+ ],
+ "pata-prieta-secret-beach": [
+  "85ec3650-ba5c-4e60-8858-41cdb6ecb3f1",
+  18.0925,
+  -65.4475,
+  "Vieques",
+  "review",
+  237.8
+ ],
+ "pena-blanca-aguadilla": [
+  "9c5e706c-7209-496b-ba38-623e9f205471",
+  18.472243,
+  -67.168947,
+  "Aguadilla",
+  "checked",
+  1.9
+ ],
+ "pena-blanca-wishing-well": [
+  "f1b2f341-9e93-4f4a-a3cc-9ce8a8f5e22d",
+  18.4722425,
+  -67.1689469,
+  "Aguadilla",
+  "checked",
+  1.9
+ ],
+ "pena-martinica-beach": [
+  "558fb7c4-d0d2-42bd-8ba2-625e3a2cbd8f",
+  18.507966,
+  -67.136147,
+  "Aguadilla",
+  "review",
+  16.2
+ ],
+ "penon-brusi": [
+  "3d16c2d9-447d-458d-a3f1-14e34d03f70f",
+  18.490141,
+  -66.855869,
+  "Camuy",
+  "checked",
+  44.8
+ ],
+ "pico-de-piedra": [
+  "1ebbf02d-4ea2-499b-ab67-8444f2623f50",
+  18.3826,
+  -67.1877,
+  "Aguada",
+  "changed",
+  53.5
+ ],
+ "piedra-las-guaretas-cueva-de-las-cabras": [
+  "fdb4f330-bed8-4438-8e43-63afc9ec6fa5",
+  18.032906,
+  -65.831043,
+  "Yabucoa",
+  "prior",
+  15.6
+ ],
+ "piedras-beach": [
+  "5c77e48b-c0fb-45bc-aad4-69e3eddc3903",
+  17.978657,
+  -66.44418,
+  "Santa Isabel",
+  "checked",
+  7.1
+ ],
+ "pinones-boardwalk-shore": [
+  "0d60f498-6112-4acb-9051-bf6bb0f0c140",
+  18.4476,
+  -65.907,
+  "Loiza",
+  "changed",
+  10.1
+ ],
+ "pitahaya": [
+  "af89a00e-6fcd-4904-a77f-e7ebdc7135e9",
+  17.952164,
+  -67.132917,
+  "Cabo Rojo",
+  "changed",
+  25.9
+ ],
+ "pitahaya-cove": [
+  "9ec2d967-8630-41fe-ba23-4f9095230b40",
+  17.9559,
+  -67.183,
+  "Cabo Rojo",
+  "review",
+  584.9
+ ],
+ "playa": [
+  "914755c4-76f0-414f-bd94-e1f3918c9ceb",
+  17.986143,
+  -66.611692,
+  "Isabela",
+  "review",
+  938.9
+ ],
+ "playa-abacoa": [
+  "7d79015e-8368-4850-88ca-f56276cfa86e",
+  18.472245,
+  -66.706338,
+  "Arecibo",
+  "prior",
+  26.2
+ ],
+ "playa-arena-negra": [
+  "b0a0d238-a104-4c01-afaa-1657474b4440",
+  17.991382,
+  -65.893824,
+  "Maunabo",
+  "checked",
+  6.6
+ ],
+ "playa-ashford": [
+  "e2903e43-b05b-47d5-82b9-a10f7430fe54",
+  18.456573,
+  -66.064853,
+  "San Juan",
+  "checked",
+  16.6
+ ],
+ "playa-azul": [
+  "f33eb9b1-b40b-4e06-8e5e-734830e2bd8b",
+  18.3807836,
+  -65.7184957,
+  "Luquillo",
+  "changed",
+  14.7
+ ],
+ "playa-azul-luquillo": [
+  "2c7c5e38-fd15-4385-93a9-6cf29a8d9d0c",
+  18.377,
+  -65.7151,
+  "Luquillo",
+  "review",
+  21.0
+ ],
+ "playa-ballena-guanica": [
+  "5d689927-ac2f-488a-b4cd-b4993fd996eb",
+  17.9566297,
+  -66.8562165,
+  "Guanica",
+  "changed",
+  67.9
+ ],
+ "playa-barlovento-beach": [
+  "e54b228c-cc7b-46b3-bafb-09408fb6797e",
+  18.473738,
+  -66.294233,
+  "Dorado",
+  "prior",
+  13.6
+ ],
+ "playa-blaydin": [
+  "e33f3131-a959-4727-88ac-72677b1a8da7",
+  18.1318165,
+  -65.5126709,
+  "Vieques",
+  "prior",
+  14.7
+ ],
+ "playa-brava-culebra": [
+  "37248dac-ab6a-48bf-bcea-458ead631b52",
+  18.3310321,
+  -65.2870068,
+  "Culebra",
+  "changed",
+  10.3
+ ],
+ "playa-california": [
+  "74c85424-6397-4640-9115-f53a860654e7",
+  17.982827,
+  -65.907554,
+  "Maunabo",
+  "prior",
+  33.4
+ ],
+ "playa-canalejo": [
+  "59481cbe-1cb8-408d-9c58-97cbfe2d80d7",
+  18.377729,
+  -65.617662,
+  "Fajardo",
+  "checked",
+  12.5
+ ],
+ "playa-caracoles": [
+  "90c68cbe-928f-4887-b8d1-b3e67ee1f468",
+  18.493078,
+  -66.625218,
+  "Caguas",
+  "town",
+  36.5
+ ],
+ "playa-colora-fajardo": [
+  "b6fe17e0-7af7-453f-b3bc-4e307f1dcf76",
+  18.3769,
+  -65.6412,
+  "Fajardo",
+  "checked",
+  4.9
+ ],
+ "playa-corcega": [
+  "366523c1-2559-4f74-8cb5-89a7ca87d5b5",
+  18.312982,
+  -67.240941,
+  "Rincon",
+  "review",
+  118.7
+ ],
+ "playa-costa-dorado-este": [
+  "50ef3807-957c-4997-824c-ea5d94db79b1",
+  18.479048,
+  -66.271202,
+  "Dorado",
+  "checked",
+  2.4
+ ],
+ "playa-cv-sea": [
+  "a8bec903-baf0-4d3f-9bd4-8e58619a8835",
+  18.449984,
+  -66.036835,
+  "San Juan",
+  "review",
+  18.8
+ ],
+ "playa-datiles": [
+  "5b1e95ae-5427-4c76-8d8e-34a976628534",
+  18.296146,
+  -65.300635,
+  "Culebra",
+  "checked",
+  5.8
+ ],
+ "playa-de-cascajo": [
+  "53142ede-cede-4daa-aad4-9dd41ec39d54",
+  18.292457,
+  -65.295991,
+  "Culebra",
+  "checked",
+  18.3
+ ],
+ "playa-de-elohim": [
+  "96d53b4a-8320-4a55-8d24-3c548454804f",
+  18.486026,
+  -66.676709,
+  "Arecibo",
+  "prior",
+  7.3
+ ],
+ "playa-de-fajardo": [
+  "b92fb9f6-aa74-4351-88ec-67a9adbbb67f",
+  18.36997,
+  -65.638362,
+  "Fajardo",
+  "review",
+  26.4
+ ],
+ "playa-de-guayanilla": [
+  "02f51425-42c7-42dc-a019-3a18fd8a0590",
+  18.006574,
+  -66.767733,
+  "Guayanilla",
+  "checked",
+  9.5
+ ],
+ "playa-de-los-cabes": [
+  "e6c92e85-cf93-4b9f-a579-3ecf818c569b",
+  18.471611,
+  -66.119889,
+  "San Juan",
+  "review",
+  133.0
+ ],
+ "playa-de-luquillo": [
+  "beb6b6e8-c0a8-4d19-82bd-bb3c801d3320",
+  18.386061,
+  -65.729607,
+  "Luquillo",
+  "checked",
+  27.5
+ ],
+ "playa-de-pinones": [
+  "53b74fbf-7aac-463e-b698-bde7db82871b",
+  18.453205,
+  -65.967257,
+  "Loiza",
+  "prior",
+  25.5
+ ],
+ "playa-de-ponce": [
+  "d5b8b6c2-3726-4680-9d51-0d1e37fba823",
+  17.982837,
+  -66.628677,
+  "Ponce",
+  "review",
+  25.6
+ ],
+ "playa-de-salinas": [
+  "eb01402b-adea-456b-8f0f-1035c206d1a2",
+  17.962467,
+  -66.300446,
+  "Salinas",
+  "prior",
+  57.9
+ ],
+ "playa-de-sardinas": [
+  "6fff6925-a18d-4a88-9acf-17df9797e61d",
+  18.302179,
+  -65.303769,
+  "Culebra",
+  "review",
+  31.5
+ ],
+ "playa-de-sardinera": [
+  "8a78f336-ea3c-4e31-84a5-477128517f83",
+  18.476033,
+  -66.296742,
+  "Dorado",
+  "prior",
+  4.6
+ ],
+ "playa-de-vega": [
+  "835b4f0f-63b3-46e1-9b3e-8afd1adb2520",
+  18.4906477,
+  -66.3956018,
+  "Vega Baja",
+  "review",
+  1.1
+ ],
+ "playa-del-capitolio": [
+  "ca086803-cd1b-446f-a969-7ac45b2f32d2",
+  18.467698,
+  -66.105364,
+  "San Juan",
+  "checked",
+  5.2
+ ],
+ "playa-del-pueblo": [
+  "e9b3d681-9e66-4e7c-acc6-6e1847b8faaa",
+  18.454414,
+  -66.056895,
+  "San Juan",
+  "checked",
+  67.9
+ ],
+ "playa-del-sec-balneario-north-sector": [
+  "03fed9f3-9cc1-4536-9625-adf6def83201",
+  18.2208,
+  -67.1609,
+  "Mayaguez",
+  "review",
+  258.1
+ ],
+ "playa-del-tamarindo": [
+  "bf8ef648-578b-4673-b729-0921abfdd653",
+  18.436596,
+  -67.156531,
+  "Aguadilla",
+  "checked",
+  5.3
+ ],
+ "playa-dienero": [
+  "a6868f15-a715-499e-9940-5bcdea3e77cc",
+  18.286901,
+  -65.284324,
+  "Culebra",
+  "checked",
+  52.5
+ ],
+ "playa-dona-lala-beach": [
+  "02e12f0f-8b43-4c10-a533-f6f65b4d6cbe",
+  18.336753,
+  -67.252759,
+  "Rincon",
+  "changed",
+  45.5
+ ],
+ "playa-dorado-del-mar-beach": [
+  "95b59edf-fde9-4eaa-bb8a-499610f98a2b",
+  18.4767223,
+  -66.2771501,
+  "Dorado",
+  "prior",
+  2.5
+ ],
+ "playa-el-convento": [
+  "27d36ac0-4907-4a60-a9e7-0948930b2cfb",
+  18.362174,
+  -65.648773,
+  "Fajardo",
+  "changed",
+  19.0
+ ],
+ "playa-el-guano": [
+  "ac067f4a-cddf-45de-985d-061069e6ba39",
+  18.014949,
+  -65.846112,
+  "Yabucoa",
+  "checked",
+  26.7
+ ],
+ "playa-el-muelle-arecibo": [
+  "f599dda6-a3db-44df-b4fc-53975ae10c62",
+  18.4706,
+  -66.7137,
+  "Arecibo",
+  "review",
+  5.4
+ ],
+ "playa-el-negro": [
+  "b765fc6d-abc3-43c5-ae66-34c0707fe283",
+  18.026372,
+  -65.832377,
+  "Yabucoa",
+  "review",
+  14.2
+ ],
+ "playa-el-unico": [
+  "1ddd9df9-2558-4971-9c06-d8c35921f17b",
+  18.46767,
+  -66.236895,
+  "Dorado",
+  "checked",
+  75.6
+ ],
+ "playa-escondida": [
+  "955a8b97-26d1-444c-8e2f-77cf3d642da6",
+  18.114927,
+  -65.377375,
+  "Vieques",
+  "checked",
+  10.5
+ ],
+ "playa-escondida-fajardo": [
+  "355f2ab5-9546-403a-85e4-9fdbbfbab154",
+  18.3767,
+  -65.6453,
+  "Fajardo",
+  "checked",
+  4.9
+ ],
+ "playa-espinar": [
+  "8b46d2f6-aee8-49b2-a60c-53fbcff7144a",
+  18.409017,
+  -67.170195,
+  "Aguadilla",
+  "town",
+  25.0
+ ],
+ "playa-fortuna-luquillo-west": [
+  "6b007df8-e1d5-41d9-985d-a1135e8f9312",
+  18.3803,
+  -65.7426,
+  "Luquillo",
+  "checked",
+  37.7
+ ],
+ "playa-grande-vieques": [
+  "bcde7a09-303e-4e06-b80d-e88535da81d8",
+  18.0896744,
+  -65.5130475,
+  "Vieques",
+  "checked",
+  19.1
+ ],
+ "playa-guardarraya": [
+  "9635f6f4-c82c-452e-b7ac-a188e5f95704",
+  17.9744,
+  -65.9883,
+  "Patillas",
+  "changed",
+  9.7
+ ],
+ "playa-guayanes-yabucoa": [
+  "c0baac8b-210e-446c-9d19-a19a6a25bca8",
+  18.0618737,
+  -65.8207119,
+  "Yabucoa",
+  "checked",
+  27.4
+ ],
+ "playa-icacos": [
+  "f0d50c5e-8c44-466f-8a7f-192d9cc7afcb",
+  18.063021,
+  -65.799605,
+  "Yabucoa",
+  "review",
+  75.0
+ ],
+ "playa-inches-patillas": [
+  "3ad71050-91bc-40ca-977a-cbb71cf5bbb6",
+  17.9948,
+  -66.0022,
+  "Patillas",
+  "changed",
+  11.8
+ ],
+ "playa-india": [
+  "1324b25e-0d1b-4831-8bba-060c1ffcd18a",
+  18.4634085,
+  -67.1634694,
+  "Aguadilla",
+  "changed",
+  2.1
+ ],
+ "playa-isabela": [
+  "7fe9724d-47a8-4245-97d6-6b303e0e58be",
+  18.508391,
+  -67.026038,
+  "Isabela",
+  "prior",
+  38.8
+ ],
+ "playa-isla-mattei": [
+  "eb00222c-0882-47c8-be6e-4c02a5588427",
+  17.96751,
+  -67.012839,
+  "Lajas",
+  "prior",
+  8.3
+ ],
+ "playa-jaboncillo-guanica": [
+  "1a6bb2ea-e804-47be-901b-3f98af0dc2f6",
+  17.953259,
+  -66.9042928,
+  "Guanica",
+  "checked",
+  6.3
+ ],
+ "playa-jauca": [
+  "80ec2818-c4c1-4814-ae23-9afc8eda98a4",
+  17.9615,
+  -66.4165,
+  "Santa Isabel",
+  "changed",
+  7.7
+ ],
+ "playa-jenchris-arena-negra": [
+  "b47b04e2-a69e-4fb5-b836-952e7467d262",
+  18.474257,
+  -66.73726,
+  "Arecibo",
+  "prior",
+  0.1
+ ],
+ "playa-la-cueva-del-perro-pocket": [
+  "337fbaa8-6f4a-4640-9ef8-a1c71c78513d",
+  18.5018,
+  -66.7108,
+  "Arecibo",
+  "review",
+  2383.7
+ ],
+ "playa-la-esperanza": [
+  "f946b686-0560-4f2e-ae6d-c3e38cd2ce32",
+  18.483953,
+  -66.525678,
+  "Manati",
+  "checked",
+  24.5
+ ],
+ "playa-la-fanduca": [
+  "46f1bfff-dcd7-49cc-b268-cf1474b5e020",
+  18.184594,
+  -65.706978,
+  "Naguabo",
+  "checked",
+  11.7
+ ],
+ "playa-la-jungla": [
+  "15180318-747f-4a81-96df-4dfce0092bcb",
+  17.94593,
+  -66.965752,
+  "Guanica",
+  "checked",
+  14.5
+ ],
+ "playa-la-mela-cabo-rojo": [
+  "843fe4d6-d657-4578-869f-614c61f190db",
+  18.063353,
+  -67.197315,
+  "Cabo Rojo",
+  "checked",
+  21.0
+ ],
+ "playa-la-palmita": [
+  "17b5d8e1-2e68-407f-b848-a2f1346374a3",
+  18.485647,
+  -66.564629,
+  "Barceloneta",
+  "checked",
+  14.2
+ ],
+ "playa-la-plata": [
+  "511d87ff-6412-4b7e-83fc-f8c7abc70b85",
+  18.117716,
+  -65.37605,
+  "Vieques",
+  "checked",
+  4.5
+ ],
+ "playa-la-pollera": [
+  "9e5e1bd3-db31-4b7d-99db-5b697b6b7898",
+  17.937624,
+  -67.196832,
+  "Cabo Rojo",
+  "checked",
+  1.8
+ ],
+ "playa-la-ruina": [
+  "d3f0ccd4-db0b-46b7-9cfb-395de467866b",
+  18.488831,
+  -67.161848,
+  "Aguadilla",
+  "checked",
+  4.0
+ ],
+ "playa-las-golondrinas": [
+  "312bb36e-27e0-4c84-b4b4-27f2f951f38c",
+  18.477952,
+  -66.509275,
+  "Isabela",
+  "changed",
+  3.7
+ ],
+ "playa-las-llanas-islote": [
+  "1e5d3572-413f-49fb-945f-150ba15ca598",
+  18.4909,
+  -66.7262,
+  "Arecibo",
+  "review",
+  1636.4
+ ],
+ "playa-las-mareas-arroyo": [
+  "f91e97ef-25c7-40af-b5c7-c9a3f4fd2c17",
+  17.9583056,
+  -66.0567222,
+  "Arroyo",
+  "review",
+  5.2
+ ],
+ "playa-las-marias": [
+  "69cc5165-416b-4257-99ac-17a503826307",
+  18.4790055,
+  -66.5164272,
+  "Barceloneta",
+  "town",
+  29.2
+ ],
+ "playa-levittown-toa-baja": [
+  "e600dadb-e182-435d-b78d-fc3afc3a66cd",
+  18.4527,
+  -66.1757,
+  "Toa Baja",
+  "checked",
+  43.9
+ ],
+ "playa-loiza": [
+  "570c7396-6703-4f85-9954-28ab3e6f3f23",
+  18.445059,
+  -65.923807,
+  "Loiza",
+  "prior",
+  6.8
+ ],
+ "playa-los-corchos-sector": [
+  "14e74936-3714-4169-9852-48c7587d844e",
+  18.4687,
+  -66.5103,
+  "Manati",
+  "review",
+  754.8
+ ],
+ "playa-los-machos": [
+  "33192fbe-bec5-4e1b-8e8e-291246120d98",
+  18.2651619,
+  -65.6311517,
+  "Ceiba",
+  "checked",
+  10.3
+ ],
+ "playa-los-pinos-maunabo": [
+  "390fbbf7-cc7f-4333-b392-a06c10f8e7b5",
+  18.002,
+  -65.8992,
+  "Maunabo",
+  "review",
+  514.4
+ ],
+ "playa-lucia": [
+  "99e5bf97-c1c5-4fdf-ba4b-82064f3f8254",
+  18.0592,
+  -65.802,
+  "Yabucoa",
+  "changed",
+  138.1
+ ],
+ "playa-mameyal-vega-alta": [
+  "76cf2232-671f-4e46-94ca-7e4e706f42f9",
+  18.4981,
+  -66.3649,
+  "Vega Alta",
+  "review",
+  1067.1
+ ],
+ "playa-manglillo-guanica": [
+  "b65781a3-1fbc-4dc2-aa7f-e5641c4852be",
+  17.9683,
+  -66.8435,
+  "Guanica",
+  "review",
+  1708.3
+ ],
+ "playa-maunabo": [
+  "4c4f75e7-10c4-4112-b4f2-adad7e63eac8",
+  17.989412,
+  -65.886551,
+  "Maunabo",
+  "checked",
+  19.3
+ ],
+ "playa-medio-mundo": [
+  "298558ca-6bae-4e72-88cf-8a3b1611020a",
+  18.2603367,
+  -65.6282372,
+  "Ceiba",
+  "checked",
+  2.5
+ ],
+ "playa-mosquito": [
+  "ad756f69-82b6-474f-8e09-43dbe0699faa",
+  18.296368,
+  -65.26391,
+  "Culebra",
+  "checked",
+  29.7
+ ],
+ "playa-musica": [
+  "d47c7b6c-02c8-428e-82b4-8f6a72b08594",
+  18.299235,
+  -67.233713,
+  "Rincon",
+  "prior",
+  7.3
+ ],
+ "playa-negra-black-sand-beach": [
+  "e2500dce-317d-4a7e-a709-8ee78a99e4f4",
+  18.09,
+  -65.47,
+  "Vieques",
+  "changed",
+  1.6
+ ],
+ "playa-oeste": [
+  "c32d2679-bcb5-4da7-bbb5-102e035c9816",
+  18.2018,
+  -67.1578,
+  "Mayaguez",
+  "review",
+  459.9
+ ],
+ "playa-palmas-del-mar-candelero": [
+  "c3fb80be-9677-40de-b275-08d92e15d13e",
+  18.1672,
+  -65.7432,
+  "Humacao",
+  "review",
+  118.8
+ ],
+ "playa-parchola-sector": [
+  "bb922e92-8cfa-40d3-9db5-2ce733dfcf7e",
+  18.4621,
+  -66.5031,
+  "Manati",
+  "review",
+  1452.8
+ ],
+ "playa-pata-prieta": [
+  "a3b16bdd-af2d-4840-9fd4-d3ec20331a81",
+  18.110954,
+  -65.400202,
+  "Vieques",
+  "checked",
+  2.0
+ ],
+ "playa-pelicano-caja-de-muertos": [
+  "7ae17aac-8906-46a8-af20-5edc9b715b73",
+  17.8853257,
+  -66.528123,
+  "Ponce",
+  "prior",
+  2.0
+ ],
+ "playa-pena-old-san-juan": [
+  "fbb23f60-003a-46d0-ab92-06eb089d0bd9",
+  18.468,
+  -66.1227,
+  "San Juan",
+  "review",
+  47.7
+ ],
+ "playa-perdida": [
+  "d149b618-1874-45c7-942b-52ce5f71ae81",
+  17.973564,
+  -66.678387,
+  "Ponce",
+  "checked",
+  96.0
+ ],
+ "playa-pozuelo-guayama": [
+  "5a503f00-dfa5-404f-8345-1b5d5754b1cb",
+  17.936275,
+  -66.195954,
+  "Guayama",
+  "checked",
+  33.3
+ ],
+ "playa-puerta-de-tierra": [
+  "37906172-f785-4263-a6bf-1ebc4ac8d8dc",
+  18.466145,
+  -66.095908,
+  "San Juan",
+  "checked",
+  8.6
+ ],
+ "playa-puerto-nuevo-south-lagoon-edge": [
+  "5acd05cd-e078-4519-a158-694edc27e04e",
+  18.4948,
+  -66.3815,
+  "Vega Baja",
+  "review",
+  459.9
+ ],
+ "playa-puerto-real": [
+  "c9691594-58bb-4438-9103-6c9aacd58e8d",
+  18.332731,
+  -65.628217,
+  "Fajardo",
+  "checked",
+  0.6
+ ],
+ "playa-punta-boca": [
+  "6cbd54b0-39a4-4ef4-99fc-01e05f5da8f6",
+  18.055251,
+  -67.201119,
+  "Cabo Rojo",
+  "prior",
+  6.6
+ ],
+ "playa-punta-borinquen": [
+  "254d7b57-8b0f-4b5d-a55d-431c37349835",
+  18.508275,
+  -67.137403,
+  "Aguadilla",
+  "review",
+  5.9
+ ],
+ "playa-punta-caracoles": [
+  "88645957-f391-4ee2-9376-027100ece5a7",
+  18.487656,
+  -66.667924,
+  "Arecibo",
+  "checked",
+  16.8
+ ],
+ "playa-punta-tuna-lighthouse": [
+  "e76c7d01-07f9-4a0d-8911-6c5f4ba9f782",
+  18.0039,
+  -65.8855,
+  "Maunabo",
+  "review",
+  991.2
+ ],
+ "playa-resaca": [
+  "a8d8e1ca-0be1-4863-b7a1-7c098343a871",
+  18.3324,
+  -65.3044,
+  "Culebra",
+  "prior",
+  2.2
+ ],
+ "playa-rio-mar": [
+  "ecd4ff52-be5b-43df-af8f-c196ce78f4fa",
+  18.3885,
+  -65.7558,
+  "Rio Grande",
+  "review",
+  131.6
+ ],
+ "playa-salinas-campamento-sector": [
+  "6a765d06-d508-4747-bd67-a49b13dc080a",
+  17.9389,
+  -66.2886,
+  "Salinas",
+  "review",
+  337.2
+ ],
+ "playa-san-miguel-nature-reserve-edge": [
+  "7c7edff0-97ed-47e7-bb1f-f48bcc962f18",
+  18.3661875,
+  -65.6892656,
+  "Luquillo",
+  "review",
+  0.2
+ ],
+ "playa-santa": [
+  "ea3f39bd-6ac6-4996-b273-a1e750fddf47",
+  17.9398,
+  -66.9566,
+  "Guanica",
+  "checked",
+  40.1
+ ],
+ "playa-sardinera": [
+  "99ef0bfb-0c86-4175-adcc-648449780508",
+  18.5102871,
+  -67.020755,
+  "Isabela",
+  "checked",
+  7.7
+ ],
+ "playa-sardinera-fajardo": [
+  "b69dc8b9-769d-48d7-bb96-910902f1485a",
+  18.3659,
+  -65.6526,
+  "Fajardo",
+  "changed",
+  22.1
+ ],
+ "playa-soldado-overlook-reef-flats": [
+  "0a0507a5-f8cb-42e0-b865-062e847858aa",
+  18.2898,
+  -65.277,
+  "Culebra",
+  "review",
+  360.6
+ ],
+ "playa-tamarindo": [
+  "da866e32-ccea-4718-8501-dfcec0b34f21",
+  17.953452,
+  -66.846965,
+  "Guanica",
+  "town",
+  25.5
+ ],
+ "playa-tamarindo-guayanilla": [
+  "ceeb0e12-3c96-4ae7-8d55-462393c58770",
+  17.9749,
+  -66.7815,
+  "Guayanilla",
+  "review",
+  474.6
+ ],
+ "playa-teresa": [
+  "eee5f783-09ae-4f3f-868e-a44bc5b49649",
+  18.015749,
+  -65.834804,
+  "Yabucoa",
+  "checked",
+  5.4
+ ],
+ "playa-tombolo": [
+  "3e284416-2ecd-414b-84ed-9987798d1f40",
+  18.481786,
+  -66.518499,
+  "Manati",
+  "checked",
+  16.2
+ ],
+ "playa-tortuguero": [
+  "376a3ac5-3383-468e-a2e7-28b4f230ceec",
+  18.469112,
+  -66.458782,
+  "Manati",
+  "checked",
+  14.0
+ ],
+ "playa-tres-tubos-beach": [
+  "43ab7808-b3df-4c61-92d7-2884718eac25",
+  18.135835,
+  -67.186003,
+  "Cabo Rojo",
+  "checked",
+  14.7
+ ],
+ "playa-vacia": [
+  "d14ea6ba-8510-4355-9da0-caaa78065e6a",
+  18.450793,
+  -65.904719,
+  "Loiza",
+  "checked",
+  4.4
+ ],
+ "playa-vieja-vieques": [
+  "2a24efae-eadc-4b32-a092-d527d8324345",
+  18.1042,
+  -65.4684,
+  "Vieques",
+  "review",
+  931.1
+ ],
+ "playita-de-la-laguna-del-condado": [
+  "03099de0-7b41-4d80-b5db-9b71f83e9441",
+  18.458276,
+  -66.085665,
+  "San Juan",
+  "prior",
+  17.9
+ ],
+ "playita-del-condado": [
+  "f48818fe-0b6f-484e-9f7a-96a58d056f47",
+  18.4611,
+  -66.0823,
+  "San Juan",
+  "checked",
+  8.3
+ ],
+ "playita-puerta-de-san-juan": [
+  "a00e6744-4f91-46e5-a44a-68e305eca261",
+  18.465141,
+  -66.119626,
+  "San Juan",
+  "checked",
+  7.0
+ ],
+ "playita-rosada": [
+  "c9451dda-2eeb-4712-b475-9356100e6bf8",
+  17.9722,
+  -67.0321,
+  "Lajas",
+  "checked",
+  12.6
+ ],
+ "plaza-luis-munoz-rivera": [
+  "cc56dcc5-ea76-48cb-ab96-addde7f22351",
+  18.012198,
+  -66.614048,
+  "Ponce",
+  "review",
+  2368.3
+ ],
+ "pocita-de-la-princes-beach": [
+  "138c1459-ea7b-4451-bcff-945f179e12be",
+  18.509205,
+  -67.014771,
+  "Isabela",
+  "checked",
+  32.0
+ ],
+ "pocita-de-teodoro": [
+  "e83d9915-f111-4fad-a12b-5384f48bc571",
+  18.512676,
+  -67.036552,
+  "Isabela",
+  "review",
+  6.2
+ ],
+ "pools-beach": [
+  "f58b95d5-1514-44bb-873a-4146c58043d0",
+  18.3697,
+  -67.261,
+  "Rincon",
+  "checked",
+  26.5
+ ],
+ "poza-de-las-mujeres-manati": [
+  "eef42d80-ba16-4300-9ccc-caad8009b84c",
+  18.477,
+  -66.5067,
+  "Manati",
+  "checked",
+  6.3
+ ],
+ "poza-del-obispo": [
+  "ce6367c6-253f-4178-a4d0-93107452586f",
+  18.481714,
+  -66.696726,
+  "Arecibo",
+  "checked",
+  0.1
+ ],
+ "poza-del-obispopeque-mayaguez-pocket": [
+  "b66f4b23-4cca-48c0-9203-2cfef250b4d4",
+  18.2115,
+  -67.1489,
+  "Mayaguez",
+  "review",
+  366.6
+ ],
+ "poza-el-pastillo-inner-pool": [
+  "7fe75d1d-352d-4776-808f-eb9d09f703b0",
+  18.4918382,
+  -66.9794683,
+  "Isabela",
+  "review",
+  55.4
+ ],
+ "pozita-de-los-tubos": [
+  "91d54f76-3bf7-4fea-8dab-10a069192f96",
+  18.4498,
+  -66.483,
+  "Manati",
+  "review",
+  2177.2
+ ],
+ "pozita-de-mediania-alta": [
+  "0162131b-7833-4bcb-9322-642d17d57a03",
+  18.4769,
+  -65.9282,
+  "Loiza",
+  "review",
+  3239.3
+ ],
+ "pozo-teodoro": [
+  "39c72622-b03d-4af7-bf17-f13cea1e277e",
+  18.512685,
+  -67.036548,
+  "Isabela",
+  "checked",
+  7.2
+ ],
+ "puerto-de-humacao": [
+  "781669fa-0081-4b86-98c7-850dea0c98f9",
+  18.157892,
+  -65.747576,
+  "Humacao",
+  "review",
+  411.9
+ ],
+ "puerto-de-las-vacas-shore": [
+  "eb2250fb-e35a-4a1f-a418-3a3462c7bbed",
+  18.465,
+  -66.5638,
+  "Barceloneta",
+  "changed",
+  8.4
+ ],
+ "puerto-hermina": [
+  "3643d3b0-1ffd-4ec6-bbfc-427c0441c2bf",
+  18.4835,
+  -66.902,
+  "Quebradillas",
+  "checked",
+  26.6
+ ],
+ "puerto-nuevo-beach": [
+  "51ff41d6-603c-4f82-a706-eafade9382ae",
+  18.4922868,
+  -66.3972875,
+  "Vega Baja",
+  "checked",
+  58.0
+ ],
+ "puerto-nuevo-east-pocket": [
+  "b543cf66-68f6-4605-9b45-a3471645e4f9",
+  18.4829,
+  -66.4002,
+  "Vega Baja",
+  "review",
+  703.6
+ ],
+ "puerto-nuevo-natural-bridge-view": [
+  "a35ec344-7947-47e2-9b10-96b45d64ce28",
+  18.490177,
+  -66.4002471,
+  "Vega Baja",
+  "review",
+  32.0
+ ],
+ "puerto-nuevo-west-pocket": [
+  "8c8d843b-091e-47c0-afba-7f0d814a105d",
+  18.4826784,
+  -66.4092941,
+  "Vega Baja",
+  "review",
+  745.9
+ ],
+ "punta-arenas-green-beach": [
+  "e7e66c37-694b-4664-91aa-99c6609a118c",
+  18.1545,
+  -65.5099,
+  "Vieques",
+  "changed",
+  24.7
+ ],
+ "punta-arenas-puerto-real-side": [
+  "1b58cafe-8b64-4ea1-b256-3e23182ae962",
+  18.0875,
+  -67.1545,
+  "Cabo Rojo",
+  "review",
+  3555.0
+ ],
+ "punta-bandera-luquillo-pr": [
+  "150eece0-9076-4be8-8bfa-53d1050211bc",
+  18.388273,
+  -65.721197,
+  "Luquillo",
+  "review",
+  114.8
+ ],
+ "punta-brea-shorebreak": [
+  "dc41fc93-472e-4d04-bf0c-46293ab30b02",
+  17.928981,
+  -66.922686,
+  "Guanica",
+  "prior",
+  10.1
+ ],
+ "punta-cerro-gordo-overlook": [
+  "732d715e-66ba-43a6-86c5-e764115859dc",
+  18.4879,
+  -66.3492,
+  "Vega Alta",
+  "review",
+  313.7
+ ],
+ "punta-cibuco-beach": [
+  "2c71e1a7-31cd-46d0-8453-32d7c9e045ff",
+  18.489189,
+  -66.378152,
+  "Vega Baja",
+  "checked",
+  2.1
+ ],
+ "punta-del-obispo-beach": [
+  "03cb7914-09ad-411c-8169-97826269450f",
+  17.953487,
+  -66.980848,
+  "Lajas",
+  "checked",
+  45.0
+ ],
+ "punta-del-viento-patillas": [
+  "4894d73a-34ff-425a-8ef1-b9bba84ab695",
+  17.980889,
+  -65.989853,
+  "Patillas",
+  "changed",
+  1.0
+ ],
+ "punta-galindez-townfront": [
+  "3e28808f-6efb-4bb9-8710-f79041c3486e",
+  18.149253,
+  -65.444298,
+  "Vieques",
+  "review",
+  14.1
+ ],
+ "punta-jaguey-north-combate": [
+  "2d658393-d540-4d4b-8edd-537dac790bbf",
+  17.9808,
+  -67.1776,
+  "Cabo Rojo",
+  "review",
+  1100.2
+ ],
+ "punta-jorobado-beach": [
+  "0af971f4-21b3-4148-b859-54f7a0192909",
+  17.931428,
+  -66.956453,
+  "Guanica",
+  "checked",
+  39.5
+ ],
+ "punta-las-cucharas": [
+  "5550b704-e27c-442e-972a-545989785faf",
+  17.968864,
+  -66.663143,
+  "Ponce",
+  "checked",
+  4.7
+ ],
+ "punta-las-marias": [
+  "c8a07445-43b7-4751-8608-42b17191cd4c",
+  18.449976,
+  -66.0368305,
+  "San Juan",
+  "prior",
+  18.6
+ ],
+ "punta-lima-beach": [
+  "e54c40db-d5fd-48e4-aded-68b1b10376e9",
+  18.186167,
+  -65.694125,
+  "Naguabo",
+  "prior",
+  19.9
+ ],
+ "punta-puerto-nuevo": [
+  "1e29d70b-6acf-472d-9a0e-17e7e15207d6",
+  18.4938331,
+  -66.3985034,
+  "Vega Baja",
+  "checked",
+  13.5
+ ],
+ "punta-santiago-beach": [
+  "01bff253-171b-4b55-b3a9-f44edb94642c",
+  18.157216,
+  -65.75744,
+  "Humacao",
+  "checked",
+  15.7
+ ],
+ "punta-soldado": [
+  "22eb04c2-773e-41d0-8929-11ebd4e324cb",
+  18.2812,
+  -65.2865,
+  "Culebra",
+  "checked",
+  0.3
+ ],
+ "punta-tuna-beach": [
+  "21ff759a-bbef-4589-9596-1687a6293fec",
+  17.990305,
+  -65.88398,
+  "Maunabo",
+  "checked",
+  7.4
+ ],
+ "reserva-humacao-beach": [
+  "05b1e048-051c-4864-b4cc-cb340dc90bab",
+  18.146287,
+  -65.767809,
+  "Humacao",
+  "prior",
+  1.7
+ ],
+ "reserva-natural-bosque-pterocarpus": [
+  "50870cf1-5e5b-4643-817a-d6e734e641f2",
+  18.179846,
+  -65.735411,
+  "Naguabo",
+  "review",
+  25.8
+ ],
+ "rincon": [
+  "db550596-b5e5-4499-8876-86bff7b8639a",
+  18.338959,
+  -67.249779,
+  "Rincon",
+  "changed",
+  63.7
+ ],
+ "rincon-border-pocket-naguabo-no-barrero-north-end": [
+  "c84c47d9-7076-49cf-867c-0de8f482bbec",
+  18.3388,
+  -67.2439,
+  "Rincon",
+  "review",
+  985.0
+ ],
+ "rio-guajataca-mouth-east-spit": [
+  "52bc0c5b-8093-4236-86c4-791b5e72f21c",
+  18.4708,
+  -66.9505,
+  "Quebradillas",
+  "review",
+  734.6
+ ],
+ "rio-mar-beach": [
+  "8e65aefe-c8dc-4716-9233-0b9ffc749660",
+  18.487689,
+  -66.83425,
+  "Hatillo",
+  "checked",
+  17.2
+ ],
+ "rompeolas-beach": [
+  "b9fbf912-cfb4-4359-aed6-a48d7ff3f04f",
+  18.433181,
+  -67.15553,
+  "Aguadilla",
+  "checked",
+  16.8
+ ],
+ "rompeolas-muelle-viejo": [
+  "0ed4e276-be44-45c8-9726-eb43d861f513",
+  18.426947,
+  -67.155571,
+  "Aguadilla",
+  "review",
+  29.8
+ ],
+ "salinas-beach": [
+  "57b914ea-ffae-49df-9892-0001e8f1d7a0",
+  17.977895,
+  -66.332198,
+  "Salinas",
+  "review",
+  7.1
+ ],
+ "sandy-beach": [
+  "1efad281-5772-49ab-8465-766cad8cd9ee",
+  18.3706613,
+  -67.2577597,
+  "Rincon",
+  "checked",
+  2.3
+ ],
+ "sandy-beach-east": [
+  "e158174a-82dc-4125-b46f-8dbebef26b13",
+  18.3725,
+  -67.254,
+  "Rincon",
+  "changed",
+  13.3
+ ],
+ "sardinas-ii-town-beach": [
+  "a1a6a23d-f426-46eb-8c8b-247e862a03bf",
+  18.3002,
+  -65.2979,
+  "Culebra",
+  "review",
+  199.1
+ ],
+ "sardinera-camuy": [
+  "78cc8b04-5878-40d9-a91e-33342bfce8ae",
+  18.4947,
+  -66.8836,
+  "Camuy",
+  "review",
+  669.4
+ ],
+ "sardinera-dorado": [
+  "7c2b1f69-05ce-4c4e-9e2e-6ebe072d7ba6",
+  18.4736874,
+  -66.2815264,
+  "Dorado",
+  "checked",
+  25.1
+ ],
+ "sardinera-dorado-beach-east": [
+  "a2c6ab58-7af2-401c-a3f2-bd62ff77f898",
+  18.471716,
+  -66.286883,
+  "Dorado",
+  "prior",
+  24.7
+ ],
+ "sardinera-hatillo": [
+  "3ab95e23-e827-4226-b903-cf529794dded",
+  18.4926,
+  -66.8276,
+  "Hatillo",
+  "changed",
+  76.1
+ ],
+ "sardinera-west-pocket-hotel-sector": [
+  "db1d1666-c01d-4580-bbfd-659934a29d0b",
+  18.467,
+  -66.2769,
+  "Dorado",
+  "review",
+  908.5
+ ],
+ "sea-glass-beach-vieques": [
+  "6cbd76e8-271f-4112-947a-e666c84a9796",
+  18.1486835,
+  -65.4443074,
+  "Vieques",
+  "checked",
+  5.0
+ ],
+ "secret-beach": [
+  "435784b9-9063-4a27-80ba-1f3353ad496a",
+  18.066302,
+  -65.797787,
+  "Yabucoa",
+  "prior",
+  12.5
+ ],
+ "secret-beach-humacao": [
+  "0cebe6ac-e299-4845-ad8c-9415834f864c",
+  18.108842,
+  -65.783829,
+  "Humacao",
+  "checked",
+  14.8
+ ],
+ "seven-seas-beach": [
+  "a87f36e5-ecaa-4596-92f6-6a08d93eab68",
+  18.3695,
+  -65.6359,
+  "Fajardo",
+  "checked",
+  4.0
+ ],
+ "shacks-bajuras": [
+  "df6beb3b-0e7a-4202-b2a8-2bde323e5d3a",
+  18.5152,
+  -67.1011,
+  "Isabela",
+  "checked",
+  19.4
+ ],
+ "shore-island-beach": [
+  "cfcf65b7-e5a9-418e-a2fc-fc6ba2d25145",
+  18.508888,
+  -67.028422,
+  "Isabela",
+  "checked",
+  44.9
+ ],
+ "spanish-wall-beach": [
+  "e5a05711-f15c-476d-853f-73f906255678",
+  18.3697189,
+  -67.261046,
+  "Rincon",
+  "changed",
+  22.1
+ ],
+ "starfish-beach-vieques": [
+  "59a0f75d-9b91-4ef7-9290-0e0b369122c0",
+  18.1569,
+  -65.5134,
+  "Vieques",
+  "review",
+  916.6
+ ],
+ "steps-beach-tres-palmas": [
+  "8717062a-1a21-4dcb-8999-e95723a7a7f3",
+  18.3497,
+  -67.2642,
+  "Rincon",
+  "checked",
+  10.2
+ ],
+ "stoner-beach": [
+  "b8264381-cdfc-48fc-9753-93800f138524",
+  18.476206,
+  -66.747935,
+  "Arecibo",
+  "prior",
+  45.7
+ ],
+ "sun-bay": [
+  "289968b0-2402-4780-b293-5aab4437cdba",
+  18.096909,
+  -65.4604365,
+  "Vieques",
+  "checked",
+  0.5
+ ],
+ "sun-bay-beach": [
+  "323b4100-09b9-4898-81c5-d2ef8af390b1",
+  18.094621,
+  -65.4549,
+  "Vieques",
+  "checked",
+  10.0
+ ],
+ "surfers-beach": [
+  "7022b2a4-c2bf-41a0-9d1b-40be4255b865",
+  18.5050767,
+  -67.1414638,
+  "Aguadilla",
+  "checked",
+  46.9
+ ],
+ "survival-playuela": [
+  "14122416-804d-47aa-9885-9ce3aecd8520",
+  18.5079026,
+  -67.1361312,
+  "Aguadilla",
+  "checked",
+  23.4
+ ],
+ "tallaboa-shore-penuelas": [
+  "6c19f6dc-88e3-476e-86a0-3e60ca624885",
+  17.9836441,
+  -66.745667,
+  "Penuelas",
+  "review",
+  419.1
+ ],
+ "tamarindo-beach-culebra": [
+  "c33422dd-9473-4dd3-94aa-bc4c39010eef",
+  18.3178,
+  -65.3174,
+  "Culebra",
+  "checked",
+  14.0
+ ],
+ "tanga-beach": [
+  "7308223d-5dc8-4b63-b29c-46f9f0b70906",
+  18.019762,
+  -67.171962,
+  "Cabo Rojo",
+  "checked",
+  21.8
+ ],
+ "the-beach-house-rincon": [
+  "55388f84-60e7-4f64-af9c-fa218b29fea0",
+  18.359339,
+  -67.267183,
+  "Rincon",
+  "review",
+  298.5
+ ],
+ "the-womens-pool": [
+  "beabb092-28dc-4129-9899-406196f9007f",
+  18.475255,
+  -66.503682,
+  "Manati",
+  "review",
+  22.9
+ ],
+ "tortuguero-oceanfront-north-of-lagoon": [
+  "965a5824-f1ea-45df-a041-ba077fd37e2d",
+  18.4553,
+  -66.4289,
+  "Vega Baja",
+  "review",
+  2722.6
+ ],
+ "tropical-beach-naguabo": [
+  "cdd7ed73-a533-4f29-9fc7-d0e553697c72",
+  18.18662,
+  -65.727397,
+  "Naguabo",
+  "checked",
+  45.4
+ ],
+ "tunel-de-guajataca-pocket": [
+  "348cc980-05ce-414a-a68b-1c5cc1b1da67",
+  18.466,
+  -66.9425,
+  "Quebradillas",
+  "review",
+  1636.9
+ ],
+ "vacia-talega": [
+  "02dfa4c8-4771-4551-9c6e-efb022032d5b",
+  18.4678,
+  -65.9489,
+  "Loiza",
+  "review",
+  1955.5
+ ],
+ "villa-pesquera-isabela": [
+  "a1ad29c7-6e53-429e-a070-4cf07b54c449",
+  18.508059,
+  -67.022822,
+  "Isabela",
+  "checked",
+  44.9
+ ],
+ "wilderness": [
+  "bf704968-8546-49e2-be68-ef4ed91fa54a",
+  18.4838,
+  -67.1667,
+  "Aguadilla",
+  "checked",
+  1.3
+ ],
+ "yabucoa-beach": [
+  "9cbc5b64-69ea-4138-b7f1-ae8005d38e5c",
+  18.050408,
+  -65.831332,
+  "Yabucoa",
+  "prior",
+  11.7
+ ],
+ "zoni-beach": [
+  "a5d387cd-4842-424b-be88-49cebb9cc032",
+  18.319692,
+  -65.2551024,
+  "Culebra",
+  "checked",
+  12.9
+ ]
+}
