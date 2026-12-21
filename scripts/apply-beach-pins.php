@@ -42,13 +42,21 @@ function pinSnapshot(mixed $pin, string $slug): array
     return ['lat' => (float) $pin['lat'], 'lng' => (float) $pin['lng'], 'municipality' => $town];
 }
 
-function pinBatch(string $file): array
+function pinBatch(string $file, ?callable $select = null): array
 {
     $raw = @file_get_contents($file);
     if ($raw === false) {
         throw new RuntimeException('Missing or unreadable config/beach-pins/2026-12.json');
     }
     $rows = json_decode($raw, true, 12, JSON_THROW_ON_ERROR);
+    $validated = validatePinRows($rows);
+    // The optional release selector checks the unmodified source records.
+    // Validate its result with the same rules as the original import.
+    return $select === null ? $validated : validatePinRows($select($rows));
+}
+
+function validatePinRows(mixed $rows): array
+{
     if (!is_array($rows) || !array_is_list($rows) || !$rows) {
         throw new RuntimeException('Expected a nonempty list of reviewed pin changes');
     }
@@ -111,7 +119,7 @@ function pinBackup(string $path, string $root): string
     return $backup;
 }
 
-function runPinBatch(string $root, array $args): array
+function runPinBatch(string $root, array $args, ?callable $select = null): array
 {
     $mode = $args[0] ?? '--dry-run';
     if ($mode === 'dry-run') {
@@ -121,7 +129,7 @@ function runPinBatch(string $root, array $args): array
         throw new RuntimeException('Choose --dry-run, --apply or --rollback');
     }
     $file = $root . '/config/beach-pins/2026-12.json';
-    $rows = pinBatch($file);
+    $rows = pinBatch($file, $select);
     $dbPath = envRequire('DB_PATH');
     $path = realpath(str_starts_with($dbPath, '/') ? $dbPath : $root . '/' . $dbPath);
     if (!$path || !is_file($path) || filesize($path) === 0) {

@@ -78,6 +78,10 @@ def crop(src,region,key,result,res,level=3):
             for t,off,count,r,c in tiles:
                 tile=p.decode(buf[off-s:off-s+count],t)[0]
                 if tile is not None:srcarray[r*th:(r+1)*th,c*tw:(c+1)*tw]=tile[0,:,:,:3]
+        # A TIFF decoder returns full tiles, including padding outside the
+        # raster's south and east edges. Clip in source space before bilinear
+        # resampling so that padding cannot darken or occlude the next sheet.
+        srcarray=srcarray[:p.imagelength-j*th,:p.imagewidth-i*tw]
     arr=np.zeros_like(result)
     reproject(srcarray.transpose(2,0,1),arr.transpose(2,0,1),src_crs=epsg,src_transform=aff*Affine.translation(i*tw,j*th),dst_crs=6566,dst_transform=from_origin(region[0],region[3],res,res),resampling=Resampling.bilinear)
     ok=(arr.max(axis=2)>2)&(result.max(axis=2)<=2)
