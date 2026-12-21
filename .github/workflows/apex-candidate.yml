@@ -1,0 +1,161 @@
+name: Apex release candidate
+on:
+  push:
+    branches: [codex/apex-beach-atlas]
+    paths:
+      - '.github/workflows/apex-candidate.yml'
+      - 'scripts/atlas-release/east.json'
+      - 'scripts/atlas-release/west.json'
+      - 'scripts/atlas-release/sources.json'
+      - 'scripts/atlas-release/inputs.json'
+      - 'scripts/atlas-release/view/**'
+      - 'scripts/atlas-release/verify.py'
+      - 'scripts/atlas-release/package.py'
+      - 'scripts/atlas-release/pools.py'
+      - 'scripts/atlas-release/test_*'
+      - 'scripts/atlas-release/check_browser.mjs'
+      - 'scripts/apply-apex-pins.php'
+      - 'deploy/nginx/beach-finder.conf'
+      - 'public/sw.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: apex-candidate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/codex/apex-beach-atlas'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Require approved source workflow identities, revisions and artifact digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "RELEASE=pr-20261221-${GITHUB_SHA:0:12}" >> "$GITHUB_ENV"
+          python3 - <<'PY'
+          import os,json,subprocess,re
+          from pathlib import Path
+          repo=os.environ['GITHUB_REPOSITORY']
+          def api(path):
+              return json.loads(subprocess.check_output(['gh','api','repos/'+repo+'/actions/runs/'+path]))
+          for key,entry in json.loads(Path('scripts/atlas-release/inputs.json').read_bytes()).items():
+              run=str(int(entry['run']))
+              r=api(run)
+              assert r['head_repository']['full_name']==repo and r['head_branch']=='codex/apex-beach-atlas'
+              assert r['path']=='.github/workflows/'+entry['workflow']+'.yml'
+              assert r['head_sha']==entry['sha'] and r['conclusion']=='success'
+              files={a['name']:a['digest'] for a in api(run+'/artifacts?per_page=100')['artifacts'] if not a['expired']}
+              assert entry['files'] and all(re.fullmatch('sha256:[a-f0-9]{64}',v) and files.get(k)==v
+                  for k,v in entry['files'].items()),key
+              if key in ('ALIGNED','CORRECTED'):
+                  prefix='aligned-' if key=='ALIGNED' else 'relocated-'
+                  assert {k for k in files if k.startswith(prefix)}==set(entry['files'])
+              with open(os.environ['GITHUB_ENV'],'a') as out:
+                  print(key+'_RUN='+run,key+'_SHA='+entry['sha'],sep='\n',file=out)
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: public-beach-catalog
+          github-token: ${{ github.token }}
+          run-id: ${{ env.BASE_RUN }}
+          path: build
+      - uses: actions/download-artifact@v4
+        with:
+          name: beach-atlas-${{ env.BASE_SHA }}
+          github-token: ${{ github.token }}
+          run-id: ${{ env.BASE_RUN }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: apex-pilot-${{ env.PILOT_SHA }}
+          github-token: ${{ github.token }}
+          run-id: ${{ env.PILOT_RUN }}
+          path: pilot
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: aligned-*
+          github-token: ${{ github.token }}
+          run-id: ${{ env.ALIGNED_RUN }}
+          merge-multiple: true
+          path: layers
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: relocated-*
+          github-token: ${{ github.token }}
+          run-id: ${{ env.CORRECTED_RUN }}
+          merge-multiple: true
+          path: relocated
+      - name: Compare the read-only public directory and prepare isolated tests
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends nginx-light php-cli php-mbstring php-sqlite3
+          python3 -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0 pillow==13.0.0
+          npm ci --ignore-scripts --prefix scripts/atlas-pilot/bench
+          node scripts/atlas-release/test_worker.mjs
+          for file in scripts/atlas-release/view/*.js; do node --input-type=module --check < "$file"; done
+          python3 scripts/beach-atlas/public_catalog.py build/current.json
+          cmp build/current.json build/catalog.json
+          echo "SITE=package/public/3d/$RELEASE" >> "$GITHUB_ENV"
+      - name: Assemble only registered and individually supported scenes
+        run: |
+          python3 scripts/atlas-release/pools.py layers
+          python3 scripts/atlas-release/package.py --catalog build/catalog.json --base base --pilot pilot \
+            --layers layers --relocated relocated --output package --release "$RELEASE"
+          python3 scripts/atlas-release/verify.py package "$RELEASE"
+          mkdir reports
+          cp package/metadata/*.json reports/
+          cp scripts/atlas-release/inputs.json reports/
+          echo "## $RELEASE • staging only" >> "$GITHUB_STEP_SUMMARY"
+          jq . package/metadata/report.json | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
+      - name: Test both layouts and languages, stale input, backup, idempotence and rollback on a disposable SQLite file
+        run: python3 scripts/atlas-release/test_php.py --package package --release "$RELEASE" --catalog build/catalog.json
+      - name: Check HTTP cache, gzip, MIME, missing routes and private file boundaries
+        run: python3 scripts/atlas-release/test_delivery.py --site "$SITE"
+      - name: Test the public desktop, phone, search and WebGL fallback paths
+        run: node scripts/atlas-release/check_browser.mjs "$SITE" reports/browser
+      - name: Measure cold, warm and switch timings in the complete viewer
+        run: node scripts/atlas-pilot/bench/run.mjs "$SITE" reports/lab
+      - name: Seal and recheck the release without uploading to an origin
+        run: |
+          (cd package && sha256sum --quiet -c SHA256SUMS)
+          tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -cf "$RELEASE.tar" -C package .
+          sha256sum "$RELEASE.tar" | tee "$RELEASE.tar.sha256" | tee -a "$GITHUB_STEP_SUMMARY"
+          cp "$RELEASE.tar.sha256" reports/
+      - name: Attach performance and browser evidence to this run
+        if: always()
+        run: |
+          for f in reports/browser/index.md reports/lab/index.md; do
+            if [ -f "$f" ]; then cat "$f" >> "$GITHUB_STEP_SUMMARY"; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apex-evidence-${{ github.sha }}
+          path: reports
+          retention-days: 30
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apex-candidate-${{ github.sha }}
+          path: |
+            pr-*.tar
+            pr-*.tar.sha256
+          compression-level: 1
+          if-no-files-found: error
+          retention-days: 30

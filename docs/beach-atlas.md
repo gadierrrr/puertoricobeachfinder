@@ -2,6 +2,8 @@
 
 The atlas is a static viewer and a repeatable public-data build. The two beach templates load no scene code until a visitor selects the link. The global switch is off by default. The generator has read-only repository access and no deployment, database or object-store credentials.
 
+> **Historical review workflow.** Use the [Apex release candidate checklist](apex-release.md) for the final scoped package and pin command. The earlier 60-row proposal and template below are for audit and reproduction only.
+
 ## What the December 2026 snapshot represents
 
 The public directory contains 421 published listings. The map also contains eight other records. The workflow reconciles IDs, slugs, coordinates, towns and names before indexing the 421. A change in membership or coordinates that invalidates this snapshot needs a new review. There is no forced relocation to the nearest beach.

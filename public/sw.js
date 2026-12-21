@@ -101,6 +101,12 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
+    // Versioned Apex scenes use the browser HTTP cache. Do not clone large
+    // packets into Cache Storage or re-fetch them in the background.
+    if (url.origin === self.location.origin && /^\/3d\/pr-[0-9]{8}-[a-f0-9]{12}\//.test(url.pathname)) {
+        return;
+    }
+
     // Skip auth endpoints
     if (url.pathname.startsWith('/auth/') ||
         url.pathname.includes('login') ||
