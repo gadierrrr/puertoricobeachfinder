@@ -1,0 +1,38 @@
+name: Beach atlas
+on:
+  push:
+    branches: [codex/apex-beach-atlas]
+    paths:
+      - 'scripts/beach-atlas/**'
+      - 'scripts/test-beach-3d.php'
+      - 'components/beach/**'
+      - 'templates/redesign/beach.php'
+      - '.github/workflows/beach-atlas.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check both layouts and the off-by-default scene gate
+        run: |
+          php -l components/beach/hero.php
+          php -l templates/redesign/beach.php
+          php -l components/beach/apex-link.php
+          php scripts/test-beach-3d.php
+          python3 -m unittest discover -s scripts/beach-atlas -p 'test_public_catalog.py'
+      - name: Reconcile the published directory with the map
+        run: python3 scripts/beach-atlas/public_catalog.py build/catalog.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-beach-catalog
+          path: build/catalog.json
+          if-no-files-found: error
+          retention-days: 7
