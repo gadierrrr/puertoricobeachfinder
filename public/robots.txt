@@ -24,6 +24,9 @@ Disallow: /logout.php
 Disallow: /verify.php
 Disallow: /favorites.php
 Disallow: /index.php
+# Let crawlers see the permanent redirects, without opening query variants.
+Allow: /login.php$
+Allow: /index.php$
 Disallow: /municipality.php
 
 # Block .php extension URLs (clean URLs should be used instead)
@@ -100,6 +103,16 @@ Disallow: /*?amenities%5B
 Disallow: /*?*&amenities%5B
 Disallow: /*?amenities%5b
 Disallow: /*?*&amenities%5b
+
+# These public views serve noindex, follow with a clean canonical. A robots
+# wildcard also matches '&', so reject extra parameters on either side of tags.
+Allow: /best-surfing-beaches?view=map$
+Allow: /es?municipality=*&tags%5B%5D=
+Disallow: /es?municipality=*&*&tags%5B%5D=
+Disallow: /es?municipality=*&tags%5B%5D=*&
+Allow: /es?municipality=*&tags[]=
+Disallow: /es?municipality=*&*&tags[]=
+Disallow: /es?municipality=*&tags[]=*&
 
 # Unfiltered pagination remains crawlable. Removing the longer public Allows
 # would otherwise make the old page= block apply to previously allowed pages.

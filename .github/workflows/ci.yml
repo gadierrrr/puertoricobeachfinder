@@ -127,6 +127,8 @@ jobs:
           SERVER_PID=$!
           trap 'kill "$SERVER_PID"' EXIT
           sleep 2
+          node scripts/test-robots.js
+          node scripts/test-crawl-responses.js http://127.0.0.1:8082
           php scripts/check-analytics-ga.php \
             --urls=http://127.0.0.1:8082/,http://127.0.0.1:8082/best-beaches \
             --expect-measurement-id=G-CITESTID99 \
