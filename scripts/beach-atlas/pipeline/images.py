@@ -50,12 +50,12 @@ def read(url,a,b):
             part=path.with_suffix('.partial')
             part.write_bytes(data);part.replace(path)
         return data
-def crop(src,region,key,result,res):
+def crop(src,region,key,result,res,level=3):
     box,url,epsg,aff,dt=src
     trans=transform(6566,epsg)
     left,bot,right,top=trans.transform_bounds(*region,densify_pts=4)
     with tifffile.TiffFile(io.BytesIO(read(url,0,65535))) as f:
-        p=f.pages[3 if key=='geo' else 0]
+        p=f.pages[level if key=='geo' else 0]
         if p.samplesperpixel<3 or p.planarconfig!=1:raise ValueError('Unexpected photometry '+url)
         aff=aff*Affine.scale(f.pages[0].imagewidth/p.imagewidth,f.pages[0].imagelength/p.imagelength)
         tw,th=p.tilewidth,p.tilelength
@@ -91,10 +91,11 @@ def process(item):
     region=(x-384,y-288,x+384,y+288)
     if (dest/'photo.json').exists() and (dest/'aerial.webp').exists():
         old=json.loads((dest/'photo.json').read_text())
-        if old['bounds']==list(region) and old['coverage']>.993:return 'skip'
+        if old['bounds']==list(region) and old['coverage']>.993:
+            if slug!='dogmans-beach' or 'NAIP' in old['sources'][0]['url']:return 'skip'
     b=transform(6566,4326).transform_bounds(*region,densify_pts=4)
     image=np.zeros((1440,1920,3),'uint8');parts=[];err=[]
-    for key in ('geo','naip'):
+    for key in (('naip','geo') if slug=='dogmans-beach' else ('geo','naip')):
         for src in catalog[key]:
             d=src[0]
             if d[0]>b[2] or d[1]>b[3] or d[2]<b[0] or d[3]<b[1]:continue

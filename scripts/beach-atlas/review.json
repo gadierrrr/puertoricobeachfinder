@@ -220,7 +220,7 @@
   18.395502,
   -67.191848,
   "Aguada",
-  "review",
+  "checked",
   9.8
  ],
  "balneario-publico-de-boqueron": [
@@ -380,7 +380,7 @@
   18.441835,
   -67.157492,
   "Aguadilla",
-  "prior",
+  "checked",
   2.4
  ],
  "buye-beach": [
@@ -700,8 +700,8 @@
   18.3579,
   -67.2637,
   "Rincon",
-  "review",
-  592.4
+  "changed",
+  4.4
  ],
  "domes-beach": [
   "05e5ad02-6346-4ae2-af26-3c8e522e3890",
@@ -1132,7 +1132,7 @@
   18.4775248,
   -66.2622866,
   "Dorado",
-  "prior",
+  "checked",
   28.2
  ],
  "kikita-beach-house": [
@@ -1260,7 +1260,7 @@
   18.380396,
   -65.626722,
   "Fajardo",
-  "prior",
+  "checked",
   19.8
  ],
  "la-pocita-de-pinones-east-pool": [
@@ -1276,7 +1276,7 @@
   18.4544601,
   -65.9686675,
   "Loiza",
-  "prior",
+  "checked",
   1.4
  ],
  "la-villa-pesquera-mayaguez": [
@@ -1380,7 +1380,7 @@
   18.490587,
   -66.849887,
   "Camuy",
-  "prior",
+  "checked",
   29.3
  ],
  "los-pozos": [
@@ -1620,7 +1620,7 @@
   18.453,
   -66.0495,
   "San Juan",
-  "checked",
+  "review",
   3.0
  ],
  "ojo-del-buey": [
@@ -1796,7 +1796,7 @@
   18.472245,
   -66.706338,
   "Arecibo",
-  "prior",
+  "checked",
   26.2
  ],
  "playa-arena-negra": [
@@ -1844,7 +1844,7 @@
   18.473738,
   -66.294233,
   "Dorado",
-  "prior",
+  "checked",
   13.6
  ],
  "playa-blaydin": [
@@ -1852,7 +1852,7 @@
   18.1318165,
   -65.5126709,
   "Vieques",
-  "prior",
+  "checked",
   14.7
  ],
  "playa-brava-culebra": [
@@ -1868,7 +1868,7 @@
   17.982827,
   -65.907554,
   "Maunabo",
-  "prior",
+  "checked",
   33.4
  ],
  "playa-canalejo": [
@@ -1916,7 +1916,7 @@
   18.449984,
   -66.036835,
   "San Juan",
-  "review",
+  "checked",
   18.8
  ],
  "playa-datiles": [
@@ -2012,7 +2012,7 @@
   18.476033,
   -66.296742,
   "Dorado",
-  "prior",
+  "checked",
   4.6
  ],
  "playa-de-vega": [
@@ -2076,7 +2076,7 @@
   18.4767223,
   -66.2771501,
   "Dorado",
-  "prior",
+  "checked",
   2.5
  ],
  "playa-el-convento": [
@@ -2436,7 +2436,7 @@
   18.299235,
   -67.233713,
   "Rincon",
-  "prior",
+  "checked",
   7.3
  ],
  "playa-negra-black-sand-beach": [
@@ -2484,7 +2484,7 @@
   17.8853257,
   -66.528123,
   "Ponce",
-  "prior",
+  "checked",
   2.0
  ],
  "playa-pena-old-san-juan": [
@@ -2572,7 +2572,7 @@
   18.3324,
   -65.3044,
   "Culebra",
-  "prior",
+  "checked",
   2.2
  ],
  "playa-rio-mar": [
@@ -2700,7 +2700,7 @@
   18.458276,
   -66.085665,
   "San Juan",
-  "prior",
+  "checked",
   17.9
  ],
  "playita-del-condado": [
@@ -3020,7 +3020,7 @@
   18.146287,
   -65.767809,
   "Humacao",
-  "prior",
+  "checked",
   1.7
  ],
  "reserva-natural-bosque-pterocarpus": [
@@ -3132,7 +3132,7 @@
   18.471716,
   -66.286883,
   "Dorado",
-  "prior",
+  "checked",
   24.7
  ],
  "sardinera-hatillo": [
@@ -3164,7 +3164,7 @@
   18.066302,
   -65.797787,
   "Yabucoa",
-  "prior",
+  "checked",
   12.5
  ],
  "secret-beach-humacao": [
@@ -3228,7 +3228,7 @@
   18.476206,
   -66.747935,
   "Arecibo",
-  "prior",
+  "checked",
   45.7
  ],
  "sun-bay": [

@@ -265,6 +265,30 @@
   ]
  },
  {
+  "id": "034e28ac-b62f-493c-beb4-dd6574ec4949",
+  "slug": "dogmans-beach",
+  "before": {
+   "lat": 18.3579,
+   "lng": -67.2637,
+   "municipality": "Rincon"
+  },
+  "after": {
+   "lat": 18.3555,
+   "lng": -67.269,
+   "municipality": "Rincon"
+  },
+  "reason": "Two surf guides locate Dogman’s here between María and Escalera. The NOAA shoreline distance improves from 592.4 m to 4.4 m. This point identifies the surf spot only. Parking and public access remain unverified.",
+  "sources": [
+   "https://787daily.com/water/surf/dogmans/",
+   "https://swellping.com/forecast/rincon/dogman_s",
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=49",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QFA8230_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QFA8330_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PR_NAIP_2021_9825/m_1806746_ne_19_060_20220124.tif"
+  ]
+ },
+ {
   "id": "160c6caf-b7a4-4fdd-bb01-720fca4915ec",
   "slug": "el-cocal-beach",
   "before": {
