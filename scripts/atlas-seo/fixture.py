@@ -109,9 +109,9 @@ class Page(HTMLParser):
     def __init__(self, html):
         super().__init__()
         self.data = {k: [] for k in ('canonical', 'alternates', 'title', 'h1', 'schema',
-                                     'links', 'body', 'lang', 'robots', 'description')}
+                                     'links', 'body', 'lang', 'robots', 'description', 'hero')}
         self.launches, self.dialogs, self.active = [], 0, set()
-        self.scripts, self.nonce = [], None
+        self.scripts, self.nonce, self.styles = [], None, 0
         self.layout, self.headings, self.titles = None, 0, 0
         self.omit, self.depth, self.schema = None, 0, False
         self.feed(html)
@@ -138,6 +138,10 @@ class Page(HTMLParser):
         self.titles += int(tag == 'title' and 'head' in self.active)
         if tag == 'html':
             self.data['lang'].append(a['lang'])
+        if tag == 'img' and a.get('fetchpriority') == 'high':
+            self.data['hero'].append(tuple(a.get(k) for k in ('src', 'srcset', 'sizes', 'alt', 'loading')))
+        if tag == 'link' and a.get('rel') == 'stylesheet' and a.get('href', '').split('?')[0] == '/assets/css/partials/_apex.css':
+            self.styles += 1
         if tag == 'link' and a.get('rel') == 'canonical':
             self.data['canonical'].append(a['href'])
         if tag == 'link' and a.get('rel') == 'alternate' and 'hreflang' in a:
@@ -192,6 +196,8 @@ def compare(before, after, layout, lang, slug, pilot, release):
             or COPY[lang] not in ' '.join(data['body'])):
         raise ValueError(f'{context}: missing or incorrect server content')
     href = f'/3d/{release}/index.html?beach={slug}&lang={lang}'
+    if a.styles or b.styles != int(pilot):
+        raise ValueError(f'{context}: pilot stylesheet scope changed')
     if a.scripts or not b.nonce or b.scripts != ([b.nonce] if pilot else []):
         raise ValueError(f'{context}: unexpected 3D script or CSP nonce mismatch')
     if (a.launches or a.dialogs or b.launches != ([href] if pilot else [])

@@ -32,6 +32,9 @@ jobs:
     if: github.ref == 'refs/heads/codex/apex-beach-atlas'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
         with:
@@ -101,8 +104,9 @@ jobs:
       - name: Summarize checks
         if: always()
         run: |
+          echo 'Screenshots are attached in the seo-evidence artifact.' >> "$GITHUB_STEP_SUMMARY"
           for file in reports/{urls.txt,package.json,delivery.json,seo/index.md,lab/index.md}; do
-            if [ -f "$file" ]; then cat "$file" >> "$GITHUB_STEP_SUMMARY"; fi
+            if [ -f "$file" ]; then sed '/^!\[/d' "$file" >> "$GITHUB_STEP_SUMMARY"; fi
           done
       - uses: actions/upload-artifact@v4
         if: always()
