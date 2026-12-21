@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Puerto Rico Beach Finder · 3D</title>
+<meta name="theme-color" content="#10383e"><meta name="robots" content="noindex">
+<script>
+const atlasRows=/*CATALOG*/[];
+const firstBeach=atlasRows.find(b=>b.slug===new URLSearchParams(location.search).get('beach'))||atlasRows[0];
+function requestScene(b){
+ return fetch('./scenes/'+b.slug+'/'+b.packet,{priority:'high'}).then(r=>{
+  if(!r.ok)throw Error('Scene '+r.status);return r.arrayBuffer();
+ });
+}
+const startURL=b=>'./scenes/'+b.slug+'/start-'+(innerWidth<innerHeight?'tall':'wide')+'.webp';
+const poster=new Image();poster.alt='';poster.fetchPriority='high';poster.id='poster';
+poster.src=startURL(firstBeach);
+let firstPacket=requestScene(firstBeach);
+firstPacket.catch(()=>{});
+const afterPaint=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+</script>
+<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css">
+<link rel="modulepreload" href="./engine.js"><link rel="modulepreload" href="./vendor/three.module.min.js">
+<link rel="modulepreload" href="./vendor/three.core.min.js">
+<link rel="modulepreload" href="./guides.js"><link rel="modulepreload" href="./ocean.js"><link rel="modulepreload" href="./detail.js"><link rel="modulepreload" href="./sea.js">
+<script type="module" src="./app.js"></script></head>
+<body>
+<main id="stage">
+<div id="frame"><script>document.currentScript.parentNode.prepend(poster);
+const initial=poster.decode().then(afterPaint).then(()=>performance.mark('atlas-first-visual').startTime).catch(()=>0);</script></div><div class="veil"></div>
+<header>
+<a id="brand" href="https://www.puertoricobeachfinder.com/"><img src="./mark.svg" width="44" height="44" alt=""><span>Puerto Rico<br>Beach Finder</span></a>
+<button id="browse" class="paper"><span id="directory">Explore beaches</span><kbd>/</kbd></button>
+<div class="tools glass"><button id="lang"></button><button id="info"></button></div>
+</header>
+<div id="loading" role="status"></div>
+<div id="hud" hidden>
+<div class="title"><div class="eyebrow"><span id="place"></span><span id="format"></span></div>
+<h1></h1><div class="badges"><button id="tourStart"></button><button id="status"></button></div></div>
+<section class="glass" id="tour" hidden><div><strong></strong><p></p></div><button id="step"></button><button id="exit"></button></section>
+<div id="adjust" class="glass"></div>
+<footer><nav class="paper" id="views"></nav><div class="glass" id="lights"></div></footer>
+</div>
+</main>
+<dialog id="list"><div class="row"><h2></h2><button class="close"></button></div>
+<div class="field"><input id="search" type="search" autocomplete="off" autofocus></div>
+<div id="filters"></div><div id="results"></div></dialog>
+<dialog id="about"><div class="row"><h2></h2><button class="close"></button></div><article></article></dialog>
+<noscript>Enable JavaScript to explore the beaches of Puerto Rico.</noscript>
+</body></html>
