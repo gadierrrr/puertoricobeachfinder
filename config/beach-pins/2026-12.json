@@ -422,7 +422,7 @@
    "lng": -67.269533,
    "municipality": "Rincon"
   },
-  "reason": "Census TIGER 2025 places this point in Puntas, Rincón. The existing point remains on the María shoreline per the prior audit.",
+  "reason": "Census TIGER 2025 places this point in Puntas, Rincón. The existing point remains on the María shoreline per the prior audit. The municipality is corrected here. The location coincides with María’s Beach and remains excluded from 3D release until its identity is resolved.",
   "sources": [
    "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
    "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_counties_72.txt"

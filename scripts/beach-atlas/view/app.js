@@ -1,5 +1,6 @@
 const $=selector=>document.querySelector(selector);
 const params=new URLSearchParams(location.search);
+const requested=params.get('beach')||'mar-chiquita';
 const es=params.get('lang')==='es', t=(en,sp)=>es?sp:en;
 document.documentElement.lang=es?'es':'en';
 const icons={
@@ -46,7 +47,10 @@ label($('#info'),t('Location and sources','Ubicación y fuentes'));
 $('#info').onclick=$('#status').onclick=()=>{if(scene)details()};
 for(const d of document.querySelectorAll('dialog')){
  const b=d.querySelector('.close');b.append(icon('close'));label(b,t('Close','Cerrar'));b.onclick=()=>d.close();
- d.onclick=e=>{if(e.target===d&&e.clientX<d.getBoundingClientRect().left)d.close()};
+ d.onclick=e=>{if(e.target===d){
+  const r=d.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
+ }};
 }
 $('#list h2').textContent=t('Explore the coast','Explora la costa');
 const search=$('#search');search.placeholder=t('Beach or municipality','Playa o municipio');label(search,search.placeholder);
@@ -77,7 +81,7 @@ function details(){
  if(scene.status!=='approved'){
   add(a,'p',t('Review preview. This pin may mark an access point or landmark. Do not use it for navigation.','Vista de revisión. El pin puede marcar un acceso o un punto de interés. No lo uses para navegar.'));
   if(scene.before)add(a,'small',t('Previous','Anterior')+' · '+scene.before.municipality+' · '+point(scene.before.lat,scene.before.lng));
-  if(scene.reason)add(a,'p',scene.reason);
+  if(scene.reason)add(a,'p',(es?'Nota de revisión en inglés · ':'')+scene.reason);
   if(scene.shore_m!=null)add(a,'small',t('Mapped NOAA shoreline','Costa según NOAA')+' · '+Math.round(scene.shore_m)+' m');
   for(const [i,s] of (scene.sources||[]).entries())if(/^https?:\/\//.test(s))link(s,(i+1)+' · '+new URL(s).hostname);
   add(a,'hr');
@@ -88,7 +92,7 @@ function details(){
  if(engine)add(a,'small',scene.terrain_source);
  if(scene.imagery.some(i=>i.url.includes('2018')))link('https://www.fisheries.noaa.gov/inport/item/54911','NOAA · JALBTCX / FEMA');
  if(scene.imagery.some(i=>i.url.includes('NAIP')))link('https://www.fisheries.noaa.gov/inport/item/69789','USDA · NAIP');
- if(engine)link('https://www.fisheries.noaa.gov/inport/item/'+(scene.terrain_source.includes('D24')?'80279':'60105'),'USGS · 3DEP');
+ if(engine)link('https://www.fisheries.noaa.gov/inport/item/'+(scene.terrain_source.includes('D24')?'80279':scene.terrain_source.includes('8654')?'55314':'60105'),'USGS · 3DEP');
  link('./scenes/'+current.slug+'/scene.json',t('Scene data and source tiles','Datos y archivos de origen'));
  d.showModal();
 }
@@ -122,7 +126,13 @@ function fallback(){
 async function show(){
  const loading=$('#loading');loading.textContent=t('Preparing the view…','Preparando la vista…');
  rows=await get('./catalog.json');rows.sort((a,b)=>a.name.localeCompare(b.name,'es'));
- current=rows.find(x=>x.slug===(params.get('beach')||'mar-chiquita'))||rows[0];
+ current=rows.find(x=>x.slug===requested);
+ if(!current&&params.has('beach')){
+  $('#directory').textContent=t('Select a beach','Elegir playa');$('#lang').hidden=$('#info').hidden=true;
+  loading.textContent=t('This beach is not in this release. Choose another beach.','Esta playa no está en esta versión. Elige otra playa.');
+  return;
+ }
+ current=current||rows[0];
  if(!current)throw Error('Empty catalog');
  $('#directory').textContent=t('Explore '+rows.length+' beaches',rows.length+' playas');
  const groups=t(['All','Corrected','To review','No 3D'],['Todas','Corregidas','Por revisar','Sin 3D']);
@@ -131,13 +141,21 @@ async function show(){
  const base='./scenes/'+current.slug+'/';
  document.title=current.name+' · Puerto Rico Beach Finder';
  const h=$('h1');h.textContent=current.name;h.classList.toggle('long',current.name.length>22);
- $('#place').textContent=current.municipality;
+ const towns={Anasco:'Añasco',Rincon:'Rincón',Manati:'Manatí',Loiza:'Loíza',Mayaguez:'Mayagüez',Guanica:'Guánica',Catano:'Cataño',Penuelas:'Peñuelas',Canovanas:'Canóvanas','Rio Grande':'Río Grande'};
+ $('#place').textContent=towns[current.municipality]||current.municipality;
  $('#format').textContent='3D';
  $('#status').textContent=names[current.status]||t('Location details','Ubicación');
  $('#status').classList.toggle('review',['prior','review'].includes(current.status));
  $('#status').append(icon('next'));
  $('#hud').hidden=false;
  const file=get(base+'scene.json');
+ if(current.mode==='3d'){
+  // Start downloads while the scene metadata and shader modules are in flight.
+  for(const path of [base+'aerial.webp',base+'ground.png','./sea.webp']){
+   const el=document.createElement('link');el.rel='preload';el.as='fetch';
+   el.crossOrigin='anonymous';el.href=path;document.head.append(el);
+  }
+ }
  const runtime=current.mode==='3d'?import('./engine.js').catch(()=>null):null;
  scene=await file;
  if(scene.slug!==current.slug||scene.mode!==current.mode)throw Error('Catalog mismatch');

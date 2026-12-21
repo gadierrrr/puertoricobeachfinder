@@ -24,10 +24,10 @@ def water_and_height(z,src):
     red,green,blue=rgb.transpose(2,0,1)
     ocean=(blue>red+7)&(green>red+4)&(blue>green*.70)
     missing=~valid
-    cm=np.rint(np.nan_to_num(z,nan=-999)*100).astype('int32')
-    values,counts=np.unique(cm[valid&(np.abs(z)<1.6)],return_counts=True)
+    mm=np.rint(np.nan_to_num(z,nan=-999)*1000).astype('int32')
+    values,counts=np.unique(mm[valid&((z> -2.0)&(z<1.6))],return_counts=True)
     modes=values[counts>=950]
-    wet=components(np.isin(cm,modes),220)
+    wet=components(np.isin(mm,modes),220)
     # Require physical support next to voids before filling a water surface.
     # Retain measured flats in the near-shore zone. Never assign a depth.
     sea=float(np.median(z[wet])) if wet.any() else 0.
@@ -37,7 +37,16 @@ def water_and_height(z,src):
         blue_counts=np.bincount(missing_ids.ravel(),weights=ocean.ravel())
         borders=nd.binary_dilation(wet,iterations=5)
         contact=np.bincount(missing_ids.ravel(),weights=borders.ravel())
-        take=(sizes>=200)&((blue_counts>sizes*.48)|((contact>300)&(blue_counts>sizes*.1)))
+        # Near estuaries the RGB water test alone misses sediment-rich water.
+        # Require direct contact with a measured flat on 80% of the inner rim,
+        # plus a connection to the edge of this window. No new land elevations.
+        rim=missing&nd.binary_dilation(valid)
+        rn=np.bincount(missing_ids.ravel(),weights=rim.ravel())
+        same=np.bincount(missing_ids.ravel(),weights=(rim&nd.binary_dilation(wet,iterations=2)).ravel())
+        edge=np.zeros(n+1,dtype=bool)
+        edge[np.concatenate([missing_ids[0],missing_ids[-1],missing_ids[:,0],missing_ids[:,-1]])]=True
+        open_rim=edge&(rn>90)&(same>=rn*.8)
+        take=(sizes>=200)&((blue_counts>sizes*.48)|((contact>300)&(blue_counts>sizes*.1))|open_rim)
         take[0]=False
         open_water=take[missing_ids]
     else:open_water=missing
@@ -48,7 +57,7 @@ def water_and_height(z,src):
     land=valid&~wet
     fraction=float(wet.mean())
     water=bool(.003<fraction<.999 and land.sum()>250)
-    if not water:wet[:]=False
+    if not water and fraction<.003:wet[:]=False
     h=z.copy()
     h[open_water]=sea
     holes=~np.isfinite(h)
@@ -90,12 +99,12 @@ def build(row,base,output):
     if p['coverage']>.01:
         for file in ('aerial.webp','thumb.webp'):shutil.copyfile(photo/file,target/file)
         scene['mode']='aerial'
-        if p['coverage']>.97 and np.isfinite(z).sum()>600:
+        if p['coverage']>.97 and np.isfinite(z).sum()>600 and (z>.25).sum()>=100:
             with Image.open(target/'aerial.webp') as im:
                 if im.size!=(1920,1440):raise ValueError('Unexpected image size '+s)
                 packed,info=water_and_height(z,im)
             scene.update(info)
-            if info['dry_cells']>300 and info['void_fill_fraction']<.15:
+            if info['dry_cells']>300 and info['void_fill_fraction']<.15 and info['water_fraction']<.999:
                 Image.fromarray(packed).save(target/'ground.png',compress_level=4)
                 scene['mode']='3d'
     if scene['mode']!='3d':(target/'ground.png').unlink(missing_ok=True)

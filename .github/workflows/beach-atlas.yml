@@ -29,7 +29,7 @@ env:
 
 jobs:
   verify:
-    if: github.ref == 'refs/heads/codex/apex-beach-atlas'
+    if: github.ref == 'refs/heads/codex/apex-beach-atlas' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -53,7 +53,7 @@ jobs:
           python3 -m compileall -q .
           bash -n terrain/run.sh
           for file in view/*.js; do node --input-type=module --check < "$file"; done
-          python3 -m unittest discover -p 'test_public_catalog.py'
+          python3 -m unittest discover -p 'test_*.py'
       - name: Reconcile the public directory with the map once for all shards
         run: |
           python3 scripts/beach-atlas/public_catalog.py build/catalog.json
@@ -190,11 +190,28 @@ jobs:
         run: |
           python3 -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0 pillow==13.0.0
           python3 release.py stage build/catalog.json dist
+          python3 promote.py template build/catalog.json dist build/approvals.json
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          rows=json.loads(Path('dist/catalog.json').read_text())
+          gaps=[r['slug'] for r in rows if r['status'] in ('changed','town','checked') and r['mode']!='3d']
+          if gaps:
+              raise ValueError(f"Unexpected loss of coverage at {gaps}")
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as log:
+              print('All independently supported or corrected records have terrain. No publications authorized.',file=log)
+          PY
           test -s dist/index.html
           test -s dist/catalog.json
           test -s dist/sea.webp
           test -s dist/vendor/three.module.min.js
           test "$(find dist/scenes -name scene.json -type f | wc -l)" -eq "$EXPECTED_BEACHES"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review-template
+          path: scripts/beach-atlas/build/approvals.json
+          if-no-files-found: error
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: beach-atlas-${{ github.sha }}

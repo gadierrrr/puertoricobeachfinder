@@ -1,4 +1,4 @@
-"""Test empty D24 windows against the USGS 2018 and 2015–17 bare-earth acquisitions.
+"""Test empty visible windows against the USGS 2018 and 2015–17 bare-earth acquisitions.
 The prior result remains unchanged when the second survey has no land. Never
 replace a sea-only window with a fabricated flat plane or move its center.
 """
@@ -38,6 +38,21 @@ def intersect(features,m):
 def load_meta(slug):
     with np.load(out/(slug+'.npz'),allow_pickle=False) as d:
         return json.loads(str(d['meta']))
+def visible_land(z):
+    # Only the central 768 by 576 metres have aerial imagery. Land in the
+    # padding can belong to the mainland, even when the target island is absent.
+    assert z.shape==(H,W)
+    y,x=(H-576)//2,(W-768)//2
+    return int(np.count_nonzero(z[y:y+576,x:x+768]>.25))
+def missing_visible_land():
+    for b in catalog:
+        with np.load(out/(b['slug']+'.npz'),allow_pickle=False) as d:
+            m=json.loads(str(d['meta']))
+            if m['slug']!=b['slug'] or m['lat']!=b['lat'] or m['lng']!=b['lng']:
+                raise ValueError('Stale DEM for '+b['slug'])
+            count=visible_land(d['z']) if m['valid_pixels'] else 0
+        if count<100:
+            yield m
 def compute(m,files,method):
     src=[gdal.Open(str(f)) for f in files]
     grid=gdal.Warp('',src,format='MEM',dstSRS='EPSG:6566',outputBounds=m['bounds'],width=W,height=H,
@@ -47,13 +62,13 @@ def compute(m,files,method):
     z=grid.GetRasterBand(1).ReadAsArray()
     z[(z< -200)|(z>4000)]=np.nan
     return z
-def survey(number,key,label,resolution,record):
+def survey(number,key,label,resolution,record,candidates=None):
     stac=f'{root}{key}/stac/noaa_item_collection_m{number}.json'
     method='average' if resolution==.5 else 'bilinear'
-    metas=[load_meta(b['slug']) for b in catalog]
-    candidates=[m for m in metas if not m['valid_pixels']]
+    if candidates is None:
+        candidates=list(missing_visible_land())
     if not candidates:
-        print('No empty DEM windows.');return
+        print('No empty visible DEM windows.');return []
     features=json.loads(fetch(stac).read_bytes())['features']
     uses={m['slug']:list(intersect(features,m)) for m in candidates}
     todo=list(dict.fromkeys(url for a in uses.values() for url in a))
@@ -65,8 +80,8 @@ def survey(number,key,label,resolution,record):
         row=statuses[slug]=dict(urls=urls,status='no-overlap')
         if urls:
             z=compute(m,[files[u] for u in urls],method)
-            land=int(np.count_nonzero(z>.25)); ok=np.isfinite(z)
-            row.update(land_pixels=land,valid_pixels=int(ok.sum()),status='no-land')
+            land=visible_land(z); ok=np.isfinite(z)
+            row.update(visible_land_pixels=land,valid_pixels=int(ok.sum()),status='insufficient-visible-land')
             if land>=100:
                 row['status']='alternate'
                 m.update(source=label,sources=urls,
@@ -74,9 +89,12 @@ def survey(number,key,label,resolution,record):
                          source_details=[{'sha256':hashlib.sha256(files[u].read_bytes()).hexdigest()} for u in urls],
                          source_resolution_m=resolution,license='USGS via NOAA, no access restrictions. See InPort for use constraints.',valid_pixels=int(ok.sum()),
                          valid_fraction=float(ok.mean()),min_m=float(np.nanmin(z)),max_m=float(np.nanmax(z)),
-                         resampling=method,fallback_reason='D24 window had no valid cells')
+                         resampling=method,fallback_reason='Fewer than 100 dry cells in the visible 768 x 576 m crop')
                 write(z,m)
-        print(slug,row['status'],row.get('land_pixels',0),flush=True)
+        print(slug,row['status'],row.get('visible_land_pixels',0),flush=True)
     (here/f'alternate-{number}.json').write_text(json.dumps(statuses,ensure_ascii=False,indent=2))
+    return [m for m in candidates if statuses[m['slug']]['status']!='alternate']
 if __name__=='__main__':
-    for selection in surveys:survey(*selection)
+    candidates=list(missing_visible_land())
+    for selection in surveys:
+        candidates=survey(*selection,candidates=candidates)
