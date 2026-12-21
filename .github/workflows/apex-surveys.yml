@@ -1,0 +1,127 @@
+name: Apex surveys
+on:
+  push:
+    branches: [codex/apex-beach-atlas]
+    paths:
+      - '.github/workflows/apex-surveys.yml'
+      - 'scripts/atlas-release/shards.py'
+      - 'scripts/atlas-release/imagery.json'
+      - 'scripts/atlas-release/rephoto.py'
+      - 'scripts/atlas-release/enhance.py'
+  workflow_dispatch:
+    inputs:
+      base_run:
+        description: Successful Beach atlas run on this branch
+        type: string
+        required: true
+      base_sha:
+        description: Exact Beach atlas source revision
+        type: string
+        required: true
+permissions:
+  actions: read
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  BASE_RUN: ${{ inputs.base_run || '50889051650' }}
+  BASE_SHA: ${{ inputs.base_sha || 'a7873a8f50d4c71a9e3664de44800161af03917d' }}
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/codex/apex-beach-atlas'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify source build identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$BASE_RUN" =~ ^[0-9]+$ && "$BASE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BASE_RUN" | jq -e '
+            .conclusion=="success" and .head_sha==env.BASE_SHA and .path==".github/workflows/beach-atlas.yml"
+            and .head_branch=="codex/apex-beach-atlas" and .head_repository.full_name==env.GITHUB_REPOSITORY'
+      - uses: actions/download-artifact@v4
+        with:
+          name: public-beach-catalog
+          github-token: ${{ github.token }}
+          run-id: ${{ env.BASE_RUN }}
+          path: build
+      - uses: actions/download-artifact@v4
+        with:
+          name: beach-atlas-${{ env.BASE_SHA }}
+          github-token: ${{ github.token }}
+          run-id: ${{ env.BASE_RUN }}
+          path: base
+      - name: Check all 421 records and create independent geographic jobs
+        run: |
+          python3 scripts/atlas-release/shards.py build/catalog.json base segments
+          for n in {0..15}; do tar cf "segments/w$n.tar" -C "segments/$n" .; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-windows
+          path: segments/*.tar
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+  build:
+    needs: snapshot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    env:
+      PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: source-windows
+          path: segments
+      - name: Prepare isolated survey dependencies
+        run: |
+          tar xf "segments/w$PART.tar"
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends curl python3-gdal python3-numpy python3-pyproj
+          python3 -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0 pillow==13.0.0 \
+            rasterio==1.5.2 pyproj==3.8.0 affine==3.0.1 tifffile==2026.12.12 imagecodecs==2026.11.11 \
+            laspy==2.7.0 lazrs==0.9.0
+      - name: Rebuild terrain and repair mixed imagery
+        run: |
+          env -u PYTHONPATH PYTHON=/usr/bin/python3 DEM_MAP="$PWD/rows.json" DEM_DIR="$PWD/dem" DEM_WORKERS=3 \
+            bash scripts/beach-atlas/terrain/run.sh || { tail -40 scripts/beach-atlas/terrain/{download,crop}.log; exit 1; }
+          python3 scripts/atlas-release/rephoto.py --rows rows.json --scenes scenes --out replacements --discover-replacements --workers 2
+          if [ -d replacements ]; then cp -r replacements/. scenes/; fi
+      - name: Derive geometry from measured laser returns and pack fine shoreline imagery
+        run: |
+          python3 scripts/atlas-release/enhance.py --rows rows.json --scenes scenes --dem dem --out layers --cache inputs
+          python3 - <<'PY'
+          import json,shutil
+          from pathlib import Path
+          rows=json.loads(Path('rows.json').read_text())
+          for r in rows:
+              folder=Path('layers')/r['slug']
+              assert (folder/'detail.bin').is_file() and (folder/'focus.json').is_file()
+              shutil.copytree(Path('scenes')/r['slug'],folder/'base')
+          print(len(rows),'enhanced windows. No deployment.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apex-layers-${{ matrix.part }}
+          path: layers
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
