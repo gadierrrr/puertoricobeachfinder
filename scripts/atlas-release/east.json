@@ -1,0 +1,3787 @@
+[
+ {
+  "slug": "aguirre-bay-shore",
+  "id": "2d0ac20c-f2a7-4197-8f68-c55c930556a6",
+  "name": "Aguirre Bay Shore",
+  "lat": 17.9564,
+  "lon": -66.1968,
+  "municipality": "Guayama",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "The pin is in open water off the mangroves in Jobos Bay. It marks a bay sector without an identified beach.",
+  "evidence": [
+   9,
+   2,
+   10
+  ]
+ },
+ {
+  "slug": "airport-beach-vieques",
+  "id": "43d5a40b-43f6-4617-8c0b-87232fbdd726",
+  "name": "Airport Beach (Vieques)",
+  "lat": 18.135,
+  "lon": -65.494,
+  "municipality": "Vieques",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The pin lies beside the runway, behind the sand. Multiple coves are documented. Which Airport Beach cove was intended?",
+  "evidence": [
+   11,
+   12,
+   2,
+   13
+  ]
+ },
+ {
+  "slug": "aviones-beach",
+  "id": "6fa32b13-e569-451e-a4f3-2ea784333e0f",
+  "name": "Aviones Beach",
+  "lat": 18.45135,
+  "lon": -65.95833,
+  "municipality": "Loiza",
+  "disposition": "include",
+  "primary": null,
+  "reason": "SEDAR 95 and the DRNA Aviones study both support this exposed sandy stretch at Piñones.",
+  "evidence": [
+   39,
+   40,
+   41,
+   42
+  ],
+  "baseline": "deeadccfe49c94f04d45f9551a395a0d7e8c71cc91b316baeda1adbd6ae193ff"
+ },
+ {
+  "slug": "bahia-de-toa-baja-shore-pr-165",
+  "id": "4f5ccaae-1a9d-447d-9678-3d454f1121cd",
+  "name": "Bahía de Toa Baja Shore (PR-165)",
+  "lat": 18.4489,
+  "lon": -66.2409,
+  "municipality": "Toa Baja",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The marker falls in agricultural fields at Toaville, 865 m inland. The highway name does not identify a specific beach.",
+  "evidence": [
+   45,
+   2,
+   46
+  ]
+ },
+ {
+  "slug": "bahia-lima-beach",
+  "id": "8feba5fa-3394-4afc-b818-95b9d9d38d63",
+  "name": "Bahía Lima Beach",
+  "lat": 18.184449,
+  "lon": -65.698379,
+  "municipality": "Naguabo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The sandy crescent lies at the head of GNIS Bahía Lima. The name identifies the bay sector only.",
+  "evidence": [
+   41,
+   47
+  ],
+  "baseline": "b69b57d8caff90110b1110b14120de666721ccd798352bc412afea9f704e5b1d"
+ },
+ {
+  "slug": "balneario-cerro-gordo",
+  "id": "beccaa9b-2b0a-4124-9d90-56ad82c9ae36",
+  "name": "Balneario Cerro Gordo",
+  "lat": 18.4815,
+  "lon": -66.3397,
+  "municipality": "Vega Alta",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The aerial places the marker on Cerro Gordo’s broad curved sand beside the park. Station MAC-088 agrees.",
+  "evidence": [
+   58,
+   59,
+   60
+  ],
+  "baseline": "ded11db857cade4219213be112efe45476cb3628cc969d4a2edefbe72553ace4"
+ },
+ {
+  "slug": "balneario-de-arroyo",
+  "id": "5f3c5b7f-6f0e-40dd-b3e0-664ff8404eb8",
+  "name": "Balneario De Arroyo",
+  "lat": 17.96219,
+  "lon": -66.039053,
+  "municipality": "Arroyo",
+  "disposition": "alias",
+  "primary": "balneario-punta-guilarte",
+  "reason": "The Arroyo municipal beach is Punta Guilarte, also known as Chiriópolis.",
+  "evidence": [
+   61,
+   62,
+   63,
+   64,
+   37,
+   65,
+   66,
+   67
+  ]
+ },
+ {
+  "slug": "balneario-de-carolina",
+  "id": "d426c8d0-6f19-4777-a4db-56a7600e6072",
+  "name": "Balneario de Carolina",
+  "lat": 18.4494,
+  "lon": -65.9971,
+  "municipality": "Carolina",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Station RW-21 identifies the public Carolina beach. The marker is on the wide sand by the recreation grounds.",
+  "evidence": [
+   56,
+   37,
+   72,
+   73,
+   74
+  ],
+  "baseline": "5c4689437d10ff48d847d566f48c23be4bda78d687f6c6f0dd2e45c56f689078"
+ },
+ {
+  "slug": "balneario-de-dorado",
+  "id": "a28f8593-ba80-4d7e-bde3-290a19712776",
+  "name": "Balneario de Dorado",
+  "lat": 18.475066,
+  "lon": -66.280228,
+  "municipality": "Dorado",
+  "disposition": "alias",
+  "primary": "balneario-manuel-nolo-morales-dorado-public-beach",
+  "reason": "Balneario de Dorado is another name for Nolo Morales. The markers follow the same shore and share station RW-18.",
+  "evidence": [
+   56,
+   37,
+   75,
+   76,
+   77,
+   78,
+   79
+  ]
+ },
+ {
+  "slug": "balneario-de-punta-santiago",
+  "id": "ee30b220-f814-4032-abd0-ae264dbb76a6",
+  "name": "Balneario de Punta Santiago",
+  "lat": 18.154961,
+  "lon": -65.762384,
+  "municipality": "Humacao",
+  "disposition": "alias",
+  "primary": "punta-santiago-beach",
+  "reason": "Both names describe the Humacao balneario. The road marker lies 167 m inland. The Punta Santiago Beach marker is on the strand near the EPA beach record.",
+  "evidence": [
+   56,
+   41,
+   80,
+   81,
+   82,
+   83,
+   84
+  ]
+ },
+ {
+  "slug": "balneario-el-escambron",
+  "id": "d2ed3739-0e0c-45e6-9a08-975c6618ea35",
+  "name": "Balneario El Escambrón",
+  "lat": 18.4669267,
+  "lon": -66.0899411,
+  "municipality": "San Juan",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The marker is on the broad sand behind the reef at Escambrón, close to station RW-20B.",
+  "evidence": [
+   85,
+   86,
+   87
+  ],
+  "baseline": "66fd840ec2220f8b92b09bdaf20d3b6de10d88d7d4080be573b8d8d1742b9a21"
+ },
+ {
+  "slug": "balneario-la-monserrate-luquillo",
+  "id": "1769058c-2428-4eb6-814d-38bc53c840c4",
+  "name": "Balneario La Monserrate (Luquillo)",
+  "lat": 18.3828,
+  "lon": -65.7298,
+  "municipality": "Luquillo",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "Keep the park entrance separate from the Playa de Luquillo shoreline.",
+  "evidence": [
+   95,
+   96
+  ]
+ },
+ {
+  "slug": "balneario-manuel-nolo-morales-dorado-public-beach",
+  "id": "a0061a3a-8f66-4621-b7ea-144110fd7405",
+  "name": "Balneario Manuel “Nolo” Morales (Dorado Public Beach)",
+  "lat": 18.4736874,
+  "lon": -66.2815264,
+  "municipality": "Dorado",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Station RW-18 explicitly names Manuel Morales and Sardinera. The pin is at the back of the public strand.",
+  "evidence": [
+   56,
+   37,
+   75,
+   76,
+   78,
+   77,
+   79
+  ],
+  "baseline": "d24f99de6f728fa16bf55d3da97b3643d0a4289545a06d348701b5559835ade8"
+ },
+ {
+  "slug": "balneario-punta-guilarte",
+  "id": "fe7a23de-2642-402f-99c3-7485b1b16ef7",
+  "name": "Balneario Punta Guilarte",
+  "lat": 17.96278,
+  "lon": -66.03877,
+  "municipality": "Arroyo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The published Playa Chiriopolis point is on the beach margin, 8 m from NOAA’s shoreline. Local reporting identifies Chiriópolis as Punta Guilarte, on the bay mapped by EPA PR545607.",
+  "evidence": [
+   105,
+   106,
+   65,
+   62,
+   107,
+   108,
+   2,
+   66,
+   109,
+   110,
+   111,
+   15,
+   112,
+   113,
+   114,
+   115
+  ],
+  "relocated": true,
+  "baseline": "cbfa23bef22ff3bb653e10f9dfc808c6f9a424a4163ea793caf6e245e8a1ff2f",
+  "display": {
+   "name": "Balneario Punta Guilarte · Arroyo",
+   "en": "This crescent on Arroyo’s south coast is also known locally as Chiriópolis.",
+   "es": "Esta playa en forma de media luna en la costa sur de Arroyo también se conoce como Chiriópolis."
+  }
+ },
+ {
+  "slug": "balneario-punta-salinas",
+  "id": "59b87cfb-6140-4e3f-9d40-fd72713a2544",
+  "name": "Balneario Punta Salinas",
+  "lat": 18.4738,
+  "lon": -66.1861,
+  "municipality": "Toa Baja",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Station MAC-077 and the aerial identify the western sand at Punta Salinas, next to the park.",
+  "evidence": [
+   116,
+   117,
+   118,
+   119,
+   120
+  ],
+  "baseline": "a155ce6d26ca246d7042d36e12bb0dbaadc51cabfb59e752a335f7411bb81e23"
+ },
+ {
+  "slug": "balneario-punta-santiago-humacao",
+  "id": "1aa13859-08b7-4719-8fa6-438812e9b110",
+  "name": "Balneario Punta Santiago (Humacao)",
+  "lat": 18.1693,
+  "lon": -65.741,
+  "municipality": "Humacao",
+  "disposition": "alias",
+  "primary": "punta-santiago-beach",
+  "reason": "Station MAC-081 and the EPA Humacao beach record identify this balneario. The Punta Santiago shoreline point represents the facility directly.",
+  "evidence": [
+   80,
+   121,
+   37,
+   41,
+   56,
+   122
+  ]
+ },
+ {
+  "slug": "boca-de-cangrejos-east-spit-loiza-side",
+  "id": "f0e4c064-5426-4336-a36f-69fd47512c60",
+  "name": "Boca de Cangrejos East Spit (Loíza side)",
+  "lat": 18.4599,
+  "lon": -65.993,
+  "municipality": "Loiza",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "Punta Cangrejos is a headland on the Loíza bank. Its GNIS reference lies on a building and does not establish a distinct beach.",
+  "evidence": [
+   142,
+   41,
+   143,
+   2,
+   144
+  ]
+ },
+ {
+  "slug": "boca-de-cangrejos-mouth",
+  "id": "b41d1399-019a-4631-88ba-8fdacb69af6b",
+  "name": "Boca de Cangrejos Mouth",
+  "lat": 18.4585359,
+  "lon": -65.9939419,
+  "municipality": "Carolina",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "This GNIS feature is the inlet mouth. The pin is in open water between the banks.",
+  "evidence": [
+   41,
+   35,
+   144,
+   145
+  ]
+ },
+ {
+  "slug": "boca-quebrada-vieques",
+  "id": "e69ce8d5-c197-45b6-b8f0-4a2d2b129e5a",
+  "name": "Boca Quebrada (Vieques)",
+  "lat": 18.0885,
+  "lon": -65.4703,
+  "municipality": "Vieques",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "GNIS 1612956 and two Vieques guides place Boca Quebrada in the southwest. The description specifies a different cove near Sun Bay. The cape reference alone cannot resolve that conflict.",
+  "evidence": [
+   146,
+   147,
+   148,
+   2,
+   149
+  ]
+ },
+ {
+  "slug": "cabezas-de-san-juan-reserve-shore",
+  "id": "80a0d8ae-8860-44db-b6c7-78c3ae50de69",
+  "name": "Cabezas de San Juan Reserve Shore",
+  "lat": 18.38134,
+  "lon": -65.6179393,
+  "municipality": "Fajardo",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "This point marks the lighthouse in Cabezas de San Juan, more than 200 m from the shoreline. The reserve has several coastal features.",
+  "evidence": [
+   175,
+   176,
+   177,
+   2,
+   178
+  ]
+ },
+ {
+  "slug": "caracas-beach",
+  "id": "fe8283ad-a8a5-4b6c-a503-1dc5fe612cbd",
+  "name": "Caracas Beach",
+  "lat": 18.10839,
+  "lon": -65.41307,
+  "municipality": "Vieques",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The NGS image resolves the Caracas crescent and vegetation behind the SEDAR 175 point without the earlier glare or aircraft shadows.",
+  "evidence": [
+   192,
+   15,
+   193
+  ],
+  "require_replacement": "ngs",
+  "baseline": "ee4f9a357f90f2fc89851ad3b733dc785f4f5245f9b17790132fbe072907fed3"
+ },
+ {
+  "slug": "caracas-red-beach",
+  "id": "e2e9ede2-8558-4330-9b7a-66eed013cc2b",
+  "name": "Caracas (Red Beach)",
+  "lat": 18.1166,
+  "lon": -65.4404,
+  "municipality": "Vieques",
+  "disposition": "alias",
+  "primary": "caracas-beach",
+  "reason": "The U.S. Fish and Wildlife Service explicitly names Playa Caracas as Red Beach. SEDAR location 175 corroborates the Caracas shoreline.",
+  "evidence": [
+   192,
+   15,
+   194,
+   195
+  ]
+ },
+ {
+  "slug": "carlos-rosario-beach",
+  "id": "30958a5b-c2c6-4678-9312-1c0e84e71e88",
+  "name": "Carlos Rosario Beach",
+  "lat": 18.3245,
+  "lon": -65.3298,
+  "municipality": "Culebra",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 142 matches the trail end and reef-facing shore at Carlos Rosario.",
+  "evidence": [
+   37,
+   196,
+   197
+  ],
+  "baseline": "a177438fe2ee8caa1d11f5cb25eca8941967742832a43e225adedf1ffe5fb065"
+ },
+ {
+  "slug": "cayo-diablo-reef-stop",
+  "id": "80c95604-bf01-44e3-8f17-71267e884a39",
+  "name": "Cayo Diablo (reef stop)",
+  "lat": 18.3708,
+  "lon": -65.5588,
+  "municipality": "Fajardo",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "This listing describes a boat stop. GNIS locates Cayo Diablo 3 km away and does not confirm this reef location.",
+  "evidence": [
+   41,
+   205,
+   2,
+   206
+  ]
+ },
+ {
+  "slug": "cayo-icacos-la-cordillera",
+  "id": "e7c87206-2f4b-49f5-9e98-687be15c882e",
+  "name": "Cayo Icacos (La Cordillera)",
+  "lat": 18.3836491,
+  "lon": -65.5912707,
+  "municipality": "Fajardo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 47 and the moored boats place the marker on Icacos sand. This is an offshore destination.",
+  "evidence": [
+   37,
+   213,
+   214,
+   215
+  ],
+  "baseline": "5467c688430e33867e2b285c083a7d878bae7a04a3288d1edc5d1bcc891f57a9"
+ },
+ {
+  "slug": "cayo-matias-salinas",
+  "id": "1ccd1e8b-fb77-4a4b-b68c-5fe287e4efdc",
+  "name": "Cayo Matías (Salinas)",
+  "lat": 17.9353628,
+  "lon": -66.2879745,
+  "municipality": "Salinas",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 48 matches the cay’s sandy landing beside the boats. The corrected NGS image removes both the broad mosaic change and the narrow tile gap.",
+  "evidence": [
+   37,
+   15,
+   216,
+   217
+  ],
+  "require_replacement": "ngs",
+  "baseline": "254c1e2854ec170c68cd46387cc6515b66aeccd73c955c46dc29e09762b4f664"
+ },
+ {
+  "slug": "cerro-gordo-east-cove",
+  "id": "75cec479-ed23-4e6e-b3a2-932ce87e46e5",
+  "name": "Cerro Gordo East Cove",
+  "lat": 18.4833,
+  "lon": -66.3474,
+  "municipality": "Vega Alta",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The point is in water west of the balneario while the description explicitly places this cove east of it.",
+  "evidence": [
+   223,
+   224,
+   2,
+   225
+  ]
+ },
+ {
+  "slug": "cerro-gordo-west-point",
+  "id": "328044b9-ebea-4682-906f-08239d2b17df",
+  "name": "Cerro Gordo West Point",
+  "lat": 18.4813,
+  "lon": -66.3591,
+  "municipality": "Vega Alta",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The marker is on a field by PR-692 labeled Vega Baja and no rocky promontory appears at this location.",
+  "evidence": [
+   223,
+   224,
+   2,
+   225
+  ]
+ },
+ {
+  "slug": "charco-el-hippie",
+  "id": "a8219a0f-358e-4195-9892-25905b189774",
+  "name": "Charco El Hippie",
+  "lat": 18.2458405,
+  "lon": -65.7870139,
+  "municipality": "Naguabo",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "Charco El Hippie is a river swimming hole on Río Blanco, over 7 km from the coast.",
+  "evidence": [
+   229,
+   2,
+   230
+  ]
+ },
+ {
+  "slug": "cibuco-mouth-west-side",
+  "id": "a86ec5b6-7fa3-4c24-8b7e-6cd1d8ebd77f",
+  "name": "Cibuco Mouth (west side)",
+  "lat": 18.4686,
+  "lon": -66.4339,
+  "municipality": "Vega Baja",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "This is a river mouth sector. GNIS 1612470 locates the river, but the inland pin does not establish the west bank.",
+  "evidence": [
+   231,
+   232,
+   2,
+   233
+  ]
+ },
+ {
+  "slug": "condado-beach",
+  "id": "a1a63138-ce11-4aed-a395-539485fde9c5",
+  "name": "Condado Beach",
+  "lat": 18.4599451,
+  "lon": -66.0779437,
+  "municipality": "San Juan",
+  "disposition": "include",
+  "primary": null,
+  "reason": "GNIS 1992628 places Condado on this oceanfront strip between the hotel blocks and surf.",
+  "evidence": [
+   241,
+   41,
+   242,
+   243
+  ],
+  "baseline": "9039be6417d685718a50b5cfefd8ea195691e9a570776b42d2c3080158147c0e"
+ },
+ {
+  "slug": "condado-playita-ochoa-pocket",
+  "id": "a9d0727f-9b1e-4524-946a-0767724b3a69",
+  "name": "Condado – Playita Ochoa Pocket",
+  "lat": 18.4561,
+  "lon": -66.0835,
+  "municipality": "San Juan",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The marker is on a street in Miramar south of the lagoon and the Ochoa name does not distinguish the intended Condado cove.",
+  "evidence": [
+   244,
+   245,
+   2,
+   246
+  ]
+ },
+ {
+  "slug": "cueva-maria-de-la-cruz-shore",
+  "id": "079774c2-e100-4b3a-a74d-c5ed51a646cf",
+  "name": "Cueva María de la Cruz Shore",
+  "lat": 18.4413,
+  "lon": -65.9017,
+  "municipality": "Loiza",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "The name identifies an inland archaeological cave in Loíza. This wooded pin gives no reliable location for the cave entrance or a beach.",
+  "evidence": [
+   266,
+   2,
+   267
+  ]
+ },
+ {
+  "slug": "dorado-beach-a-ritz-carlton-reserve",
+  "id": "34ad2c34-d46b-498a-889b-66711dce34e9",
+  "name": "Dorado Beach, a Ritz-Carlton Reserve",
+  "lat": 18.475373,
+  "lon": -66.300461,
+  "municipality": "Dorado",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "The name and marker identify the Dorado Beach resort grounds by the Rockefeller Nature Trail. Public beach access is unverified.",
+  "evidence": [
+   278,
+   2,
+   279
+  ]
+ },
+ {
+  "slug": "dorado-beach-east-north-gate",
+  "id": "73e378f6-3a0a-4f0d-a6fc-4eb93f576653",
+  "name": "Dorado Beach East North Gate",
+  "lat": 18.466393,
+  "lon": -66.290001,
+  "municipality": "Dorado",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "Inventory feature 54 identifies the north residential gate at Dorado Beach East, over 600 m inland. Public access is unconfirmed.",
+  "evidence": [
+   37,
+   2,
+   280
+  ]
+ },
+ {
+  "slug": "dorado-beach-east-south-gate",
+  "id": "fc226761-923e-4368-a299-44cf3aa5eef8",
+  "name": "Dorado Beach East South Gate",
+  "lat": 18.455438,
+  "lon": -66.289806,
+  "municipality": "Dorado",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "Inventory feature 55 identifies the south residential gate at Dorado Beach East, over 1.8 km inland. Public access is unconfirmed.",
+  "evidence": [
+   37,
+   2,
+   281
+  ]
+ },
+ {
+  "slug": "dorado-east-reef-shore",
+  "id": "228a7cae-2cbf-4906-b0c0-f978b9cc3d70",
+  "name": "Dorado East Reef Shore",
+  "lat": 18.4615,
+  "lon": -66.2641,
+  "municipality": "Dorado",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The point lies on a house off Calle José de Diego more than 500 m inland. The Dorado coast guide does not locate a separate eastern reef here.",
+  "evidence": [
+   282,
+   2,
+   283
+  ]
+ },
+ {
+  "slug": "dorado-reef-beach-playa-publica",
+  "id": "61c37c73-7e9b-4c4b-8c28-cf201a82387d",
+  "name": "Dorado Reef Beach playa pública",
+  "lat": 18.474942,
+  "lon": -66.311834,
+  "municipality": "Dorado",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 57 and the directory identify Dorado Reef in this bay. The scene center was read from the aerial on the open sand between the offshore reference and the inland housing point, 13 m from NOAA’s shoreline.",
+  "evidence": [
+   37,
+   284,
+   285,
+   286,
+   2,
+   287,
+   288,
+   279,
+   289,
+   290,
+   291,
+   292,
+   293
+  ],
+  "relocated": true,
+  "baseline": "f1900e30989f51f9a505aeea7d756a7ba61aa33ab7bee276559b0707fa6467a5",
+  "display": {
+   "name": "Dorado Reef Beach",
+   "en": "A thin arc of pale sand follows the curve of the reef-lined bay on the western Dorado coast.",
+   "es": "Una estrecha franja de arena clara sigue la curva de la bahía bordeada por arrecifes en el oeste de Dorado."
+  }
+ },
+ {
+  "slug": "el-cocal-beach",
+  "id": "160c6caf-b7a4-4fdd-bb01-720fca4915ec",
+  "name": "El Cocal Beach",
+  "lat": 18.013261,
+  "lon": -65.847704,
+  "municipality": "Yabucoa",
+  "disposition": "alias",
+  "primary": "playa-el-guano",
+  "reason": "DRNA links Cocal with the El Guano community in Yabucoa. Local cleanup records combine both names for this continuous beach.",
+  "evidence": [
+   35,
+   294,
+   192,
+   295,
+   296,
+   297,
+   298,
+   299
+  ]
+ },
+ {
+  "slug": "el-gallito-gringo-beach",
+  "id": "d8738ac3-4a02-42ed-8541-74baaa6187cb",
+  "name": "El Gallito ( Gringo Beach )",
+  "lat": 18.141831,
+  "lon": -65.475514,
+  "municipality": "Vieques",
+  "disposition": "include",
+  "primary": null,
+  "reason": "SEDAR 188 matches the small projecting beach along the northern road at El Gallito.",
+  "evidence": [
+   192,
+   307,
+   308
+  ],
+  "baseline": "54c4a72baee71634fa661968196fa7876a54da5417988a89374a557d73f7b2e0"
+ },
+ {
+  "slug": "emajaguas-beach-house",
+  "id": "816228fa-8847-4e0a-9cb0-9e2e105c9032",
+  "name": "Emajaguas Beach House",
+  "lat": 18.006662,
+  "lon": -65.870365,
+  "municipality": "Maunabo",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The Planning Board distinguishes Playa Emajagua from Los Pinos. The pin matches inventory 106 for Los Pinos, leaving the Beach House name unresolved.",
+  "evidence": [
+   314,
+   37,
+   315,
+   316,
+   2,
+   317
+  ]
+ },
+ {
+  "slug": "embassy-suites-by-hilton-dorado-del-mar-beach-resort",
+  "id": "470e1752-b8df-41bc-8179-8cf37fe3a5a2",
+  "name": "Embassy Suites by Hilton Dorado del Mar Beach Resort",
+  "lat": 18.478981,
+  "lon": -66.273776,
+  "municipality": "Dorado",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "The name identifies the Hilton resort. This pin marks the adjacent sand at Costa Dorado Oeste. It does not locate a public entrance or the hotel building.",
+  "evidence": [
+   318,
+   282,
+   2,
+   319
+  ]
+ },
+ {
+  "slug": "esperanza-beach-malecon",
+  "id": "36dd3e62-b179-4b3d-95a4-e4baf0f98863",
+  "name": "Esperanza Beach (Malecón)",
+  "lat": 18.0946399,
+  "lon": -65.4721588,
+  "municipality": "Vieques",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The NGS image clears the haze along the Esperanza waterfront identified by SEDAR 173. The marker is at the back of the narrow strand.",
+  "evidence": [
+   192,
+   15,
+   321,
+   322,
+   323,
+   324
+  ],
+  "require_replacement": "ngs",
+  "baseline": "8118293b9d562f5900a1d399a652b348a2491e3347cd9445d7694b78b5d26385"
+ },
+ {
+  "slug": "flamenco-beach",
+  "id": "d5d51681-f744-4054-b76a-2f9b98a7b2f6",
+  "name": "Flamenco Beach",
+  "lat": 18.328,
+  "lon": -65.3153,
+  "municipality": "Culebra",
+  "disposition": "include",
+  "primary": null,
+  "reason": "GNIS supports this part of Flamenco’s broad crescent. The marker lies by facilities immediately behind the sand and represents the beach area.",
+  "evidence": [
+   41,
+   335,
+   336,
+   337,
+   197
+  ],
+  "baseline": "82248de0e31d28b245660061e57580722ce1357fc711bef426f08786ec22a62c"
+ },
+ {
+  "slug": "flechas-beach-house",
+  "id": "7d134690-67c0-4467-b072-597891d14891",
+  "name": "Flecha's Beach House",
+  "lat": 18.157794,
+  "lon": -65.760012,
+  "municipality": "Humacao",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "The listing identifies lodging in Verde Mar, inland of PR-3. Its location does not establish a beach access route.",
+  "evidence": [
+   338,
+   339,
+   2,
+   83
+  ]
+ },
+ {
+  "slug": "gasolina-beach-club",
+  "id": "fb175f68-0117-45c6-89a4-e0c2b27cedf5",
+  "name": "Gasolina Beach Club",
+  "lat": 18.422888,
+  "lon": -66.074363,
+  "municipality": "Arecibo",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "Independent records place the former Gasolina Beach Club on PR-681 in Arecibo. The San Juan pin is misplaced. The adjacent Caracoles pool is a separate feature.",
+  "evidence": [
+   343,
+   344,
+   345,
+   37,
+   2,
+   346
+  ]
+ },
+ {
+  "slug": "hobie-beach",
+  "id": "d78adbd6-56d3-4a83-b80a-6d4f8e2d8747",
+  "name": "Hobie Beach",
+  "lat": 18.443908,
+  "lon": -66.024006,
+  "municipality": "Carolina",
+  "disposition": "alias",
+  "primary": "isla-verde-alambique",
+  "reason": "Hobie is a documented name for El Alambique. Both markers lie on the same uninterrupted strand and share station RW-28.",
+  "evidence": [
+   56,
+   37,
+   365,
+   366,
+   367,
+   368,
+   369
+  ]
+ },
+ {
+  "slug": "humacao-nature-preserve",
+  "id": "3a52834d-a05b-4ddd-a3cf-a0a74d862c11",
+  "name": "Humacao Nature Preserve",
+  "lat": 18.150645,
+  "lon": -65.772092,
+  "municipality": "Humacao",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "This is the inland Humacao reserve entrance, 319 m from the coast. The reserve beach has its own record.",
+  "evidence": [
+   372,
+   373,
+   2,
+   374
+  ]
+ },
+ {
+  "slug": "isla-culebrita-tortuga-beach",
+  "id": "cc867644-ea79-4dc4-99d3-4bfd9809eebd",
+  "name": "Isla Culebrita – Tortuga Beach",
+  "lat": 18.31817,
+  "lon": -65.22762,
+  "municipality": "Culebra",
+  "disposition": "include",
+  "primary": null,
+  "reason": "SEDAR 161 and GNIS 2575407 agree on the corrected Tortuga Beach sand location. Culebrita is an offshore destination.",
+  "evidence": [
+   192,
+   41,
+   2,
+   377,
+   378,
+   379,
+   380,
+   381,
+   382
+  ],
+  "baseline": "4eb18e17888bb5b0c84d4e3e9923bf5ced0f07c891891128cba30352e9cef33b"
+ },
+ {
+  "slug": "isla-de-cabras",
+  "id": "ab69a40e-be6b-40cc-b810-7b37881861df",
+  "name": "Isla de Cabras",
+  "lat": 18.4709295,
+  "lon": -66.1363211,
+  "municipality": "Toa Baja",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "The GNIS feature is the island. The marker sits in its park parking area, with several different shorelines nearby.",
+  "evidence": [
+   383,
+   41,
+   384
+  ]
+ },
+ {
+  "slug": "isla-verde-alambique",
+  "id": "1942f331-97fe-41ee-bd3a-ce2624c4aa80",
+  "name": "Isla Verde – Alambique",
+  "lat": 18.4438415,
+  "lon": -66.0214356,
+  "municipality": "Carolina",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The El Alambique marker is on the broad west strand near station RW-28. Consolidate the Hobie name here.",
+  "evidence": [
+   56,
+   387,
+   365,
+   72,
+   366,
+   367,
+   388,
+   389
+  ],
+  "baseline": "b545db16b2c888c3acb5e78b344ad6edce833fb522e07c492511e6c97f3cc099"
+ },
+ {
+  "slug": "isla-verde-balneario-west-sector",
+  "id": "0d1ed542-4e52-43d0-bf3b-cab40570fe62",
+  "name": "Isla Verde – Balneario West Sector",
+  "lat": 18.4447958,
+  "lon": -66.0186136,
+  "municipality": "Carolina",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Steller and inventory 85 locate Isla Verde Beach West at this point on the sand. The public balneario lies farther east.",
+  "evidence": [
+   390,
+   391,
+   37,
+   72,
+   2,
+   366
+  ],
+  "baseline": "4f0859cb7b62592a870b7814156a79467ecd17fb1ab051e9133fc383967a7632",
+  "display": {
+   "name": "Isla Verde Beach West",
+   "en": "This stretch of the western Isla Verde beach curves toward the hotel peninsula in Carolina.",
+   "es": "Este tramo del oeste de la playa de Isla Verde se curva hacia la península de los hoteles en Carolina."
+  }
+ },
+ {
+  "slug": "isla-verde-beach",
+  "id": "0b4f5888-f849-4c25-82f8-b5e759b82f02",
+  "name": "Isla Verde Beach",
+  "lat": 18.444946,
+  "lon": -66.014054,
+  "municipality": "Carolina",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "GNIS confirms the regional name. Tourism guidance divides Isla Verde into Alambique, Pine Grove and Carolina. Use an area overview to avoid duplicating those beaches.",
+  "evidence": [
+   41,
+   72,
+   389,
+   388
+  ]
+ },
+ {
+  "slug": "isla-verde-east-sector-near-boca",
+  "id": "fe27dfb3-f9c5-452d-b6df-2976a4d5a56f",
+  "name": "Isla Verde – East Sector (near Boca)",
+  "lat": 18.4489,
+  "lon": -65.9947,
+  "municipality": "Carolina",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The pin is in vegetation between PR-187 and the airport, 260 m from the documented public beach and far from the inlet.",
+  "evidence": [
+   37,
+   72,
+   2,
+   73
+  ]
+ },
+ {
+  "slug": "isla-verde-pine-grove",
+  "id": "e8ab8cda-8bf9-44bf-9620-b8708e98bd32",
+  "name": "Isla Verde – Pine Grove",
+  "lat": 18.4437536,
+  "lon": -66.011133,
+  "municipality": "Carolina",
+  "disposition": "include",
+  "primary": null,
+  "reason": "SEDAR 35 supports this part of the Pine Grove strand, east of the developed point separating it from Alambique.",
+  "evidence": [
+   239,
+   72,
+   388,
+   389,
+   392,
+   74
+  ],
+  "require_replacement": "ngs",
+  "baseline": "d5887f90d2925a53b8a146a11c0b92ff5a04092837d4f904b7e77ea99e8e3cdf"
+ },
+ {
+  "slug": "kikita-beach",
+  "id": "cbce3540-44d3-4638-99a6-29b2e03cdc85",
+  "name": "Kikita Beach",
+  "lat": 18.4775248,
+  "lon": -66.2622866,
+  "municipality": "Dorado",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The surf beach listing matches the oceanfront here. The restaurant lies farther east.",
+  "evidence": [
+   412,
+   413,
+   414,
+   415,
+   282,
+   2,
+   416,
+   319,
+   417,
+   418
+  ],
+  "baseline": "7da189678beabdbef2989083ccfd897167a3d390805c0f8d05970088a3715eb6"
+ },
+ {
+  "slug": "kikita-beach-house",
+  "id": "13041750-3e67-42cb-bbaa-0da76fec6281",
+  "name": "Kikita Beach House",
+  "lat": 18.477303,
+  "lon": -66.259573,
+  "municipality": "Dorado",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "Kikita Beach House identifies a restaurant on Calle 13. The current offshore point is unsuitable for directions.",
+  "evidence": [
+   419,
+   282,
+   2,
+   417
+  ]
+ },
+ {
+  "slug": "la-chata-vieques",
+  "id": "3c1c8d0f-eb75-44b4-ac85-aebd7ccb45a0",
+  "name": "La Chata (Vieques)",
+  "lat": 18.157901,
+  "lon": -65.4350217,
+  "municipality": "Vieques",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 88 matches La Chata’s rocky and sandy frontage below the north-coast homes.",
+  "evidence": [
+   37,
+   421
+  ],
+  "baseline": "bdeb4d5dd83c95d03f15a4581c4dbe3fd92c92103959f9915f5efb00667369ae"
+ },
+ {
+  "slug": "la-chiva-blue-beach",
+  "id": "55ee2125-b27e-45b0-a83f-f9ab53421d49",
+  "name": "La Chiva (Blue Beach)",
+  "lat": 18.1129,
+  "lon": -65.3875,
+  "municipality": "Vieques",
+  "disposition": "include",
+  "primary": null,
+  "reason": "SEDAR 178 matches the long La Chiva beach with tracks set back behind its tree belt.",
+  "evidence": [
+   192,
+   422,
+   423
+  ],
+  "require_replacement": "ngs",
+  "baseline": "99bf5f7e26c2c787696182f7880174e77dc55ff76ed12d8501de053909617a66"
+ },
+ {
+  "slug": "la-ocho-escambron-east-reef",
+  "id": "5ade0a6b-534d-43b5-a7a4-b6e9cea33579",
+  "name": "La Ocho (Escambrón east reef)",
+  "lat": 18.4666,
+  "lon": -66.0849,
+  "municipality": "San Juan",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "La Ocho is a surf break west of Escambrón. The east reef label conflicts with that location and does not establish a beach.",
+  "evidence": [
+   439,
+   440,
+   2,
+   441
+  ]
+ },
+ {
+  "slug": "la-pared-luquillo",
+  "id": "93e8fe8d-b714-4901-8aed-a4a00e64a1aa",
+  "name": "La Pared (Luquillo)",
+  "lat": 18.377,
+  "lon": -65.7151,
+  "municipality": "Luquillo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "GNIS 1991614 and the aerial place La Pared on its own open surf strand east of Playa Azul.",
+  "evidence": [
+   442,
+   41,
+   443,
+   444,
+   445,
+   446
+  ],
+  "baseline": "43646d015832ece4a801ba06e462debf7bbde069362dee660dbf73e24b2f521f"
+ },
+ {
+  "slug": "la-plata-platita",
+  "id": "18d6eb00-0f09-43b2-9191-03f9c9a799f1",
+  "name": "La Plata / Platita",
+  "lat": 18.0958,
+  "lon": -65.4046,
+  "municipality": "Vieques",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The refuge and SEDAR identify La Plata and La Platita separately. The inland point does not identify which destination was intended.",
+  "evidence": [
+   456,
+   457,
+   192,
+   2,
+   458
+  ]
+ },
+ {
+  "slug": "la-pocita-de-mimosa",
+  "id": "69907ee7-2d30-4b30-9327-e332f1385405",
+  "name": "La Pocita de Mimosa",
+  "lat": 18.380396,
+  "lon": -65.626722,
+  "municipality": "Fajardo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The named pool location is on the wooded margin of the reef-sheltered shore south of Punta Tatá. Entry remains unverified.",
+  "evidence": [
+   460,
+   461,
+   2,
+   178,
+   462
+  ],
+  "baseline": "92395bd42caf36065dd5d68ef0907b2358327cfb97479aac2f51899f92737da5"
+ },
+ {
+  "slug": "la-pocita-de-pinones-east-pool",
+  "id": "2029990c-6a2f-4d15-be51-e98ad4fdcb18",
+  "name": "La Pocita de Piñones (east pool)",
+  "lat": 18.4631,
+  "lon": -65.9637,
+  "municipality": "Loiza",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The marker lies a kilometre offshore beyond the reef. No separate eastern pool can be distinguished from La Posita.",
+  "evidence": [
+   463,
+   464,
+   2,
+   465
+  ]
+ },
+ {
+  "slug": "la-posita-pinones",
+  "id": "c0a27892-6a9a-426e-8a5c-6650e7e3a236",
+  "name": "La Posita (Piñones)",
+  "lat": 18.4544601,
+  "lon": -65.9686675,
+  "municipality": "Loiza",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The long reef and sheltered pool are clear. The marker identifies the tidal feature rather than a land entrance.",
+  "evidence": [
+   466,
+   464,
+   463,
+   2,
+   465,
+   467
+  ],
+  "baseline": "bf062f32cf9ae3e4c580e140f38a52f3840a5a65323435ef3ccd8e064730c225"
+ },
+ {
+  "slug": "las-croabas-waterfront",
+  "id": "92036e31-0527-42a7-b87a-66bb70e8c797",
+  "name": "Las Croabas Waterfront",
+  "lat": 18.362246,
+  "lon": -65.6247322,
+  "municipality": "Fajardo",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "The marker identifies Parque Pasivo on the Las Croabas waterfront. It is a park beside the bay.",
+  "evidence": [
+   479,
+   480,
+   37,
+   481,
+   482,
+   483
+  ]
+ },
+ {
+  "slug": "las-positas-del-lido",
+  "id": "7bbb76a2-99fb-4ef4-ac0a-ed18fc538b35",
+  "name": "Las Positas Del Lido",
+  "lat": 18.489787,
+  "lon": -66.409918,
+  "municipality": "Vega Baja",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The aerial places the beach strip 6 m north of inventory 101 at the same longitude. This interpreted scene center is on the sand, about 5 m landward of NOAA’s shoreline.",
+  "evidence": [
+   37,
+   487,
+   488,
+   2,
+   489,
+   490,
+   491
+  ],
+  "relocated": true,
+  "baseline": "6fd9000f866843a102fab5fc27263ddbf416eeaff25c9c15119f7ef96368618e",
+  "display": {
+   "name": "Las Positas del Lido · Vega Baja",
+   "en": "A narrow stretch of sand faces the natural rock pools west of Puerto Nuevo.",
+   "es": "Una estrecha franja de arena queda frente a las pozas naturales al oeste de Puerto Nuevo."
+  }
+ },
+ {
+  "slug": "lucia-beach-resort",
+  "id": "e1baef52-9e2e-424f-ae38-e274f22d3bf3",
+  "name": "Lucia Beach Resort",
+  "lat": 18.043534,
+  "lon": -65.835012,
+  "municipality": "Yabucoa",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "The tourism directory identifies Hotel Lucía Beach. SEDAR site 152 covers the adjacent Palmas de Lucía beach. Hotel coordinates remain unconfirmed.",
+  "evidence": [
+   192,
+   513,
+   2,
+   514
+  ]
+ },
+ {
+  "slug": "luis-pena-beach",
+  "id": "796658e6-c53b-4c60-abc9-f9b7227d10e1",
+  "name": "Luis Pena Beach",
+  "lat": 18.311067,
+  "lon": -65.332936,
+  "municipality": "Culebra",
+  "disposition": "include",
+  "primary": null,
+  "reason": "GNIS 1991505 locates the small strand along Luis Peña’s wooded shoreline. This is an offshore beach.",
+  "evidence": [
+   41,
+   515,
+   516
+  ],
+  "baseline": "e8723ed45870de639b7154bafe706bfe1672e75d8c212519454128cdc8921dd3"
+ },
+ {
+  "slug": "macho-beach",
+  "id": "eb393f52-b69c-422d-82d7-52285e363274",
+  "name": "Macho Beach",
+  "lat": 18.263567,
+  "lon": -65.630715,
+  "municipality": "Ceiba",
+  "disposition": "alias",
+  "primary": "playa-los-machos",
+  "reason": "The two records use inventory feature 239 on one continuous shore. The Los Machos pin coincides with that feature.",
+  "evidence": [
+   37,
+   517,
+   518
+  ]
+ },
+ {
+  "slug": "mameyal-beach",
+  "id": "00a932ae-7fe6-414f-aa20-8c74c8c8e116",
+  "name": "Mameyal Beach",
+  "lat": 18.479338,
+  "lon": -66.267235,
+  "municipality": "Dorado",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 244 places Mameyal on the rocky open coast east of the protected Costa Dorado pocket.",
+  "evidence": [
+   37,
+   319
+  ],
+  "baseline": "81f292de5aad8d911741701d0028d7da6a1d5e496516e14e7e54863dcfca1190"
+ },
+ {
+  "slug": "mameyes-river-mouth",
+  "id": "a29f192f-5130-4faf-845a-7087e9c683dc",
+  "name": "Mameyes River Mouth",
+  "lat": 18.3852276,
+  "lon": -65.7498851,
+  "municipality": "Rio Grande",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "GNIS identifies the river mouth at the municipal boundary. The sandbar is mobile and the pin describes the river feature.",
+  "evidence": [
+   519,
+   41,
+   35,
+   520,
+   521,
+   522
+  ]
+ },
+ {
+  "slug": "marina-de-salinas-shore",
+  "id": "94737a86-defc-4735-a417-aae5c17c2468",
+  "name": "Marina de Salinas Shore",
+  "lat": 17.9591653,
+  "lon": -66.2950994,
+  "municipality": "Salinas",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "SEDAR 130 and the visible slips identify marina grounds. Treat this as a waterfront facility.",
+  "evidence": [
+   435,
+   534,
+   535
+  ]
+ },
+ {
+  "slug": "media-luna-vieques",
+  "id": "6de1cf9b-2996-4394-a2ea-52a49c193d0f",
+  "name": "Media Luna (Vieques)",
+  "lat": 18.0913,
+  "lon": -65.4501,
+  "municipality": "Vieques",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The NGS replacement resolves Media Luna’s sheltered crescent at inventory 111 without the earlier aircraft shadows and glare.",
+  "evidence": [
+   37,
+   15,
+   541
+  ],
+  "require_replacement": "ngs",
+  "baseline": "ee6e66444b52c38699e30dcfc8d1ecace756c959496da5b14b9cf521e29be4de"
+ },
+ {
+  "slug": "melones-beach",
+  "id": "d90a9446-4d46-43f5-9dbf-5bc82c71dad5",
+  "name": "Melones Beach",
+  "lat": 18.30316,
+  "lon": -65.31033,
+  "municipality": "Culebra",
+  "disposition": "include",
+  "primary": null,
+  "reason": "SEDAR 160 and a second listing place Melones in the beachside clearing at the end of the road.",
+  "evidence": [
+   192,
+   542,
+   543,
+   544,
+   545,
+   546
+  ],
+  "baseline": "75d1222adfb657b9fe137cd82a4db11648154e7ff696e3fbd53e45c58c7dd7f0"
+ },
+ {
+  "slug": "mosquito-bay-beach",
+  "id": "c3d06ad2-8642-4d04-a0a8-a2641d70af95",
+  "name": "Mosquito Bay Beach",
+  "lat": 18.09802,
+  "lon": -65.44127,
+  "municipality": "Vieques",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The GNIS point lies in vegetation beside the channel. A verified beach point and clear imagery without aircraft shadows are needed.",
+  "evidence": [
+   551,
+   37,
+   552,
+   2,
+   553
+  ]
+ },
+ {
+  "slug": "mosquito-pier-rompeolas",
+  "id": "b57451b0-f28c-41a7-9e16-7de254c9d24a",
+  "name": "Mosquito Pier (Rompeolas)",
+  "lat": 18.132064,
+  "lon": -65.512022,
+  "municipality": "Vieques",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "NOAA identifies the terminal at the landward end of Mosquito Pier. The adjacent Blaydin strand has its own listing.",
+  "evidence": [
+   554,
+   192,
+   555,
+   556
+  ]
+ },
+ {
+  "slug": "navio-beach",
+  "id": "6cc2ad3b-fd91-489f-a03e-8fd55016b252",
+  "name": "Navio Beach",
+  "lat": 18.0922021,
+  "lon": -65.4442909,
+  "municipality": "Vieques",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The NGS replacement removes aircraft shadows and shows the SEDAR 186 location on the Navio surf line.",
+  "evidence": [
+   192,
+   15,
+   558,
+   541
+  ],
+  "require_replacement": "ngs",
+  "baseline": "5419d3e6c3f7d8fda1101792cb4159a9bb290d3d84a59df2ab6463f0fa9a4938"
+ },
+ {
+  "slug": "ocean-park-barbosa-segment",
+  "id": "175baa52-b784-4b1b-bbe5-7b71fdea47c5",
+  "name": "Ocean Park – Barbosa Segment",
+  "lat": 18.4529,
+  "lon": -66.0657,
+  "municipality": "San Juan",
+  "disposition": "alias",
+  "primary": "ocean-park-beach",
+  "reason": "The listing specifies the shore facing Parque Barbosa. Discover Puerto Rico identifies this part of Ocean Park as Último Trolley, matching station B-2 and the primary marker.",
+  "evidence": [
+   559,
+   560,
+   561,
+   37,
+   562,
+   563,
+   2,
+   564
+  ]
+ },
+ {
+  "slug": "ocean-park-beach",
+  "id": "d1bb8b4d-64f4-4d4d-8fa0-ce4d129ca1fa",
+  "name": "Ocean Park Beach",
+  "lat": 18.453,
+  "lon": -66.0495,
+  "municipality": "San Juan",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Discover Puerto Rico identifies Último Trolley as part of Ocean Park. Inventory 254 is 6 m away. Station B-2 and the aerial confirm the shore facing Parque Barbosa.",
+  "evidence": [
+   559,
+   560,
+   37,
+   563,
+   562,
+   565
+  ],
+  "baseline": "43e9847b2a3e80082173e8464a14b7fe64dc0187b45305d1b3f48bbd4884cb7e",
+  "display": {
+   "name": "Ocean Park · Último Trolley",
+   "en": "The eastern end of Ocean Park Beach faces Parque Barbosa. This stretch is known as Último Trolley.",
+   "es": "El extremo este de la playa de Ocean Park queda frente al parque Barbosa. A este tramo se le conoce como Último Trolley."
+  }
+ },
+ {
+  "slug": "ojo-del-buey",
+  "id": "93e0e393-57dc-4f40-9e44-568370cb7d75",
+  "name": "Ojo del Buey",
+  "lat": 18.4753788,
+  "lon": -66.2573661,
+  "municipality": "Dorado",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The corrected point falls at the back of the sheltered Ojo del Buey cove beside the headland.",
+  "evidence": [
+   566,
+   417,
+   416,
+   567,
+   568
+  ],
+  "baseline": "317bfeba79676a38dcb5dcf396a1c7d0925e3de1df2b83ee85d8e95d5c0922d1"
+ },
+ {
+  "slug": "palmas-del-mar-beach",
+  "id": "eb5256a8-4101-4542-99ec-d5e80d88b8d5",
+  "name": "Palmas del mar beach",
+  "lat": 18.087924,
+  "lon": -65.794237,
+  "municipality": "Humacao",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The inventory and shoreline agree on the Palmas del Mar resort frontage. This establishes the beach sector only.",
+  "evidence": [
+   37,
+   569,
+   570,
+   571,
+   572
+  ],
+  "baseline": "3734eadc9e05db65b144874bab330836fb358f3605552536b2bae43acb05bd88"
+ },
+ {
+  "slug": "palmas-del-mar-harbor-cove",
+  "id": "bb3f3a4d-d6f2-477e-8cc7-6e8f6ae13bb6",
+  "name": "Palmas del Mar – Harbor Cove",
+  "lat": 18.0919,
+  "lon": -65.8093,
+  "municipality": "Humacao",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The point lies in a residential clearing off Calle Palmeras over 1.5 km from the shore. The harbor description cannot establish which cove was intended.",
+  "evidence": [
+   573,
+   2,
+   574
+  ]
+ },
+ {
+  "slug": "pata-prieta-secret-beach",
+  "id": "85ec3650-ba5c-4e60-8858-41cdb6ecb3f1",
+  "name": "Pata Prieta (Secret Beach)",
+  "lat": 18.0925,
+  "lon": -65.4475,
+  "municipality": "Vieques",
+  "disposition": "alias",
+  "primary": "playa-pata-prieta",
+  "reason": "The Vieques beach guide identifies Pata Prieta as Secret Beach. SEDAR site 189 corroborates the existing Pata Prieta location.",
+  "evidence": [
+   192,
+   15,
+   587,
+   588
+  ]
+ },
+ {
+  "slug": "piedra-las-guaretas-cueva-de-las-cabras",
+  "id": "fdb4f330-bed8-4438-8e43-63afc9ec6fa5",
+  "name": "Piedra Las Guaretas (Cueva de las Cabras)",
+  "lat": 18.032906,
+  "lon": -65.831043,
+  "municipality": "Yabucoa",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "The local guide identifies the split boulder on the rocky coast north of El Morrillo. This is a rock formation.",
+  "evidence": [
+   597,
+   2,
+   598
+  ]
+ },
+ {
+  "slug": "piedras-beach",
+  "id": "5c77e48b-c0fb-45bc-aad4-69e3eddc3903",
+  "name": "Piedras Beach",
+  "lat": 17.978657,
+  "lon": -66.44418,
+  "municipality": "Santa Isabel",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 268 matches the rocky shoreline and narrow strand beside the small coastal settlement.",
+  "evidence": [
+   37,
+   599,
+   600
+  ],
+  "baseline": "1c973813c12cb5833847259f7a93dae0dfdcf011263659d550c70c65252995f8"
+ },
+ {
+  "slug": "pinones-boardwalk-shore",
+  "id": "0d60f498-6112-4acb-9051-bf6bb0f0c140",
+  "name": "Piñones Boardwalk Shore",
+  "lat": 18.46041,
+  "lon": -65.99163,
+  "municipality": "Loiza",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "The point is on the coastal boardwalk at Punta Cangrejos. Retain it as a trail reference.",
+  "evidence": [
+   601,
+   602,
+   35,
+   145,
+   144,
+   603,
+   604
+  ]
+ },
+ {
+  "slug": "playa-arena-negra",
+  "id": "b0a0d238-a104-4c01-afaa-1657474b4440",
+  "name": "Playa Arena Negra",
+  "lat": 17.991382,
+  "lon": -65.893824,
+  "municipality": "Maunabo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Puerto Rico Day Trips identifies Los Bohíos as the black sand beach at the mouth of the Río Maunabo. Inventory 235 is 3 m from this point on the same strand.",
+  "evidence": [
+   613,
+   614,
+   314,
+   37,
+   615
+  ],
+  "baseline": "55759601a3b91ee56cf491eb2fd4b81fbfae29a16c970019b69621db0c4ab371",
+  "display": {
+   "name": "Playa Los Bohíos · Arena Negra",
+   "en": "Dark sand lines the shore near the mouth of the Río Maunabo, west of the Punta Tuna lighthouse.",
+   "es": "La arena oscura bordea la desembocadura del río Maunabo, al oeste del faro de Punta Tuna."
+  }
+ },
+ {
+  "slug": "playa-ashford",
+  "id": "e2903e43-b05b-47d5-82b9-a10f7430fe54",
+  "name": "Playa Ashford",
+  "lat": 18.456573,
+  "lon": -66.064853,
+  "municipality": "San Juan",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 128 matches the sand along the Ashford frontage east of the main Condado marker.",
+  "evidence": [
+   37,
+   616,
+   243,
+   617,
+   564
+  ],
+  "baseline": "b6dd81034e75f0c508820210a6038c1be3adfa64bb77f543be6be42c7e60d50e"
+ },
+ {
+  "slug": "playa-azul",
+  "id": "f33eb9b1-b40b-4e06-8e5e-734830e2bd8b",
+  "name": "Playa Azul",
+  "lat": 18.381667,
+  "lon": -65.718517,
+  "municipality": "Luquillo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The corrected Playa Azul point lies on sand near SEDAR 101 and station RW-32, clear of the tower grounds.",
+  "evidence": [
+   435,
+   56,
+   2,
+   618,
+   619,
+   620,
+   445,
+   443
+  ],
+  "baseline": "7f96ecc7d8216e2f1279c5cbe5ca273b25766efd0b89e34ba65990a545fab215"
+ },
+ {
+  "slug": "playa-azul-luquillo",
+  "id": "2c7c5e38-fd15-4385-93a9-6cf29a8d9d0c",
+  "name": "Playa Azul (Luquillo)",
+  "lat": 18.377,
+  "lon": -65.7151,
+  "municipality": "Luquillo",
+  "disposition": "alias",
+  "primary": "playa-azul",
+  "reason": "Station RW-32 and SEDAR site 101 identify Playa Azul. The second marker coincides with La Pared, identified separately as site 102.",
+  "evidence": [
+   37,
+   435,
+   621,
+   56,
+   2,
+   618,
+   619,
+   620,
+   446
+  ]
+ },
+ {
+  "slug": "playa-barlovento-beach",
+  "id": "e54b228c-cc7b-46b3-bafb-09408fb6797e",
+  "name": "Playa Barlovento Beach",
+  "lat": 18.473738,
+  "lon": -66.294233,
+  "municipality": "Dorado",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The Barlovento location matches the sandy strip beside the golf course and trail. Access from the resort remains unverified.",
+  "evidence": [
+   626,
+   627,
+   2,
+   628,
+   78,
+   629,
+   79
+  ],
+  "baseline": "9adc4e8692a2e9ecd3e5cfb6bff93c412a9db76cdd0ce029ca2ac88d55121bc0"
+ },
+ {
+  "slug": "playa-blaydin",
+  "id": "e33f3131-a959-4727-88ac-72677b1a8da7",
+  "name": "Playa Blaydin",
+  "lat": 18.1318165,
+  "lon": -65.5126709,
+  "municipality": "Vieques",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Vieques guides place Blaydin on the sand west of the Mosquito Pier causeway. The terminal is a separate feature.",
+  "evidence": [
+   630,
+   631,
+   632,
+   2,
+   555,
+   556
+  ],
+  "baseline": "edff0d4849c225323ade1758d4083f78adb578b84f20d8182b1e5deb34d9b2ec"
+ },
+ {
+  "slug": "playa-brava-culebra",
+  "id": "37248dac-ab6a-48bf-bcea-458ead631b52",
+  "name": "Playa Brava (Culebra)",
+  "lat": 18.33063,
+  "lon": -65.28665,
+  "municipality": "Culebra",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The revised Brava marker is on the northern strand, consistent with SEDAR 163 and above-water terrain.",
+  "evidence": [
+   192,
+   41,
+   2,
+   633,
+   634,
+   635,
+   636,
+   637
+  ],
+  "baseline": "a01b5affd668422e86ba94ca1b8fbb64e869bc1e8a46041c409cd031d917d52b"
+ },
+ {
+  "slug": "playa-california",
+  "id": "74c85424-6397-4640-9115-f53a860654e7",
+  "name": "Playa California",
+  "lat": 17.982827,
+  "lon": -65.907554,
+  "municipality": "Maunabo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The NGS replacement shows a continuous strip of sand and water below PR-3 at the listed California location, without the stepped mosaic boundary.",
+  "evidence": [
+   638,
+   639,
+   640,
+   2,
+   15,
+   641,
+   642
+  ],
+  "require_replacement": "ngs",
+  "baseline": "30dfe55b7f5e4704ecb7bc064c58dee85c15e69febee41826fee851dd31a5a0c"
+ },
+ {
+  "slug": "playa-canalejo",
+  "id": "59481cbe-1cb8-408d-9c58-97cbfe2d80d7",
+  "name": "Playa Canalejo",
+  "lat": 18.377729,
+  "lon": -65.617662,
+  "municipality": "Fajardo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "GNIS 1611704 locates the narrow Canalejo strand east of the reserve trails.",
+  "evidence": [
+   41,
+   643,
+   644
+  ],
+  "baseline": "d209599b1af5b7964ad1ac637167a37a04b360f2841a24abfff9daf1311d669e"
+ },
+ {
+  "slug": "playa-colora-fajardo",
+  "id": "b6fe17e0-7af7-453f-b3bc-4e307f1dcf76",
+  "name": "Playa Colora (Fajardo)",
+  "lat": 18.3769,
+  "lon": -65.6412,
+  "municipality": "Fajardo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The NGS orthophoto removes the diagonal seam from the cove and places inventory 147 on the Colorá strand.",
+  "evidence": [
+   37,
+   15,
+   646,
+   647
+  ],
+  "require_replacement": "ngs",
+  "baseline": "02446f6e1715a24f569a5315755097c2679f6abd16590c943ecae43b710da38f"
+ },
+ {
+  "slug": "playa-costa-dorado-este",
+  "id": "50ef3807-957c-4997-824c-ea5d94db79b1",
+  "name": "Playa Costa Dorado Este",
+  "lat": 18.479048,
+  "lon": -66.271202,
+  "municipality": "Dorado",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 50 matches the eastern pocket of coast beside the breakwater and residential complex.",
+  "evidence": [
+   37,
+   319,
+   77
+  ],
+  "baseline": "d3a48d38b8665dd8ea0dd611ddd43167bab6ea963bc71cf711be14ff5808edd8"
+ },
+ {
+  "slug": "playa-cv-sea",
+  "id": "a8bec903-baf0-4d3f-9bd4-8e58619a8835",
+  "name": "Playa CV Sea",
+  "lat": 18.449984,
+  "lon": -66.036835,
+  "municipality": "San Juan",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "A directory supports this pocket, but the marker abuts a residential pool and overlaps the disputed Punta Las Marías record. Confirm the local beach name and placement.",
+  "evidence": [
+   656,
+   657,
+   41,
+   37,
+   2,
+   658,
+   369
+  ]
+ },
+ {
+  "slug": "playa-datiles",
+  "id": "5b1e95ae-5427-4c76-8d8e-34a976628534",
+  "name": "Playa Dátiles",
+  "lat": 18.296146,
+  "lon": -65.300635,
+  "municipality": "Culebra",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 152 identifies the sheltered shallows at Dátiles. The marker sits at the margin of a tidal flat.",
+  "evidence": [
+   37,
+   546,
+   659
+  ],
+  "baseline": "1bd045b122fe2dafd4f592431ce6d9040844af5232f3c973d974cdca01993917"
+ },
+ {
+  "slug": "playa-de-cascajo",
+  "id": "53142ede-cede-4daa-aad4-9dd41ec39d54",
+  "name": "Playa De Cascajo",
+  "lat": 18.292457,
+  "lon": -65.295991,
+  "municipality": "Culebra",
+  "disposition": "include",
+  "primary": null,
+  "reason": "GNIS 1613165 locates Cascajo at the wooded edge of this narrow reef-facing shoreline.",
+  "evidence": [
+   41,
+   659,
+   660,
+   546,
+   661
+  ],
+  "baseline": "ff81440d8863fce35846a1cbcf4d1a679000764a3796fdf5c785d2f54eff250d"
+ },
+ {
+  "slug": "playa-de-fajardo",
+  "id": "b92fb9f6-aa74-4351-88ec-67a9adbbb67f",
+  "name": "Playa de Fajardo",
+  "lat": 18.36997,
+  "lon": -65.638362,
+  "municipality": "Fajardo",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "GNIS 1611689 lists Playa de Fajardo as a settlement. The pin near Seven Seas does not establish a second beach or locate the settlement.",
+  "evidence": [
+   41,
+   56,
+   2,
+   666
+  ]
+ },
+ {
+  "slug": "playa-de-los-cabes",
+  "id": "e6c92e85-cf93-4b9f-a579-3ecf818c569b",
+  "name": "Playa De Los Cabes",
+  "lat": 18.471611,
+  "lon": -66.119889,
+  "municipality": "San Juan",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "GNIS 1991873 confirms the existing geographic reference, but the point lies beyond the breakers. No separate shore destination was established.",
+  "evidence": [
+   37,
+   669,
+   41,
+   2,
+   670
+  ]
+ },
+ {
+  "slug": "playa-de-luquillo",
+  "id": "beb6b6e8-c0a8-4d19-82bd-bb3c801d3320",
+  "name": "Playa De Luquillo",
+  "lat": 18.386061,
+  "lon": -65.729607,
+  "municipality": "Luquillo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "GNIS supports the Luquillo beach sector beside the wide crescent. The pin is in shallow water and must remain a geographic reference.",
+  "evidence": [
+   671,
+   41,
+   672,
+   96
+  ],
+  "baseline": "68e1c8fa7176d1bdb834814a6a9845d50db7fefb37c8d5f17a4795fbaa5857f2"
+ },
+ {
+  "slug": "playa-de-pinones",
+  "id": "53b74fbf-7aac-463e-b698-bde7db82871b",
+  "name": "Playa de Piñones",
+  "lat": 18.453205,
+  "lon": -65.967257,
+  "municipality": "Loiza",
+  "disposition": "alias",
+  "primary": "la-posita-pinones",
+  "reason": "Descubra Puerto Rico describes Playa de Piñones as La Posita. Both markers face the same continuous reef pool, 204 m apart. This alias covers the pool only.",
+  "evidence": [
+   463,
+   467,
+   466,
+   673,
+   2
+  ]
+ },
+ {
+  "slug": "playa-de-salinas",
+  "id": "eb01402b-adea-456b-8f0f-1035c206d1a2",
+  "name": "Playa De Salinas",
+  "lat": 17.962467,
+  "lon": -66.300446,
+  "municipality": "Salinas",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "GNIS 1611699 identifies the waterfront settlement at Playa de Salinas. The pin is a block back from its restaurant waterfront.",
+  "evidence": [
+   679,
+   680,
+   681,
+   2,
+   682
+  ]
+ },
+ {
+  "slug": "playa-de-sardinas",
+  "id": "6fff6925-a18d-4a88-9acf-17df9797e61d",
+  "name": "Playa De Sardinas",
+  "lat": 18.301862,
+  "lon": -65.302791,
+  "municipality": "Culebra",
+  "disposition": "include",
+  "primary": null,
+  "reason": "NOAA and Todo Culebra both locate Playa de Sardinas at the ferry landing. The scene center was read on the beach in the aerial, 7 m from the island map point and 3 m from the NOAA shoreline.",
+  "evidence": [
+   683,
+   684,
+   685,
+   2,
+   546,
+   544,
+   686,
+   687,
+   688
+  ],
+  "relocated": true,
+  "baseline": "645bc1377fc3dc6b1d3f50b530d17c78923cd3da4a5b18d581901af64b49511e",
+  "display": {
+   "name": "Playa de Sardinas · Culebra",
+   "en": "A narrow strip of shore curves around Bahía de Sardinas just northwest of the ferry landing.",
+   "es": "Una estrecha franja costera bordea la bahía de Sardinas al noroeste del muelle de lanchas."
+  }
+ },
+ {
+  "slug": "playa-de-sardinera",
+  "id": "8a78f336-ea3c-4e31-84a5-477128517f83",
+  "name": "Playa De Sardinera",
+  "lat": 18.476033,
+  "lon": -66.296742,
+  "municipality": "Dorado",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The named Higuillar location matches the sand within 1 m, west of Barlovento. The Manuel Nolo Morales facilities belong to a different sector.",
+  "evidence": [
+   689,
+   690,
+   691,
+   692,
+   2,
+   628
+  ],
+  "baseline": "d74fb6c4fdf3672efab0bead21b11c0dabeef368363e419c8da0393190e0c731",
+  "display": {
+   "name": "Playa de Sardinera · Higuillar",
+   "en": "This stretch of sand in Higuillar lies west of Barlovento, along Dorado’s north coast.",
+   "es": "Esta franja de arena en Higuillar queda al oeste de Barlovento, en la costa norte de Dorado."
+  }
+ },
+ {
+  "slug": "playa-de-vega",
+  "id": "835b4f0f-63b3-46e1-9b3e-8afd1adb2520",
+  "name": "Playa De Vega",
+  "lat": 18.4906477,
+  "lon": -66.3956018,
+  "municipality": "Vega Baja",
+  "disposition": "alias",
+  "primary": "puerto-nuevo-beach",
+  "reason": "USGS station 182940066234800 names this shoreline Puerto Nuevo, Vega Baja, within 10 m of the marker. The primary listing covers the same beach.",
+  "evidence": [
+   693,
+   694,
+   56,
+   695,
+   696
+  ]
+ },
+ {
+  "slug": "playa-del-capitolio",
+  "id": "ca086803-cd1b-446f-a969-7ac45b2f32d2",
+  "name": "Playa del Capitolio",
+  "lat": 18.467698,
+  "lon": -66.105364,
+  "municipality": "San Juan",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 167 and the aerial agree on the narrow strip between the Capitolio frontage and the surf.",
+  "evidence": [
+   37,
+   697,
+   87
+  ],
+  "baseline": "095d885616c24f2ca2f4e4c7189c365ce3cd41e61de496ef0be7359870ae46ff"
+ },
+ {
+  "slug": "playa-del-pueblo",
+  "id": "e9b3d681-9e66-4e7c-acc6-6e1847b8faaa",
+  "name": "Playa del Pueblo",
+  "lat": 18.454757,
+  "lon": -66.056894,
+  "municipality": "San Juan",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The Calle Gertrudis listing and EPA PR663816 identify the Ocean Park strand. The aerial scene center is 38 m north of the tree-line marker on open sand, about 30 m from NOAA’s shoreline.",
+  "evidence": [
+   698,
+   699,
+   700,
+   701,
+   2,
+   617,
+   616,
+   565,
+   702,
+   703,
+   704,
+   705,
+   15,
+   706
+  ],
+  "relocated": true,
+  "baseline": "ec203e67589eeb943e79edbeea8583b9bb050f9c34686513e5c3d78604dac996",
+  "display": {
+   "name": "Playa del Pueblo · Ocean Park",
+   "en": "This broad stretch of sand lies along Ocean Park, west of Parque Barbosa.",
+   "es": "Esta amplia franja de arena queda en la costa de Ocean Park, al oeste del parque Barbosa."
+  }
+ },
+ {
+  "slug": "playa-dienero",
+  "id": "a6868f15-a715-499e-9940-5bcdea3e77cc",
+  "name": "Playa Dienero",
+  "lat": 18.28688,
+  "lon": -65.283757,
+  "municipality": "Culebra",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The scene center was read from the FEMA aerial on the only crescent directly east of the inland GNIS 1613373 point. NOAA’s shoreline is about 5 m away. USGS records the name Playa Dinero.",
+  "evidence": [
+   710,
+   711,
+   712,
+   2,
+   713,
+   714
+  ],
+  "relocated": true,
+  "baseline": "feb28e16a005b1f7fda7222bf114a174e83bfcb019dfa68387d8567ac05be1ee",
+  "display": {
+   "name": "Playa Dinero · Culebra",
+   "en": "A small crescent of shore lies between wooded headlands on the south side of Culebra.",
+   "es": "Una pequeña playa en forma de media luna queda entre dos salientes boscosas del sur de Culebra."
+  }
+ },
+ {
+  "slug": "playa-dorado-del-mar-beach",
+  "id": "95b59edf-fde9-4eaa-bb8a-499610f98a2b",
+  "name": "Playa Dorado Del Mar Beach",
+  "lat": 18.4767223,
+  "lon": -66.2771501,
+  "municipality": "Dorado",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The named Dorado del Mar location matches the shoreline in front of the villas, east of the balneario.",
+  "evidence": [
+   718,
+   719,
+   720,
+   2,
+   77,
+   76
+  ],
+  "baseline": "767bbc15df2872c22f508544713b196a9e41288ddbf3dfdf429c44311255ec76"
+ },
+ {
+  "slug": "playa-el-convento",
+  "id": "27d36ac0-4907-4a60-a9e7-0948930b2cfb",
+  "name": "Playa El Convento",
+  "lat": 18.3663,
+  "lon": -65.6537,
+  "municipality": "Fajardo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The named photo location and aerial agree at the El Convento surf line. The tide may cover this shoreline point.",
+  "evidence": [
+   721,
+   722,
+   41,
+   723,
+   724
+  ],
+  "baseline": "e0124f059707adc45652aacafa392845471d0436b04ae1d0d26c99ebb81f6674"
+ },
+ {
+  "slug": "playa-el-guano",
+  "id": "ac067f4a-cddf-45de-985d-061069e6ba39",
+  "name": "Playa El Guano",
+  "lat": 18.014949,
+  "lon": -65.846112,
+  "municipality": "Yabucoa",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Station SEG29-01 identifies the Guano sector in Yabucoa beside the coastal settlement. The Cocal name also applies.",
+  "evidence": [
+   295,
+   296,
+   297,
+   298,
+   299,
+   725
+  ],
+  "require_replacement": "ngs",
+  "baseline": "0bd4875db207d66da5b16b9515404f64978f2c07b03d7f625be4eebda2c101f9"
+ },
+ {
+  "slug": "playa-el-negro",
+  "id": "b765fc6d-abc3-43c5-ae66-34c0707fe283",
+  "name": "playa El Negro",
+  "lat": 18.026372,
+  "lon": -65.832377,
+  "municipality": "Yabucoa",
+  "disposition": "include",
+  "primary": null,
+  "reason": "DRNA places the El Negro sector between the two headlands named in GNIS 1611875 and 1613199. Inventory 181 is 6 m from this shore point. Las Guaretas is separate.",
+  "evidence": [
+   294,
+   728,
+   729,
+   730,
+   37,
+   731,
+   597,
+   2,
+   598
+  ],
+  "baseline": "00dfb964590b38447fd597f6c2e355f85e4efcfde3ceb647e0f15731b1aa83a7",
+  "display": {
+   "name": "Playa El Negro · Yabucoa",
+   "en": "This narrow, rocky shore in Yabucoa lies between Punta Yeguas and Punta Quebrada Honda.",
+   "es": "Esta costa estrecha y rocosa de Yabucoa se extiende entre Punta Yeguas y Punta Quebrada Honda."
+  }
+ },
+ {
+  "slug": "playa-el-unico",
+  "id": "1ddd9df9-2558-4971-9c06-d8c35921f17b",
+  "name": "Playa El Único",
+  "lat": 18.46767,
+  "lon": -66.236895,
+  "municipality": "Dorado",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The named point is at a clearing on the landward edge of the broad El Único strand, seaward of the road.",
+  "evidence": [
+   37,
+   732,
+   733,
+   734,
+   735
+  ],
+  "baseline": "0f2f4559033d049bcf1086d414988c10dd26baa0a0d7b1d11f75c9b939cbeb04"
+ },
+ {
+  "slug": "playa-escondida",
+  "id": "955a8b97-26d1-444c-8e2f-77cf3d642da6",
+  "name": "Playa Escondida",
+  "lat": 18.114927,
+  "lon": -65.377375,
+  "municipality": "Vieques",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The NGS replacement removes the aircraft shadows and reveals the narrow Escondida cove at SEDAR 179, west of La Plata.",
+  "evidence": [
+   192,
+   15,
+   736,
+   737,
+   738,
+   739
+  ],
+  "require_replacement": "ngs",
+  "baseline": "9a8ef336ca584b138c093c294cf2e0d1a74a034eadb221a5e061e43661cfe0da"
+ },
+ {
+  "slug": "playa-escondida-fajardo",
+  "id": "355f2ab5-9546-403a-85e4-9fdbbfbab154",
+  "name": "Playa Escondida (Fajardo)",
+  "lat": 18.3767,
+  "lon": -65.6453,
+  "municipality": "Fajardo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 187 matches the secluded sandy arc west of Colorá. The image transition is outside the central beach.",
+  "evidence": [
+   37,
+   740,
+   741
+  ],
+  "require_replacement": "ngs",
+  "baseline": "b538b63b4587bdd8a9ee4d33af8a896bd0e3c894d9843398cd36e8fd30d155ba"
+ },
+ {
+  "slug": "playa-fortuna-luquillo-west",
+  "id": "6b007df8-e1d5-41d9-985d-a1135e8f9312",
+  "name": "Playa Fortuna (Luquillo west)",
+  "lat": 18.3803,
+  "lon": -65.7426,
+  "municipality": "Luquillo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 193 places Fortuna on this sandy shore behind the tree line west of Luquillo.",
+  "evidence": [
+   37,
+   744,
+   522
+  ],
+  "baseline": "aa3dc173906cb6de3efa2c2a7842ce63169435e70e765c60f5c5456eeb8d3473"
+ },
+ {
+  "slug": "playa-grande-vieques",
+  "id": "bcde7a09-303e-4e06-b80d-e88535da81d8",
+  "name": "Playa Grande (Vieques)",
+  "lat": 18.0896744,
+  "lon": -65.5130475,
+  "municipality": "Vieques",
+  "disposition": "include",
+  "primary": null,
+  "reason": "SEDAR 187 identifies the Playa Grande surf sector. The NGS image removes the dark seam beside the rocky projection.",
+  "evidence": [
+   192,
+   15,
+   745,
+   746,
+   747,
+   748
+  ],
+  "require_replacement": "ngs",
+  "baseline": "3f704528710bfa2dbd1fefdd77a8e7613ca4ef835ae864593bb2cf05ee454acd"
+ },
+ {
+  "slug": "playa-guardarraya",
+  "id": "9635f6f4-c82c-452e-b7ac-a188e5f95704",
+  "name": "Playa Guardarraya",
+  "lat": 17.9727666,
+  "lon": -65.945905,
+  "municipality": "Patillas",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The corrected location matches the PR-3 shore at Guardarraya and separates it from Balneario de Patillas.",
+  "evidence": [
+   749,
+   435,
+   750,
+   751
+  ],
+  "baseline": "0993c5f551eb6705b9f8cf9ca797cbd93da419495f7348a6eac1be0b60445cd6"
+ },
+ {
+  "slug": "playa-guayanes-yabucoa",
+  "id": "c0baac8b-210e-446c-9d19-a19a6a25bca8",
+  "name": "Playa Guayanés (Yabucoa)",
+  "lat": 18.0618737,
+  "lon": -65.8207119,
+  "municipality": "Yabucoa",
+  "disposition": "include",
+  "primary": null,
+  "reason": "SEDAR 153 supports the Guayanés sector. The pin sits in a sandy clearing immediately behind the surf.",
+  "evidence": [
+   192,
+   752
+  ],
+  "baseline": "730db92eec1ebcdcf27dc24e67b5bda2e1937c885583259b835159ca1a33c03d"
+ },
+ {
+  "slug": "playa-icacos",
+  "id": "f0d50c5e-8c44-466f-8a7f-192d9cc7afcb",
+  "name": "Playa Icacos",
+  "lat": 18.062861,
+  "lon": -65.800512,
+  "municipality": "Yabucoa",
+  "disposition": "include",
+  "primary": null,
+  "reason": "GNIS 1991879 and inventory 204 mark the water in this cove. The scene center was read from the FEMA aerial on the visible strand, 9 m from NOAA’s shoreline. Secret Beach is farther north.",
+  "evidence": [
+   753,
+   37,
+   754,
+   755,
+   2,
+   756,
+   757,
+   758,
+   759
+  ],
+  "relocated": true,
+  "baseline": "efbb93df8c6eee14343dbacb6dddef5080095136ebf8d360c7e39eaee7f31e66",
+  "display": {
+   "name": "Playa Icacos · Yabucoa",
+   "en": "This small bay lies on the Guayanés coast southwest of Punta Icacos, in Yabucoa.",
+   "es": "Esta pequeña bahía queda en la costa de Guayanés, al suroeste de Punta Icacos, en Yabucoa."
+  }
+ },
+ {
+  "slug": "playa-inches-patillas",
+  "id": "3ad71050-91bc-40ca-977a-cbb71cf5bbb6",
+  "name": "Playa Inches (Patillas)",
+  "lat": 17.972367,
+  "lon": -65.961433,
+  "municipality": "Patillas",
+  "disposition": "include",
+  "primary": null,
+  "reason": "SEDAR 114 identifies the Inches surf frontage at the seaward edge of the road. The marker is beside shore buildings.",
+  "evidence": [
+   435,
+   760,
+   761
+  ],
+  "baseline": "b9c15dfed7489719e9fd8c7ce1dd8935a7de62d899d6822cf16af7bd04129d4d"
+ },
+ {
+  "slug": "playa-jauca",
+  "id": "80ec2818-c4c1-4814-ae23-9afc8eda98a4",
+  "name": "Playa Jauca",
+  "lat": 17.9682999,
+  "lon": -66.3629468,
+  "municipality": "Santa Isabel",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The corrected GNIS 1611695 point falls beside the narrow arc of beach on Jauca Bay.",
+  "evidence": [
+   41,
+   774,
+   775,
+   776
+  ],
+  "require_replacement": "ngs",
+  "baseline": "125839cd28d77c91a8587df816d421e710bdc40910bcdc1b9394ea53c7cf85d4"
+ },
+ {
+  "slug": "playa-la-fanduca",
+  "id": "46f1bfff-dcd7-49cc-b268-cf1474b5e020",
+  "name": "Playa La Fanduca",
+  "lat": 18.184594,
+  "lon": -65.706978,
+  "municipality": "Naguabo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 215 supports La Fanduca. The image shows a pocket beach beside a short rocky projection.",
+  "evidence": [
+   37,
+   781,
+   47,
+   782
+  ],
+  "require_replacement": "ngs",
+  "baseline": "f4d4e72d3bea40c40604b8a9cdd33fc240f8a82e61229444fa983042e4d04ac1"
+ },
+ {
+  "slug": "playa-la-plata",
+  "id": "511d87ff-6412-4b7e-83fc-f8c7abc70b85",
+  "name": "Playa La Plata",
+  "lat": 18.117716,
+  "lon": -65.37605,
+  "municipality": "Vieques",
+  "disposition": "include",
+  "primary": null,
+  "reason": "SEDAR 180 marks the broader La Plata curve. The NGS replacement shows a clear strand and cove without aircraft shadows.",
+  "evidence": [
+   192,
+   15,
+   736,
+   737
+  ],
+  "require_replacement": "ngs",
+  "baseline": "33d3b0a700de25c04c8b039eb628fa8eacf75ad8d505552fe848de11d7188bbc"
+ },
+ {
+  "slug": "playa-las-mareas-arroyo",
+  "id": "f91e97ef-25c7-40af-b5c7-c9a3f4fd2c17",
+  "name": "Playa Las Mareas (Arroyo)",
+  "lat": 17.9583056,
+  "lon": -66.0567222,
+  "municipality": "Arroyo",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "GNIS 1611376 and a local guide locate Las Mareas in Guayama. The title and point both specify Arroyo. Moving to Guayama would change the listed destination.",
+  "evidence": [
+   788,
+   789,
+   41,
+   2,
+   790
+  ]
+ },
+ {
+  "slug": "playa-levittown-toa-baja",
+  "id": "e600dadb-e182-435d-b78d-fc3afc3a66cd",
+  "name": "Playa Levittown (Toa Baja)",
+  "lat": 18.4527,
+  "lon": -66.1757,
+  "municipality": "Toa Baja",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The GNIS-backed marker is on the wooded beach margin between the highway and the Levittown strand.",
+  "evidence": [
+   791,
+   41,
+   792,
+   793
+  ],
+  "baseline": "32e5df9d36da2330617fb4e928287015a1aec5e6e38b4ed2277b6e2c56f443a8"
+ },
+ {
+  "slug": "playa-loiza",
+  "id": "570c7396-6703-4f85-9954-28ab3e6f3f23",
+  "name": "Playa loiza",
+  "lat": 18.445059,
+  "lon": -65.923807,
+  "municipality": "Loiza",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The aerial shows sand at Camino Arena. The municipal name alone cannot identify which Loíza beach is intended.",
+  "evidence": [
+   794,
+   2,
+   795
+  ]
+ },
+ {
+  "slug": "playa-los-machos",
+  "id": "33192fbe-bec5-4e1b-8e8e-291246120d98",
+  "name": "Playa Los Machos",
+  "lat": 18.2651619,
+  "lon": -65.6311517,
+  "municipality": "Ceiba",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 239 matches this Los Machos shore directly. The second Macho listing follows the same beach.",
+  "evidence": [
+   37,
+   517,
+   518
+  ],
+  "baseline": "d908355a10fcdea6f17854fe693d2f176460e166154d2d4c36a04abc1bf9a89d"
+ },
+ {
+  "slug": "playa-los-pinos-maunabo",
+  "id": "390fbbf7-cc7f-4333-b392-a06c10f8e7b5",
+  "name": "Playa Los Pinos (Maunabo)",
+  "lat": 18.002,
+  "lon": -65.8992,
+  "municipality": "Maunabo",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The point is inland. Two Los Pinos listings differ by about 800 m and the original description puts the beach on the wrong side of the lighthouse. Which section of Playa Larga is intended?",
+  "evidence": [
+   314,
+   37,
+   798,
+   315,
+   799,
+   800,
+   2,
+   801
+  ]
+ },
+ {
+  "slug": "playa-lucia",
+  "id": "99e5bf97-c1c5-4fdf-ba4b-82064f3f8254",
+  "name": "Playa Lucía",
+  "lat": 18.044254,
+  "lon": -65.83327,
+  "municipality": "Yabucoa",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The published Playa Lucía coordinates lie on the sand, 11 m from NOAA’s shoreline and 135 m north of station SBZ-037. The former point marked the park paths inland.",
+  "evidence": [
+   802,
+   803,
+   294,
+   2,
+   514,
+   804,
+   805,
+   806
+  ],
+  "relocated": true,
+  "baseline": "c93b4a8d6b2366949bc6b95d19b272595c663affbb4520f6002a1bdd6048e934",
+  "display": {
+   "name": "Playa Lucía · Yabucoa",
+   "en": "A strip of sand runs along the eastern side of the park, south of Yabucoa harbor.",
+   "es": "Una franja de arena bordea el lado este del parque, al sur del puerto de Yabucoa."
+  }
+ },
+ {
+  "slug": "playa-mameyal-vega-alta",
+  "id": "76cf2232-671f-4e46-94ca-7e4e706f42f9",
+  "name": "Playa Mameyal (Vega Alta)",
+  "lat": 18.4981,
+  "lon": -66.3649,
+  "municipality": "Vega Alta",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The pin lies over a kilometre offshore. DRNA identifies Mameyal in Dorado. A distinct Vega Alta beach remains unverified.",
+  "evidence": [
+   37,
+   45,
+   2,
+   807
+  ]
+ },
+ {
+  "slug": "playa-maunabo",
+  "id": "4c4f75e7-10c4-4112-b4f2-adad7e63eac8",
+  "name": "Playa Maunabo",
+  "lat": 17.989412,
+  "lon": -65.886551,
+  "municipality": "Maunabo",
+  "disposition": "alias",
+  "primary": "playa-arena-negra",
+  "reason": "The Planning Board identifies Playa Maunabo as Los Bohíos. The Arena Negra scene matches that black sand strand at the river mouth, farther west than this headland pin.",
+  "evidence": [
+   314,
+   613,
+   37,
+   615
+  ]
+ },
+ {
+  "slug": "playa-medio-mundo",
+  "id": "298558ca-6bae-4e72-88cf-8a3b1611020a",
+  "name": "Playa Medio Mundo",
+  "lat": 18.2603367,
+  "lon": -65.6282372,
+  "municipality": "Ceiba",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 112 and the forested strand beyond the developed Los Machos frontage support Medio Mundo.",
+  "evidence": [
+   37,
+   812,
+   518,
+   813,
+   517
+  ],
+  "baseline": "8041ca3d1ec63535091e08bdc236c36748926e07f6df843f064c6d33b2f88df5"
+ },
+ {
+  "slug": "playa-mosquito",
+  "id": "ad756f69-82b6-474f-8e09-43dbe0699faa",
+  "name": "Playa Mosquito",
+  "lat": 18.296368,
+  "lon": -65.26391,
+  "municipality": "Culebra",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 117 matches the Mosquito Beach sector below the clearing on the sheltered bay.",
+  "evidence": [
+   37,
+   814,
+   815
+  ],
+  "baseline": "749308e2d9cf531729e5c3e26bdaecc11e75b5ffcbe2b8ac53498b9f8ddfdb8a"
+ },
+ {
+  "slug": "playa-negra-black-sand-beach",
+  "id": "e2500dce-317d-4a7e-a709-8ee78a99e4f4",
+  "name": "Playa Negra (Black Sand Beach)",
+  "lat": 18.09587,
+  "lon": -65.49119,
+  "municipality": "Vieques",
+  "disposition": "include",
+  "primary": null,
+  "reason": "SEDAR 174 and the independent beach guide agree on this narrow cove beneath the wooded slope.",
+  "evidence": [
+   192,
+   820,
+   821,
+   822
+  ],
+  "baseline": "95787f611e50709b224a1068da07eabb78cd01de8dd7349c159a32ff83c4f807"
+ },
+ {
+  "slug": "playa-palmas-del-mar-candelero",
+  "id": "c3fb80be-9677-40de-b275-08d92e15d13e",
+  "name": "Playa Palmas del Mar – Candelero",
+  "lat": 18.1672,
+  "lon": -65.7432,
+  "municipality": "Humacao",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The Palmas del Mar beach point, Punta Candelero and Río Candelero are separate locations. The Candelero label is too broad to establish a duplicate or distinct access.",
+  "evidence": [
+   823,
+   824,
+   825,
+   37,
+   2,
+   122
+  ]
+ },
+ {
+  "slug": "playa-pata-prieta",
+  "id": "a3b16bdd-af2d-4840-9fd4-d3ec20331a81",
+  "name": "Playa Pata Prieta",
+  "lat": 18.110954,
+  "lon": -65.400202,
+  "municipality": "Vieques",
+  "disposition": "include",
+  "primary": null,
+  "reason": "SEDAR 189 matches the small sandy arc by the path. The NGS replacement removes the aircraft shadows and broken seam.",
+  "evidence": [
+   192,
+   15,
+   828,
+   829
+  ],
+  "require_replacement": "ngs",
+  "baseline": "e8ec62fa2eb4a3c700c1efc97c9d46c901d01345725ff286a2d16aef4601ee39"
+ },
+ {
+  "slug": "playa-pena-old-san-juan",
+  "id": "fbb23f60-003a-46d0-ab92-06eb089d0bd9",
+  "name": "Playa Peña (Old San Juan)",
+  "lat": 18.468,
+  "lon": -66.1227,
+  "municipality": "San Juan",
+  "disposition": "alias",
+  "primary": "playa-del-capitolio",
+  "reason": "Platea identifies La Peña as Playa del Capitolio, across from the Capitol. The old marker lies at El Morro.",
+  "evidence": [
+   830,
+   831,
+   37,
+   670
+  ]
+ },
+ {
+  "slug": "playa-pozuelo-guayama",
+  "id": "5a503f00-dfa5-404f-8345-1b5d5754b1cb",
+  "name": "Playa Pozuelo (Guayama)",
+  "lat": 17.937321,
+  "lon": -66.194084,
+  "municipality": "Guayama",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The Playa Pozuelo directories place the picnic grounds at WRP4+X9F. The aerial scene center lies on the sand 13 m south of that marker, about 8 m from NOAA’s shoreline. Inventory 320 marks a different property.",
+  "evidence": [
+   833,
+   834,
+   835,
+   37,
+   2,
+   836,
+   837,
+   838,
+   839,
+   840,
+   841,
+   15,
+   842,
+   843,
+   844,
+   845
+  ],
+  "relocated": true,
+  "baseline": "1aaabf4525d2aab6be80f547b23d25cac875fa1c0caf216c71eff922576300f4",
+  "display": {
+   "name": "Playa Pozuelo · Guayama",
+   "en": "A narrow beach skirts the picnic grounds of Pozuelo in the Jobos district of Guayama.",
+   "es": "Una playa estrecha bordea el área de picnic de Pozuelo en el barrio Jobos de Guayama."
+  }
+ },
+ {
+  "slug": "playa-puerta-de-tierra",
+  "id": "37906172-f785-4263-a6bf-1ebc4ac8d8dc",
+  "name": "Playa Puerta De Tierra",
+  "lat": 18.466145,
+  "lon": -66.095908,
+  "municipality": "San Juan",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 272 locates this sand strip on the Puerta de Tierra waterfront, west of Escambrón.",
+  "evidence": [
+   37,
+   87,
+   86,
+   846,
+   441
+  ],
+  "baseline": "a5742325e8f7ce60bebd1678cedaf7cc8e17773f00a863b38a7590834f0e87bd"
+ },
+ {
+  "slug": "playa-puerto-nuevo-south-lagoon-edge",
+  "id": "5acd05cd-e078-4519-a158-694edc27e04e",
+  "name": "Playa Puerto Nuevo (south lagoon edge)",
+  "lat": 18.4948,
+  "lon": -66.3815,
+  "municipality": "Vega Baja",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The marker is in open water northeast of Puerto Nuevo Beach and well outside its protected pool.",
+  "evidence": [
+   847,
+   848,
+   2,
+   849
+  ]
+ },
+ {
+  "slug": "playa-puerto-real",
+  "id": "c9691594-58bb-4438-9103-6c9aacd58e8d",
+  "name": "Playa Puerto Real",
+  "lat": 18.332731,
+  "lon": -65.628217,
+  "municipality": "Fajardo",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "GNIS records Playa Puerto Real here, but the aerial shows a hardened harbor edge and piers. Use a waterfront listing pending evidence of a present beach.",
+  "evidence": [
+   41,
+   850,
+   851,
+   852,
+   853
+  ]
+ },
+ {
+  "slug": "playa-punta-tuna-lighthouse",
+  "id": "e76c7d01-07f9-4a0d-8911-6c5f4ba9f782",
+  "name": "Playa Punta Tuna (Lighthouse)",
+  "lat": 18.0039,
+  "lon": -65.8855,
+  "municipality": "Maunabo",
+  "disposition": "alias",
+  "primary": "punta-tuna-beach",
+  "reason": "BoricuaOnline places the lighthouse at the western end of Playa Punta Tuna. The primary aerial shows this exact relationship. The Planning Board lists Los Bohíos separately.",
+  "evidence": [
+   863,
+   314,
+   41,
+   864,
+   865,
+   800,
+   866,
+   867
+  ]
+ },
+ {
+  "slug": "playa-resaca",
+  "id": "a8d8e1ca-0be1-4863-b7a1-7c098343a871",
+  "name": "Playa Resaca",
+  "lat": 18.3324,
+  "lon": -65.3044,
+  "municipality": "Culebra",
+  "disposition": "include",
+  "primary": null,
+  "reason": "GNIS 1611710 and the island beach map support the corrected sand location on Resaca’s north-facing shore.",
+  "evidence": [
+   868,
+   869,
+   870,
+   2,
+   871
+  ],
+  "baseline": "e8fc36021b2f2a25ed6e9bd513a616741485e6db2477107833b39324ac5404ca"
+ },
+ {
+  "slug": "playa-rio-mar",
+  "id": "ecd4ff52-be5b-43df-af8f-c196ce78f4fa",
+  "name": "Playa Río Mar",
+  "lat": 18.38951,
+  "lon": -65.755304,
+  "municipality": "Rio Grande",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The Río Grande territorial plan identifies Carmelita as Río Mar. The aerial scene center is on the resort’s beach, 11 m from NOAA’s shoreline. The former pin was on a resort building.",
+  "evidence": [
+   872,
+   873,
+   874,
+   2,
+   875,
+   521,
+   876,
+   877
+  ],
+  "relocated": true,
+  "baseline": "3a3e40c898170814e24b67fb67cfad44a7a9d7eb3566758a5cbe2a1dd861fdb8",
+  "display": {
+   "name": "Playa Río Mar · Carmelita",
+   "en": "A long strip of sand fronts the Río Mar resort west of the Río Mameyes estuary.",
+   "es": "Una larga franja de arena bordea el complejo Río Mar al oeste de la desembocadura del río Mameyes."
+  }
+ },
+ {
+  "slug": "playa-salinas-campamento-sector",
+  "id": "6a765d06-d508-4747-bd67-a49b13dc080a",
+  "name": "Playa Salinas – Campamento sector",
+  "lat": 17.9389,
+  "lon": -66.2886,
+  "municipality": "Salinas",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The marker is out at sea by Cayo Matías and no mainland roadside access or Campamento beach could be confirmed.",
+  "evidence": [
+   681,
+   2,
+   878
+  ]
+ },
+ {
+  "slug": "playa-san-miguel-nature-reserve-edge",
+  "id": "7c7edff0-97ed-47e7-bb1f-f48bcc962f18",
+  "name": "Playa San Miguel (Nature Reserve edge)",
+  "lat": 18.3661875,
+  "lon": -65.6892656,
+  "municipality": "Luquillo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Conoce a Puerto Rico identifies the San Miguel coast as La Selva. The aerial shows the strand beside the lagoon, 147 m from inventory 221 in the reserve.",
+  "evidence": [
+   879,
+   880,
+   881,
+   37,
+   882,
+   883,
+   2,
+   884
+  ],
+  "baseline": "9d3140c21b190404cc081749fcd229ae60bf883b607e0bcd247b74f678f97136",
+  "display": {
+   "name": "Playa La Selva · San Miguel",
+   "en": "This beach borders the San Miguel wetlands in the Northeast Ecological Corridor, east of Luquillo.",
+   "es": "Esta playa bordea los humedales de San Miguel en el Corredor Ecológico del Noreste, al este de Luquillo."
+  }
+ },
+ {
+  "slug": "playa-sardinera-fajardo",
+  "id": "b69dc8b9-769d-48d7-bb96-910902f1485a",
+  "name": "Playa Sardinera (Fajardo)",
+  "lat": 18.3452108,
+  "lon": -65.6365426,
+  "municipality": "Fajardo",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "The road and fishing association are between marinas. SEDAR 54 supports a waterfront facility without confirming a distinct bathing beach.",
+  "evidence": [
+   39,
+   41,
+   35,
+   885,
+   886,
+   887
+  ]
+ },
+ {
+  "slug": "playa-soldado-overlook-reef-flats",
+  "id": "0a0507a5-f8cb-42e0-b865-062e847858aa",
+  "name": "Playa Soldado Overlook (reef flats)",
+  "lat": 18.2898,
+  "lon": -65.277,
+  "municipality": "Culebra",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "This is a reef overlook listing. The point is offshore, 1.37 km from Punta Soldado, with no identified viewpoint at the pin.",
+  "evidence": [
+   888,
+   870,
+   2,
+   713
+  ]
+ },
+ {
+  "slug": "playa-teresa",
+  "id": "eee5f783-09ae-4f3f-868e-a44bc5b49649",
+  "name": "Playa Teresa",
+  "lat": 18.015749,
+  "lon": -65.834804,
+  "municipality": "Yabucoa",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 299 matches the short sheltered beach inside the rocky headland at Teresa.",
+  "evidence": [
+   37,
+   725,
+   893,
+   894,
+   895
+  ],
+  "baseline": "b9008cffd05c8eb5a902e96d76468dcd59e5080dba5f589dc15808c492d50580"
+ },
+ {
+  "slug": "playa-vacia",
+  "id": "d14ea6ba-8510-4355-9da0-caaa78065e6a",
+  "name": "Playa Vacía",
+  "lat": 18.450793,
+  "lon": -65.904719,
+  "municipality": "Loiza",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Station SBZ-026 identifies Vacía Talega. The pin lies on the sandy curve beside the headland.",
+  "evidence": [
+   898,
+   899,
+   900
+  ],
+  "baseline": "91b9e6d4529bc3a763522321e483d0372cb09d8d81e673e84ab44d98ea025462"
+ },
+ {
+  "slug": "playa-vieja-vieques",
+  "id": "2a24efae-eadc-4b32-a092-d527d8324345",
+  "name": "Playa Vieja (Vieques)",
+  "lat": 18.1042,
+  "lon": -65.4684,
+  "municipality": "Vieques",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The marker is inland near PR-996 in Esperanza, and the described Isabel Segunda location conflicts with the documented southwest Playa Vieja.",
+  "evidence": [
+   901,
+   2,
+   902
+  ]
+ },
+ {
+  "slug": "playita-de-la-laguna-del-condado",
+  "id": "03099de0-7b41-4d80-b5db-9b71f83e9441",
+  "name": "Playita de la Laguna del Condado",
+  "lat": 18.458276,
+  "lon": -66.085665,
+  "municipality": "San Juan",
+  "disposition": "include",
+  "primary": null,
+  "reason": "DRNA’s lagoon plan distinguishes the southwest Playita de la Laguna from the northern Playita del Condado. The listed code and aerial confirm the southwest sand pocket.",
+  "evidence": [
+   903,
+   904,
+   905,
+   906,
+   2,
+   441
+  ],
+  "baseline": "4f03db9d1aceeee5124cf50dd5b6a0ac215801480dd0eb48241bc822a2aab799",
+  "display": {
+   "name": "Playita de la Laguna del Condado",
+   "en": "This small beach sits on the southwest shore of Laguna del Condado, beside the highway ramps.",
+   "es": "Esta pequeña playa queda en la orilla suroeste de la laguna del Condado, junto a las rampas del expreso."
+  }
+ },
+ {
+  "slug": "playita-del-condado",
+  "id": "f48818fe-0b6f-484e-9f7a-96a58d056f47",
+  "name": "Playita del Condado",
+  "lat": 18.4611,
+  "lon": -66.0823,
+  "municipality": "San Juan",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Station B-1 identifies this small protected strand beside Dos Hermanos Bridge, separate from the ocean-facing Condado shore.",
+  "evidence": [
+   907,
+   242,
+   441
+  ],
+  "baseline": "937b37e20c30b28e9d396011949c2562e1a202e98f926507a21bda7175fcb2d3"
+ },
+ {
+  "slug": "playita-puerta-de-san-juan",
+  "id": "a00e6744-4f91-46e5-a44a-68e305eca261",
+  "name": "Playita Puerta de San Juan",
+  "lat": 18.465141,
+  "lon": -66.119626,
+  "municipality": "San Juan",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The local beach listing matches a tiny sand pocket beside the gate and waterfront revetment.",
+  "evidence": [
+   37,
+   908,
+   909,
+   910,
+   670,
+   911
+  ],
+  "baseline": "ba3a428dc9f4396db14537ab6839499c92873c8a639333fecfd4b964a6e3f49d"
+ },
+ {
+  "slug": "pozita-de-mediania-alta",
+  "id": "0162131b-7833-4bcb-9322-642d17d57a03",
+  "name": "Pozita de Medianía Alta",
+  "lat": 18.4769,
+  "lon": -65.9282,
+  "municipality": "Loiza",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The marker lies over 3 km offshore west of Medianía Alta. The separate Piñones pools do not establish the intended location.",
+  "evidence": [
+   928,
+   2,
+   929
+  ]
+ },
+ {
+  "slug": "puerto-de-humacao",
+  "id": "781669fa-0081-4b86-98c7-850dea0c98f9",
+  "name": "Puerto de Humacao",
+  "lat": 18.157892,
+  "lon": -65.747576,
+  "municipality": "Humacao",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "GNIS 1611737 identifies Puerto de Humacao as a bay. SEDAR location 82 identifies a separate pier at Punta Santiago.",
+  "evidence": [
+   932,
+   41,
+   39,
+   2,
+   84
+  ]
+ },
+ {
+  "slug": "puerto-nuevo-beach",
+  "id": "51ff41d6-603c-4f82-a706-eafade9382ae",
+  "name": "Puerto Nuevo Beach",
+  "lat": 18.4922868,
+  "lon": -66.3972875,
+  "municipality": "Vega Baja",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The marker sits at the rear of the sand by the public beach facilities. Station MAC-087 supports this protected sector.",
+  "evidence": [
+   695,
+   696,
+   938
+  ],
+  "baseline": "08a4dbc4f60cfa4a8f280288ab095d9358b034348f9088e19a38af703b498076"
+ },
+ {
+  "slug": "puerto-nuevo-east-pocket",
+  "id": "b543cf66-68f6-4605-9b45-a3471645e4f9",
+  "name": "Puerto Nuevo East Pocket",
+  "lat": 18.4829,
+  "lon": -66.4002,
+  "municipality": "Vega Baja",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "A residential block beside PR-686 lies southwest of the main beach and has no visible east pocket.",
+  "evidence": [
+   848,
+   847,
+   2,
+   939
+  ]
+ },
+ {
+  "slug": "puerto-nuevo-natural-bridge-view",
+  "id": "a35ec344-7947-47e2-9b10-96b45d64ce28",
+  "name": "Puerto Nuevo Natural Bridge View",
+  "lat": 18.490177,
+  "lon": -66.4002471,
+  "municipality": "Vega Baja",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "The listing describes a viewpoint. The pin is in water off PR-692 and does not establish a viewing location.",
+  "evidence": [
+   848,
+   847,
+   2,
+   696
+  ]
+ },
+ {
+  "slug": "puerto-nuevo-west-pocket",
+  "id": "8c8d843b-091e-47c0-afba-7f0d814a105d",
+  "name": "Puerto Nuevo West Pocket",
+  "lat": 18.4826784,
+  "lon": -66.4092941,
+  "municipality": "Vega Baja",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The pin falls on houses by Calle Marte well inland of the coast west of Puerto Nuevo.",
+  "evidence": [
+   848,
+   847,
+   2,
+   940
+  ]
+ },
+ {
+  "slug": "punta-arenas-green-beach",
+  "id": "e7e66c37-694b-4664-91aa-99c6609a118c",
+  "name": "Punta Arenas (Green Beach)",
+  "lat": 18.1185684,
+  "lon": -65.5767525,
+  "municipality": "Vieques",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Two Green Beach references and the GNIS headland agree on this western shore at Punta Arenas.",
+  "evidence": [
+   941,
+   942,
+   943,
+   944,
+   945,
+   946,
+   947
+  ],
+  "require_replacement": "ngs",
+  "baseline": "181b11cbdaf676d8fb28664425b2dc37f2a6ffbc699bca7fcd17afb6188ddc32"
+ },
+ {
+  "slug": "punta-bandera-luquillo-pr",
+  "id": "150eece0-9076-4be8-8bfa-53d1050211bc",
+  "name": "Punta Bandera Luquillo PR",
+  "lat": 18.388179,
+  "lon": -65.72027,
+  "municipality": "Luquillo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The Punta Bandera reef survey and GNIS 1611822 bracket the east-facing shore. The scene center was read on sand in the aerial between the residential marker and the offshore survey, 17 m from NOAA’s shoreline.",
+  "evidence": [
+   949,
+   950,
+   951,
+   37,
+   2,
+   952,
+   953,
+   619,
+   15,
+   954,
+   955,
+   956,
+   957
+  ],
+  "relocated": true,
+  "baseline": "94a344df85cb38ea428f77fe1e33a2f729693a2a1c0d35b6530413813660cd3d",
+  "display": {
+   "name": "Punta La Bandera · Luquillo",
+   "en": "Sand lines the eastern side of this point, between La Monserrate and Playa Azul.",
+   "es": "La arena bordea el lado este de esta punta, entre La Monserrate y Playa Azul."
+  }
+ },
+ {
+  "slug": "punta-cerro-gordo-overlook",
+  "id": "732d715e-66ba-43a6-86c5-e764115859dc",
+  "name": "Punta Cerro Gordo (Overlook)",
+  "lat": 18.4879,
+  "lon": -66.3492,
+  "municipality": "Vega Alta",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "GNIS locates Punta Cerro Gordo as a cape. The offshore marker does not identify an overlook on the bluff.",
+  "evidence": [
+   963,
+   964,
+   2,
+   225
+  ]
+ },
+ {
+  "slug": "punta-cibuco-beach",
+  "id": "2c71e1a7-31cd-46d0-8453-32d7c9e045ff",
+  "name": "Punta Cibuco Beach",
+  "lat": 18.489189,
+  "lon": -66.378152,
+  "municipality": "Vega Baja",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 332 matches a narrow sandy spit beside the offshore rocks at Cibuco.",
+  "evidence": [
+   37,
+   849,
+   965
+  ],
+  "baseline": "819b52c2e06db01d17ff100d4382ee4bf257bb5b83f18aa75379b791aa6f5760"
+ },
+ {
+  "slug": "punta-del-viento-patillas",
+  "id": "4894d73a-34ff-425a-8ef1-b9bba84ab695",
+  "name": "Punta Del Viento Patillas",
+  "lat": 17.9680229,
+  "lon": -65.976552,
+  "municipality": "Patillas",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "GNIS 1611874 and the image identify a projecting cape at the end of the mangroves. A separate beach is unconfirmed.",
+  "evidence": [
+   41,
+   969,
+   970,
+   971,
+   761,
+   972
+  ]
+ },
+ {
+  "slug": "punta-galindez-townfront",
+  "id": "3e28808f-6efb-4bb9-8710-f79041c3486e",
+  "name": "Punta Galíndez (townfront)",
+  "lat": 18.149253,
+  "lon": -65.444298,
+  "municipality": "Vieques",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "SEDAR site 191 identifies Punta Galíndez on the southern refuge shore, while site 199 identifies Sea Glass Beach by the current townfront point. The title combines incompatible destinations.",
+  "evidence": [
+   37,
+   192,
+   2,
+   973
+  ]
+ },
+ {
+  "slug": "punta-las-marias",
+  "id": "c8a07445-43b7-4751-8608-42b17191cd4c",
+  "name": "Punta Las Marías",
+  "lat": 18.449976,
+  "lon": -66.0368305,
+  "municipality": "San Juan",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The listed point abuts a residential pool and duplicates the disputed CV Sea location. The GNIS cape is over 500 m away. Which beach on this headland is intended?",
+  "evidence": [
+   37,
+   657,
+   656,
+   562,
+   2,
+   658
+  ]
+ },
+ {
+  "slug": "punta-lima-beach",
+  "id": "e54c40db-d5fd-48e4-aded-68b1b10376e9",
+  "name": "Punta Lima Beach",
+  "lat": 18.186167,
+  "lon": -65.694125,
+  "municipality": "Naguabo",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The marker lies on a narrow rocky shore about 900 m north of the named Punta Lima cape. The cape and nearby camp do not independently locate the beach.",
+  "evidence": [
+   978,
+   979,
+   980,
+   2,
+   47
+  ]
+ },
+ {
+  "slug": "punta-puerto-nuevo",
+  "id": "1e29d70b-6acf-472d-9a0e-17e7e15207d6",
+  "name": "Punta Puerto Nuevo",
+  "lat": 18.4938331,
+  "lon": -66.3985034,
+  "municipality": "Vega Baja",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "GNIS identifies the rocky point enclosing Puerto Nuevo. It is a landform distinct from the recreation beach to the south.",
+  "evidence": [
+   981,
+   41,
+   696,
+   982,
+   938,
+   983
+  ]
+ },
+ {
+  "slug": "punta-santiago-beach",
+  "id": "01bff253-171b-4b55-b3a9-f44edb94642c",
+  "name": "Punta Santiago Beach",
+  "lat": 18.157216,
+  "lon": -65.75744,
+  "municipality": "Humacao",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The EPA Balneario de Humacao point is within 12 m of this marker on the Punta Santiago strand.",
+  "evidence": [
+   80,
+   81,
+   82,
+   84,
+   83,
+   984,
+   985
+  ],
+  "baseline": "58e5e3f8185e9a71f6bca3fac2b277b967a1c6f7a9d5bc4156ce4da41c002d86"
+ },
+ {
+  "slug": "punta-soldado",
+  "id": "22eb04c2-773e-41d0-8929-11ebd4e324cb",
+  "name": "Punta Soldado",
+  "lat": 18.2812,
+  "lon": -65.2865,
+  "municipality": "Culebra",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 280 supports the beach by the narrow neck at Punta Soldado. The pin marks the tidal edge.",
+  "evidence": [
+   37,
+   986,
+   713,
+   987,
+   660
+  ],
+  "baseline": "c21c2e13bb80f3cbda5971b40734f9fc13b4c038cd201bbe8a84fbfc7b429cf8"
+ },
+ {
+  "slug": "punta-tuna-beach",
+  "id": "21ff759a-bbef-4589-9596-1687a6293fec",
+  "name": "Punta Tuna Beach",
+  "lat": 17.990305,
+  "lon": -65.88398,
+  "municipality": "Maunabo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The marker is on the long beach east of the lighthouse headland in the Punta Tuna coastal study area.",
+  "evidence": [
+   988,
+   41,
+   989,
+   990
+  ],
+  "baseline": "84fd5e78690a17431a250338c222b9074716a9b3d02ffe6819ec297667e973ad"
+ },
+ {
+  "slug": "reserva-humacao-beach",
+  "id": "05b1e048-051c-4864-b4cc-cb340dc90bab",
+  "name": "Reserva Humacao Beach",
+  "lat": 18.146287,
+  "lon": -65.767809,
+  "municipality": "Humacao",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The named reserve trail reaches this wooded beach. The pin identifies the shore well away from the reserve entrance.",
+  "evidence": [
+   991,
+   992,
+   993,
+   2,
+   994,
+   374
+  ],
+  "baseline": "98eb1a79322cbd3c3d23d9693e1f8c5b1ea36b6edc84978e2cbb9fb8a4edab21"
+ },
+ {
+  "slug": "reserva-natural-bosque-pterocarpus",
+  "id": "50870cf1-5e5b-4643-817a-d6e734e641f2",
+  "name": "Reserva Natural Bosque Pterocarpus",
+  "lat": 18.179846,
+  "lon": -65.735411,
+  "municipality": "Naguabo",
+  "disposition": "separate",
+  "primary": null,
+  "reason": "The forest boardwalk described by the listing is at Palmas del Mar in Humacao. The Naguabo marker is misplaced and unsuitable for directions.",
+  "evidence": [
+   995,
+   996,
+   2,
+   997
+  ]
+ },
+ {
+  "slug": "salinas-beach",
+  "id": "57b914ea-ffae-49df-9892-0001e8f1d7a0",
+  "name": "Salinas Beach",
+  "lat": 17.977895,
+  "lon": -66.332198,
+  "municipality": "Salinas",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "Inventory 285 marks Las Ochenta, over 4 km from the marina described. Aircraft shadows cross the aerial. Confirm the intended beach and obtain clean imagery.",
+  "evidence": [
+   1007,
+   1008,
+   37,
+   1009,
+   1010,
+   1011,
+   2,
+   1012
+  ]
+ },
+ {
+  "slug": "sardinas-ii-town-beach",
+  "id": "a1a6a23d-f426-46eb-8c8b-247e862a03bf",
+  "name": "Sardinas II (town beach)",
+  "lat": 18.3002,
+  "lon": -65.2979,
+  "municipality": "Culebra",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The pin falls in brush behind town, and the Sardinas II neighborhood and ferry-area listings do not identify the described beach.",
+  "evidence": [
+   711,
+   870,
+   2,
+   1014
+  ]
+ },
+ {
+  "slug": "sardinera-dorado",
+  "id": "7c2b1f69-05ce-4c4e-9e2e-6ebe072d7ba6",
+  "name": "Sardinera (Dorado)",
+  "lat": 18.4736874,
+  "lon": -66.2815264,
+  "municipality": "Dorado",
+  "disposition": "alias",
+  "primary": "balneario-manuel-nolo-morales-dorado-public-beach",
+  "reason": "Station RW-18 and inventory feature 292 give both names for the Dorado balneario. The two markers are less than six metres apart.",
+  "evidence": [
+   1019,
+   56,
+   37,
+   78
+  ]
+ },
+ {
+  "slug": "sardinera-dorado-beach-east",
+  "id": "a2c6ab58-7af2-401c-a3f2-bd62ff77f898",
+  "name": "Sardinera Dorado Beach East",
+  "lat": 18.471716,
+  "lon": -66.286883,
+  "municipality": "Dorado",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The directory identifies the named eastern sector by the trail, a distinct cove over 500 m west of the Nolo Morales marker.",
+  "evidence": [
+   691,
+   718,
+   1020,
+   1021,
+   2,
+   78
+  ],
+  "baseline": "94c3f345a3d1ee30888245bd95a8f64a98fe6258501b0a30f0f05b7cdf3cc494"
+ },
+ {
+  "slug": "sardinera-west-pocket-hotel-sector",
+  "id": "db1d1666-c01d-4580-bbfd-659934a29d0b",
+  "name": "Sardinera West Pocket (Hotel sector)",
+  "lat": 18.467,
+  "lon": -66.2769,
+  "municipality": "Dorado",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The pin is on residential Calle 7 far inland and the generic Sardinera result does not establish which western pocket was intended.",
+  "evidence": [
+   282,
+   2,
+   1025
+  ]
+ },
+ {
+  "slug": "sea-glass-beach-vieques",
+  "id": "6cbd76e8-271f-4112-947a-e666c84a9796",
+  "name": "Sea Glass Beach (Vieques)",
+  "lat": 18.1486835,
+  "lon": -65.4443074,
+  "municipality": "Vieques",
+  "disposition": "include",
+  "primary": null,
+  "reason": "SEDAR 199 places Sea Glass at the small sand pocket below the town buildings. The nearby point is a different landform.",
+  "evidence": [
+   192,
+   973
+  ],
+  "baseline": "e716630361c7087c4739324a1d0deaa84f12f758fb18afa988845ed4249c68ee"
+ },
+ {
+  "slug": "secret-beach",
+  "id": "435784b9-9063-4a27-80ba-1f3353ad496a",
+  "name": "Secret Beach",
+  "lat": 18.066302,
+  "lon": -65.797787,
+  "municipality": "Yabucoa",
+  "disposition": "include",
+  "primary": null,
+  "reason": "The named location matches this narrow Guayanés strand within 1 m. Puerto Rico Day Trips distinguishes the beach from Playa Icacos. The point identifies the shore only.",
+  "evidence": [
+   754,
+   1026,
+   1027,
+   1028,
+   1029,
+   2,
+   756
+  ],
+  "baseline": "1c75d655ffb7909167434a9b75585aac2b6c3e500dabfb0926b7cb0b726f5308",
+  "display": {
+   "name": "Secret Beach · Yabucoa",
+   "en": "A narrow strip of sand meets the wooded Guayanés coast near Punta Icacos in Yabucoa.",
+   "es": "Una estrecha franja de arena bordea el bosque de Guayanés cerca de Punta Icacos, en Yabucoa."
+  }
+ },
+ {
+  "slug": "secret-beach-humacao",
+  "id": "0cebe6ac-e299-4845-ad8c-9415834f864c",
+  "name": "Secret Beach, Humacao",
+  "lat": 18.108842,
+  "lon": -65.783829,
+  "municipality": "Humacao",
+  "disposition": "include",
+  "primary": null,
+  "reason": "DRNA survey point D is within 2 m of this beach marker by the clearing on the Buena Vista shore.",
+  "evidence": [
+   1030,
+   56,
+   1031
+  ],
+  "baseline": "a7a164c79260e745c73083a212c9c6df1ff65899631c9ec650f5a337178b8fbb"
+ },
+ {
+  "slug": "seven-seas-beach",
+  "id": "a87f36e5-ecaa-4596-92f6-6a08d93eab68",
+  "name": "Seven Seas Beach",
+  "lat": 18.3695,
+  "lon": -65.6359,
+  "municipality": "Fajardo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Station RW-2 and the 2019 NGS replacement identify the Seven Seas crescent. The revised scene removes the earlier imagery boundary.",
+  "evidence": [
+   56,
+   37,
+   15,
+   1032,
+   647,
+   1033,
+   646
+  ],
+  "baseline": "5e0cd804c601ed5dcb4f99d98e5b79621e152a0d5d162e4b55b19b8c16f97cb1"
+ },
+ {
+  "slug": "starfish-beach-vieques",
+  "id": "59a0f75d-9b91-4ef7-9290-0e0b369122c0",
+  "name": "Starfish Beach (Vieques)",
+  "lat": 18.1569,
+  "lon": -65.5134,
+  "municipality": "Vieques",
+  "disposition": "alias",
+  "primary": "playa-blaydin",
+  "reason": "Vieques Beach Map identifies Starfish Beach as Playa Blaydin by Mosquito Pier. The second marker falls offshore north of the pier.",
+  "evidence": [
+   630,
+   632,
+   631,
+   1035
+  ]
+ },
+ {
+  "slug": "sun-bay",
+  "id": "289968b0-2402-4780-b293-5aab4437cdba",
+  "name": "Sun Bay",
+  "lat": 18.096909,
+  "lon": -65.4604365,
+  "municipality": "Vieques",
+  "disposition": "include",
+  "primary": null,
+  "reason": "GNIS 1992553 and the 2019 NGS replacement support this point on the long Sun Bay crescent. Use one listing for the entire arc.",
+  "evidence": [
+   1038,
+   41,
+   15,
+   1039,
+   1040
+  ],
+  "baseline": "7e9db479152ed21d7ed2e4bfed53c31a2abf628fe02788c7261ed33c3da09cca"
+ },
+ {
+  "slug": "sun-bay-beach",
+  "id": "323b4100-09b9-4898-81c5-d2ef8af390b1",
+  "name": "Sun Bay Beach",
+  "lat": 18.094621,
+  "lon": -65.4549,
+  "municipality": "Vieques",
+  "disposition": "alias",
+  "primary": "sun-bay",
+  "reason": "Station RW-24B identifies the same balneario. The second pin is on the eastern part of the continuous Sun Bay arc.",
+  "evidence": [
+   56,
+   1038,
+   1041,
+   1042
+  ]
+ },
+ {
+  "slug": "tamarindo-beach-culebra",
+  "id": "c33422dd-9473-4dd3-94aa-bc4c39010eef",
+  "name": "Tamarindo Beach (Culebra)",
+  "lat": 18.3178,
+  "lon": -65.3174,
+  "municipality": "Culebra",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 353 identifies Tamarindo on the curved strand beside the coastal track and wooded slope.",
+  "evidence": [
+   37,
+   1052,
+   1053,
+   336,
+   197
+  ],
+  "baseline": "c6e219c80fe5e8c1a00b40d7f53065da6f6dff8337e3fe46465ccf3841a50858"
+ },
+ {
+  "slug": "tortuguero-oceanfront-north-of-lagoon",
+  "id": "965a5824-f1ea-45df-a041-ba077fd37e2d",
+  "name": "Tortuguero Oceanfront (north of lagoon)",
+  "lat": 18.4553,
+  "lon": -66.4289,
+  "municipality": "Vega Baja",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The marker is on the inland side of the lagoon. No evidence identifies this Vega Baja listing with the Manatí beach.",
+  "evidence": [
+   896,
+   1058,
+   527,
+   2,
+   1059
+  ]
+ },
+ {
+  "slug": "tropical-beach-naguabo",
+  "id": "cdd7ed73-a533-4f29-9fc7-d0e553697c72",
+  "name": "Tropical Beach Naguabo",
+  "lat": 18.18662,
+  "lon": -65.727397,
+  "municipality": "Naguabo",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Station MAC-080 corroborates Tropical Beach. The point is on the strip between the coastal road and sand beside the stream.",
+  "evidence": [
+   1060,
+   1061,
+   1062
+  ],
+  "baseline": "c63e21df791d8e75180f723d094b81bfa5ee997cebc09ee3b8335ea1f2dee741"
+ },
+ {
+  "slug": "vacia-talega",
+  "id": "02dfa4c8-4771-4551-9c6e-efb022032d5b",
+  "name": "Vacia Talega",
+  "lat": 18.4678,
+  "lon": -65.9489,
+  "municipality": "Loiza",
+  "disposition": "alias",
+  "primary": "playa-vacia",
+  "reason": "Stations SBZ-026 and RW-29 identify Vacía Talega in Loíza. The existing Playa Vacía listing covers the beach while this marker falls offshore.",
+  "evidence": [
+   898,
+   1067,
+   1068
+  ]
+ },
+ {
+  "slug": "yabucoa-beach",
+  "id": "9cbc5b64-69ea-4138-b7f1-ae8005d38e5c",
+  "name": "Yabucoa Beach",
+  "lat": 18.050408,
+  "lon": -65.831332,
+  "municipality": "Yabucoa",
+  "disposition": "exclude",
+  "primary": null,
+  "reason": "The directory point falls at the rocky harbor tip by PR-9914. The article describes Guayanés across the port. A distinct beach location still needs confirmation.",
+  "evidence": [
+   1070,
+   1071,
+   1072,
+   1073,
+   1074,
+   2,
+   514
+  ]
+ },
+ {
+  "slug": "zoni-beach",
+  "id": "a5d387cd-4842-424b-be88-49cebb9cc032",
+  "name": "Zoni Beach",
+  "lat": 18.319692,
+  "lon": -65.2551024,
+  "municipality": "Culebra",
+  "disposition": "include",
+  "primary": null,
+  "reason": "Inventory 356 matches the rear edge of the long Zoni strand below the wooded slope.",
+  "evidence": [
+   37,
+   1075,
+   1076,
+   1077,
+   1078
+  ],
+  "baseline": "e98ce8f55ce4b660b097736851cc3af9e5a62f0faf8dccae7894cb520235fb1e"
+ }
+]

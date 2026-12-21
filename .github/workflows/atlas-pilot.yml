@@ -1,0 +1,79 @@
+name: Apex pilot
+on:
+  push:
+    branches: [codex/apex-beach-atlas]
+    paths: ['scripts/atlas-pilot/**', '.github/workflows/atlas-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: apex-pilot-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: scripts/atlas-pilot
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install cloud-only GIS and browser dependencies
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends curl python3-gdal python3-numpy python3-pyproj
+          python3 -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0 pillow==13.0.0 \
+            rasterio==1.5.2 pyproj==3.8.0 affine==3.0.1 tifffile==2026.12.12 imagecodecs==2026.11.11 \
+            laspy==2.7.0 lazrs==0.9.0
+          npm ci --ignore-scripts --prefix bench
+          npm test --prefix bench
+          python3 detail.py --self-test
+          for file in view/*.js; do node --input-type=module --check < "$file"; done
+          google-chrome --version
+      - name: Lock ten pilots to the reviewed public snapshot
+        run: |
+          mkdir -p build
+          python3 ../beach-atlas/public_catalog.py build/catalog.json
+          python3 build.py --prepare build/catalog.json
+      - name: Generate and verify 1 m USGS terrain
+        run: |
+          env -u PYTHONPATH PYTHON=/usr/bin/python3 DEM_MAP="$PWD/build/rows.json" \
+            DEM_DIR="$PWD/build/dem" DEM_WORKERS=4 bash ../beach-atlas/terrain/run.sh || {
+              tail -n 40 ../beach-atlas/terrain/{download,crop}.log || true
+              exit 1
+            }
+      - name: Process NOAA orthophotos and USGS point clouds
+        run: bash generate.sh
+      - name: Render twenty real opening views
+        run: node bench/posters.mjs dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apex-pilot-${{ github.sha }}
+          path: scripts/atlas-pilot/dist
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Check cold, warm and in-page navigation on both display profiles
+        run: node bench/run.mjs dist report
+      - name: Report timings separately from functional checks
+        if: always()
+        run: if test -s report/index.md; then cat report/index.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apex-measurements-${{ github.sha }}
+          path: scripts/atlas-pilot/report
+          if-no-files-found: warn
+          retention-days: 7

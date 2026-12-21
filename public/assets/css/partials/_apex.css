@@ -1,0 +1,78 @@
+/* Guide-only critical CSS, included by beach.php on the ten pilot pages. */
+a.apex-entry, #apex-explorer .apex-return {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #b3f4dd;
+  border-radius: 999px;
+  color: #053e39;
+  background: #a7f1d6;
+  box-shadow: 0 3px 14px #001f3040;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+a.apex-entry { margin-top: 14px }
+/* Classic pilot guides reserve the actual nav height. Let the hero grow
+   around the title and link when text wraps or a phone rotates. */
+#main-nav.fixed { position: sticky; container: beach-header / inline-size }
+.classic-beach-hero {
+  display: grid;
+  align-items: end;
+  height: auto;
+  min-height: max(0px, min(50vh, 450px) - 4rem);
+  max-height: none;
+}
+.classic-beach-hero > :first-child { position: absolute; inset: 0 }
+.classic-beach-hero > .hero-caption { position: relative; overflow-wrap: anywhere }
+/* At large text sizes the full menu can overflow its desktop breakpoint. */
+@container beach-header (width < 38rem) {
+  #main-nav > :first-child > .md\:flex { display: none }
+  #main-nav > :first-child > .md\:hidden { display: flex }
+  #mobile-menu:not(.hidden) { display: block; max-height: 60dvh; overflow: auto }
+}
+.rd-beach .h-tags:has(.apex-entry) { align-items: center }
+.rd-beach .h-tags .apex-entry { margin: 0 4px 0 0 }
+a.apex-entry:hover, #apex-explorer .apex-return:hover { background: #dcfff1; color: #07382d }
+a.apex-entry:focus-visible, #apex-explorer .apex-return:focus-visible { outline: 3px solid white; outline-offset: 3px }
+html:has(#apex-explorer[open]) { overflow: hidden }
+#apex-explorer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #10383e;
+  color: white;
+  overflow: hidden;
+  text-align: center;
+}
+#apex-explorer::backdrop { background: #10383e }
+#apex-explorer iframe { display: block; position: absolute; inset: 0; width: 100%; height: 100%; border: 0 }
+#apex-explorer .apex-return { position: absolute; z-index: 2; top: max(14px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left)) }
+#apex-explorer p { position: absolute; top: 46%; left: 5%; width: 90%; color: white }
+#apex-explorer [hidden], #apex-explorer:not([open]) { display: none }
+/* Keep the guide search and mobile menu in reach alongside the wordmark. */
+@media (max-width: 560px) {
+  .rd-topnav .bar { gap: 9px }
+  .rd-topnav .brand { white-space: normal; flex: none; gap: 5px; letter-spacing: .09em; font-size: clamp(10px, 3vw, 13px); line-height: 1.3 }
+  .rd-topnav .brand .sun { flex: none }
+  .rd-topnav .brand span { max-width: 10em; text-wrap: balance }
+  .rd-topnav .nav-search { margin: 0; min-width: 0 }
+  .rd-topnav .burger { flex: none; min-width: 44px; justify-content: center }
+}
+@media print { a.apex-entry, #apex-explorer { display: none } }

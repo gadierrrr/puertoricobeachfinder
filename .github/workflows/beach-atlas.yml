@@ -1,0 +1,225 @@
+name: Beach atlas
+on:
+  push:
+    branches: [codex/apex-beach-atlas]
+    paths:
+      - 'scripts/beach-atlas/**'
+      - 'scripts/beach-review/**'
+      - 'scripts/test-beach-3d.php'
+      - 'scripts/test-beach-pins.php'
+      - 'scripts/apply-beach-pins.php'
+      - 'config/beach-pins/**'
+      - 'inc/constants.php'
+      - 'components/beach/**'
+      - 'templates/redesign/beach.php'
+      - '.github/workflows/beach-atlas.yml'
+  workflow_dispatch:
+
+# Review artifacts only. No deploy environment, production DB, credentials or write permissions.
+permissions:
+  contents: read
+
+concurrency:
+  group: beach-atlas-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  EXPECTED_BEACHES: '421'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/codex/apex-beach-atlas' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check both layouts, scene gate and reversible pin changes on fixtures
+        run: |
+          for file in components/beach/{hero,apex-link}.php templates/redesign/beach.php \
+            inc/constants.php scripts/{apply-beach-pins,test-beach-pins,test-beach-3d}.php; do
+            php -l "$file"
+          done
+          php scripts/test-beach-3d.php
+          php scripts/test-beach-pins.php
+      - name: Check build scripts and viewer syntax
+        working-directory: scripts/beach-atlas
+        run: |
+          python3 -m compileall -q .
+          bash -n terrain/run.sh
+          for file in view/*.js; do node --input-type=module --check < "$file"; done
+          python3 -m unittest discover -p 'test_*.py'
+      - name: Reconcile the public directory with the map once for all shards
+        run: |
+          python3 scripts/beach-atlas/public_catalog.py build/catalog.json
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          rows = json.loads(Path('build/catalog.json').read_text())
+          count = sum(row['is_beach'] for row in rows)
+          if count != int(os.environ['EXPECTED_BEACHES']):
+              raise SystemExit(f'Found {count} beaches. Review changes to the public directory before building.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-beach-catalog
+          path: build/catalog.json
+          if-no-files-found: error
+          retention-days: 7
+
+  scenes:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        part: [0, 1, 2, 3]
+    defaults:
+      run:
+        working-directory: scripts/beach-atlas
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: public-beach-catalog
+          path: scripts/beach-atlas/build
+      - name: Install separate system GDAL and Python imaging environments
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends curl python3-gdal python3-numpy python3-pyproj
+          python3 -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0 pillow==13.0.0 \
+            rasterio==1.5.2 pyproj==3.8.0 affine==3.0.1 tifffile==2026.12.12 imagecodecs==2026.11.11
+      - name: Select this shard
+        env:
+          PART: ${{ matrix.part }}
+        run: python3 release.py prepare build/catalog.json build/rows.json --part "$PART" --parts 4
+      - name: Generate and verify USGS elevation grids
+        run: |
+          env -u PYTHONPATH PYTHON=/usr/bin/python3 DEM_MAP="$PWD/build/rows.json" \
+            DEM_DIR="$PWD/build/dem" DEM_WORKERS=4 bash terrain/run.sh || {
+              tail -n 40 terrain/download.log terrain/crop.log || true
+              exit 1
+            }
+      - name: Crop NOAA aerial imagery and build scenes
+        run: |
+          python3 pipeline/images.py build/rows.json --workers 5 --out build/photos
+          python3 pipeline/scenes.py build/rows.json --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scene-shard-${{ matrix.part }}
+          path: scripts/beach-atlas/dist/scenes
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
+
+  archive:
+    needs: [verify, scenes]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: scripts/beach-atlas
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: public-beach-catalog
+          path: scripts/beach-atlas/build
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scene-shard-*
+          path: scripts/beach-atlas/build/parts
+          merge-multiple: false
+      - name: Verify exact membership, scene identity and checksums before merging
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os
+          from collections import Counter
+          from pathlib import Path
+          parts = Path('build/parts')
+          dest = Path('dist/scenes')
+          dest.mkdir(parents=True)
+          catalog = json.loads(Path('build/catalog.json').read_text())
+          expected = {r['slug']: r['id'] for r in catalog if r['is_beach']}
+          if set(parts.iterdir()) != {parts / f'scene-shard-{i}' for i in range(4)}:
+              raise SystemExit('Missing or unexpected shard')
+          photos = {'aerial.webp', 'thumb.webp'}
+          assets = {'3d': photos | {'ground.png'}, 'aerial': photos, 'missing': set()}
+          counts = Counter()
+          for part in sorted(parts.iterdir()):
+              if not any(part.iterdir()):
+                  raise SystemExit(f'Empty shard {part}')
+              for folder in part.iterdir():
+                  slug = folder.name
+                  row = json.loads((folder / 'scene.json').read_text())
+                  if slug not in expected or row['slug'] != slug or row['id'] != expected.pop(slug):
+                      raise SystemExit(f'Duplicate, unexpected or mismatched scene {folder}')
+                  files = assets[row['mode']]
+                  if {p.name for p in folder.iterdir()} != files | {'scene.json'}:
+                      raise SystemExit(f'Unexpected or missing assets in {folder}')
+                  hashes = {n: hashlib.sha256((folder / n).read_bytes()).hexdigest() for n in files}
+                  if row['hashes'] != hashes:
+                      raise SystemExit(f'Asset checksum mismatch in {folder}')
+                  counts[row['mode']] += 1
+                  folder.rename(dest / slug)
+          if expected or counts.total() != int(os.environ['EXPECTED_BEACHES']):
+              raise SystemExit(f'Incomplete scene set. Missing {sorted(expected)}')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              print(f"Verified {counts.total()} scene records across 4 shards.", file=summary)
+              print(f"\n{counts['3d']} in 3D, {counts['aerial']} aerial only, "
+                    f"{counts['missing']} without imagery. Review only. No live deployment.", file=summary)
+          PY
+      - name: Assemble the self-hosted review site
+        run: |
+          python3 -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0 pillow==13.0.0
+          python3 release.py stage build/catalog.json dist
+          python3 promote.py template build/catalog.json dist build/approvals.json
+          python3 review_gate.py build/catalog.json build/approvals.json build/aliases.json
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          rows=json.loads(Path('dist/catalog.json').read_text())
+          gaps=[r['slug'] for r in rows if r['status'] in ('changed','town','checked') and r['mode']!='3d']
+          if gaps:
+              raise ValueError(f"Unexpected loss of coverage at {gaps}")
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as log:
+              print('All independently supported or corrected records have terrain. No publications authorized.',file=log)
+          PY
+          test -s dist/index.html
+          test -s dist/catalog.json
+          test -s dist/sea.webp
+          test -s dist/vendor/three.module.min.js
+          test "$(find dist/scenes -name scene.json -type f | wc -l)" -eq "$EXPECTED_BEACHES"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review-template
+          path: |
+            scripts/beach-atlas/build/approvals.json
+            scripts/beach-atlas/build/aliases.json
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: beach-atlas-${{ github.sha }}
+          path: scripts/beach-atlas/dist
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

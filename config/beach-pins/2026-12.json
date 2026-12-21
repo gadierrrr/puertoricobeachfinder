@@ -1,0 +1,1236 @@
+[
+ {
+  "id": "5e337067-ffae-47cf-8639-b642e57b4a33",
+  "slug": "arecibo-oceanfront-paradise",
+  "before": {
+   "lat": 18.492439,
+   "lng": -66.633602,
+   "municipality": "Caguas"
+  },
+  "after": {
+   "lat": 18.492439,
+   "lng": -66.633602,
+   "municipality": "Arecibo"
+  },
+  "reason": "Census TIGER 2025 places this point in Islote, Arecibo. Beach inventory feature 3 matches the pin. The name may refer to lodging.",
+  "sources": [
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_counties_72.txt",
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7"
+  ]
+ },
+ {
+  "id": "6fa32b13-e569-451e-a4f3-2ea784333e0f",
+  "slug": "aviones-beach",
+  "before": {
+   "lat": 18.4577,
+   "lng": -65.9807,
+   "municipality": "Loiza"
+  },
+  "after": {
+   "lat": 18.45135,
+   "lng": -65.95833,
+   "municipality": "Loiza"
+  },
+  "reason": "SEDAR site 95 names Playa Aviones at these coordinates. The DRNA Piñones Aviones survey is in the same beach sector. This resolves the conflicting English gazetteer label near La Torre.",
+  "sources": [
+   "https://sedarweb.org/documents/sedar-57-rd-11-pilot-study-of-the-recreational-queen-conch-strombus-gigas-and-spiny-lobster-panulirus-argus-fishery-in-puerto-rico/#page=130",
+   "https://www.drna.pr.gov/wp-content/uploads/2022/12/PINONES_AVIONES_COASTAL_CONDITION_DRNA.pdf#page=1",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_PR_Text.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_20QJF8742_RGB.tif"
+  ]
+ },
+ {
+  "id": "3c70442d-364a-4ad6-9a37-28d1dc3b391d",
+  "slug": "bahia-salinas-beach",
+  "before": {
+   "lat": 17.950799,
+   "lng": -67.195735,
+   "municipality": "Salinas"
+  },
+  "after": {
+   "lat": 17.950799,
+   "lng": -67.195735,
+   "municipality": "Cabo Rojo"
+  },
+  "reason": "GNIS feature 1990588 identifies Bahía Salinas Beach at these exact coordinates in Cabo Rojo. TIGER boundaries confirm the municipality.",
+  "sources": [
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://edits.nationalmap.gov/apps/gaz-domestic/public/search/names/1990588",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_PR_Text.zip"
+  ]
+ },
+ {
+  "id": "a7146fad-dc91-4519-b5cb-34660ad18579",
+  "slug": "balneario-tres-hermanos",
+  "before": {
+   "lat": 18.290266,
+   "lng": -67.191718,
+   "municipality": "Rincon"
+  },
+  "after": {
+   "lat": 18.290266,
+   "lng": -67.191718,
+   "municipality": "Anasco"
+  },
+  "reason": "The same grounds lie in Añasco per TIGER boundaries and the DRNA Tres Hermanos beach survey. Retain the existing point.",
+  "sources": [
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://www.drna.pr.gov/wp-content/uploads/2022/12/BALNEARIO_TRES_-HERMANOS_ANASCO_CONDITION_DRNA.pdf#page=1"
+  ]
+ },
+ {
+  "id": "a828c7e4-cd07-4ba2-acd0-5c5513032e30",
+  "slug": "banquito-frente-al-mar",
+  "before": {
+   "lat": 18.360009,
+   "lng": -67.270254,
+   "municipality": "Aguada"
+  },
+  "after": {
+   "lat": 18.360009,
+   "lng": -67.270254,
+   "municipality": "Rincon"
+  },
+  "reason": "Census TIGER 2025 places this point in Puntas, Rincón. Retain the bench as a landmark.",
+  "sources": [
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_counties_72.txt"
+  ]
+ },
+ {
+  "id": "aedd029a-857c-49ed-b196-09ace66d5317",
+  "slug": "blue-hole-reef-access",
+  "before": {
+   "lat": 18.4868,
+   "lng": -67.0632,
+   "municipality": "Isabela"
+  },
+  "after": {
+   "lat": 18.514983,
+   "lng": -67.101083,
+   "municipality": "Isabela"
+  },
+  "reason": "SEDAR site 84 locates Playa Shacks, the shore access to the Blue Hole dive site identified by PADI. This is a shared beach approach with the Shacks listing, distinct from the offshore dive point.",
+  "sources": [
+   "https://sedarweb.org/documents/sedar-57-rd-11-pilot-study-of-the-recreational-queen-conch-strombus-gigas-and-spiny-lobster-panulirus-argus-fishery-in-puerto-rico/#page=130",
+   "https://www.padi.com/dive-site/puerto-rico/shacks-blue-hole/",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGA0048_RGB.tif"
+  ]
+ },
+ {
+  "id": "8637764b-7065-4037-9f7e-7d8065b088e9",
+  "slug": "boca-de-camuy-river-mouth",
+  "before": {
+   "lat": 18.489,
+   "lng": -66.9026,
+   "municipality": "Camuy"
+  },
+  "after": {
+   "lat": 18.4877218,
+   "lng": -66.8368437,
+   "municipality": "Camuy"
+  },
+  "reason": "USGS GNIS 1612445 records the Río Camuy mouth here, on the Camuy side of the boundary per TIGER. This marks the natural feature only.",
+  "sources": [
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_PR_Text.zip",
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58684/41201"
+  ]
+ },
+ {
+  "id": "bf9532ca-447c-42dc-a2ce-1c9aa650f3f1",
+  "slug": "canto-las-piedras-beach",
+  "before": {
+   "lat": 18.438665,
+   "lng": -67.156176,
+   "municipality": "Aguadilla"
+  },
+  "after": {
+   "lat": 18.4390248,
+   "lng": -67.1563919,
+   "municipality": "Aguadilla"
+  },
+  "reason": "The proposed beach point encodes to CRQV+JC5, the published Canto Las Piedras address. DRNA describes the cemetery-side stairs. The old point was on a roof per the audit.",
+  "sources": [
+   "https://www.drna.pr.gov/wp-content/uploads/2019/02/Acceso_Playas_1991.pdf#page=107",
+   "https://www.waze.com/live-map/directions/pr/aguadilla/aguadilla/canto-las-piedras-beach?to=place.ChIJ_3Xzn--8AowRG7yspikjgf0",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58703/41085"
+  ]
+ },
+ {
+  "id": "0a84e9a9-b8b7-4857-811f-8ab8b226da3c",
+  "slug": "cayo-caracoles-sandbar",
+  "before": {
+   "lat": 17.9678,
+   "lng": -67.04,
+   "municipality": "Lajas"
+  },
+  "after": {
+   "lat": 17.96279,
+   "lng": -67.03563,
+   "municipality": "Lajas"
+  },
+  "reason": "NOAA’s named Caracoles monitoring section and a local guide locate the cay here, separate from Mata la Gata. Use as a boat destination. The GNIS cay names in this area conflict with local usage.",
+  "sources": [
+   "https://mdmap.orr.noaa.gov/site/1155/visualize?search=group%3A1103",
+   "https://www.callejeandopr.com/callejea/cayo-caracoles-lajas",
+   "https://mapcarta.com/21472328",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_PR_Text.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGV0887_RGB.tif"
+  ]
+ },
+ {
+  "id": "e7c87206-2f4b-49f5-9e98-687be15c882e",
+  "slug": "cayo-icacos-la-cordillera",
+  "before": {
+   "lat": 18.38634,
+   "lng": -65.5887727,
+   "municipality": "Fajardo"
+  },
+  "after": {
+   "lat": 18.3836491,
+   "lng": -65.5912707,
+   "municipality": "Fajardo"
+  },
+  "reason": "Beaches of Puerto Rico inventory feature 47 explicitly identifies Cayo Icacos Beach here. Aerial imagery shows sand beside the boat landing area. The original point is in the island interior and the alternative mapped beach center is in shallow water. This is an offshore destination.",
+  "sources": [
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58724/41654",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58723/41655",
+   "https://mapcarta.com/W1032934800",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58723/41654"
+  ]
+ },
+ {
+  "id": "bf72212f-5771-444e-8007-4c3161441bda",
+  "slug": "colon-beach",
+  "before": {
+   "lat": 18.414181,
+   "lng": -67.161684,
+   "municipality": "Aguadilla"
+  },
+  "after": {
+   "lat": 18.414181,
+   "lng": -67.161684,
+   "municipality": "Aguada"
+  },
+  "reason": "Census TIGER 2025 places this point in Espinar, Aguada. DRNA AGD 01 identifies Parque Colón here.",
+  "sources": [
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_counties_72.txt",
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=29",
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7"
+  ]
+ },
+ {
+  "id": "0f15cf38-de92-4bd5-b1cb-a261fbf0d1db",
+  "slug": "columpio-playa-escalera",
+  "before": {
+   "lat": 18.347296,
+   "lng": -67.26313,
+   "municipality": "Aguada"
+  },
+  "after": {
+   "lat": 18.347296,
+   "lng": -67.26313,
+   "municipality": "Rincon"
+  },
+  "reason": "Census TIGER 2025 places this point in Ensenada, Rincón. DRNA RIN 18 confirms the Escalera shoreline by the swing.",
+  "sources": [
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_counties_72.txt",
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=50"
+  ]
+ },
+ {
+  "id": "07c6a004-6675-4da2-831f-ad376e3f3ae0",
+  "slug": "cueva-del-indio-shore",
+  "before": {
+   "lat": 18.4826,
+   "lng": -66.9618,
+   "municipality": "Arecibo"
+  },
+  "after": {
+   "lat": 18.492711,
+   "lng": -66.641608,
+   "municipality": "Arecibo"
+  },
+  "reason": "The previous point falls in Isabela. The field report gives this coastal cave position separately from its road entrance. Mapcarta agrees within 8 m. This marks the feature only.",
+  "sources": [
+   "https://dyeclan.com/outdooractivities/caving/?page=cueva-del-indio-and-sea-arches",
+   "https://mapcarta.com/es/N2740829472",
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58682/41272"
+  ]
+ },
+ {
+  "id": "034e28ac-b62f-493c-beb4-dd6574ec4949",
+  "slug": "dogmans-beach",
+  "before": {
+   "lat": 18.3579,
+   "lng": -67.2637,
+   "municipality": "Rincon"
+  },
+  "after": {
+   "lat": 18.3555,
+   "lng": -67.269,
+   "municipality": "Rincon"
+  },
+  "reason": "Two surf guides locate Dogman’s here between María and Escalera. The NOAA shoreline distance improves from 592.4 m to 4.4 m. This point identifies the surf spot only. Parking and public access remain unverified.",
+  "sources": [
+   "https://787daily.com/water/surf/dogmans/",
+   "https://swellping.com/forecast/rincon/dogman_s",
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=49",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QFA8230_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QFA8330_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PR_NAIP_2021_9825/m_1806746_ne_19_060_20220124.tif"
+  ]
+ },
+ {
+  "id": "160c6caf-b7a4-4fdd-bb01-720fca4915ec",
+  "slug": "el-cocal-beach",
+  "before": {
+   "lat": 18.013261,
+   "lng": -65.847704,
+   "municipality": "Maunabo"
+  },
+  "after": {
+   "lat": 18.013261,
+   "lng": -65.847704,
+   "municipality": "Yabucoa"
+  },
+  "reason": "TIGER boundaries put this beach in Yabucoa. SEDAR site 154 names Playa El Cocal in Yabucoa. Check for a shared shore with Playa El Guano.",
+  "sources": [
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://www.drna.pr.gov/wp-content/uploads/2019/02/Acceso_Playas_1991.pdf#page=63",
+   "https://sedarweb.org/documents/sedar-57-rd-11-pilot-study-of-the-recreational-queen-conch-strombus-gigas-and-spiny-lobster-panulirus-argus-fishery-in-puerto-rico/#page=132"
+  ]
+ },
+ {
+  "id": "a4f52267-3166-47d1-9f3f-6e923da234f1",
+  "slug": "el-faro-de-rincon",
+  "before": {
+   "lat": 18.362904,
+   "lng": -67.271112,
+   "municipality": "Aguada"
+  },
+  "after": {
+   "lat": 18.362904,
+   "lng": -67.271112,
+   "municipality": "Rincon"
+  },
+  "reason": "Census TIGER 2025 places this point in Puntas, Rincón. The lighthouse remains a landmark.",
+  "sources": [
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_counties_72.txt"
+  ]
+ },
+ {
+  "id": "666bb351-07cf-400d-930e-530b2898bb3a",
+  "slug": "el-mani-beach",
+  "before": {
+   "lat": 18.2255,
+   "lng": -67.16,
+   "municipality": "Mayaguez"
+  },
+  "after": {
+   "lat": 18.23395,
+   "lng": -67.17272,
+   "municipality": "Mayaguez"
+  },
+  "reason": "The DRNA Sabaneta El Maní survey gives this exact centroid, 17 m from the DRNA MAY 10 coastal access.",
+  "sources": [
+   "https://www.drna.pr.gov/wp-content/uploads/2022/12/PLAYA_SABANETA_EL_MANI_CONDITION_DRNA.pdf#page=1",
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=86",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QFA9317_RGB.tif"
+  ]
+ },
+ {
+  "id": "1f14493a-cfc4-406d-a409-203a848cc1f2",
+  "slug": "guajataca-beach-quebradillas-side",
+  "before": {
+   "lat": 18.489,
+   "lng": -66.9594,
+   "municipality": "Quebradillas"
+  },
+  "after": {
+   "lat": 18.48908,
+   "lng": -66.95731,
+   "municipality": "Quebradillas"
+  },
+  "reason": "DRNA identifies Sector Guajataca Este between the river mouth and bluff. TIGER places this prior shoreline candidate in Quebradillas and the original west-bank pin in Isabela. This is a shore location, separate from the west-side parking area. FEMA imagery places this point on the east-bank beach approach.",
+  "sources": [
+   "https://www.drna.pr.gov/wp-content/uploads/2025/10/Guia-de-Acceso-Publico-a-las-Costas-de-PR-Segmento-Noroeste.pdf#page=16",
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://www.waze.com/live-map/directions/pr/quebradillas/terranova/playa-el-guajataca-east?to=place.ChIJ7x6-MC_rAowRj8fb0JzyHI0",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGA1545_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGA1645_RGB.tif"
+  ]
+ },
+ {
+  "id": "cc867644-ea79-4dc4-99d3-4bfd9809eebd",
+  "slug": "isla-culebrita-tortuga-beach",
+  "before": {
+   "lat": 18.3184249,
+   "lng": -65.2280577,
+   "municipality": "Culebra"
+  },
+  "after": {
+   "lat": 18.31817,
+   "lng": -65.22762,
+   "municipality": "Culebra"
+  },
+  "reason": "SEDAR site 161 names Playa Tortuga on Culebrita and lies within 8 m of USGS GNIS 2575407. The surveyed point is on elevated ground in the USGS DEM and 6.8 m from NOAA’s shoreline. The old point lies in water. This is a boat destination.",
+  "sources": [
+   "https://sedarweb.org/documents/sedar-57-rd-11-pilot-study-of-the-recreational-queen-conch-strombus-gigas-and-spiny-lobster-panulirus-argus-fishery-in-puerto-rico/#page=132",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_PR_Text.zip",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_3_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_326000_253000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_3_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_326000_254000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_3_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_327000_253000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_3_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_327000_254000.tif"
+  ]
+ },
+ {
+  "id": "2633c18e-8a10-4657-93cd-112c54e65e65",
+  "slug": "isla-de-ratones-cayo-ratones",
+  "before": {
+   "lat": 18.1976,
+   "lng": -67.1608,
+   "municipality": "Cabo Rojo"
+  },
+  "after": {
+   "lat": 18.116622,
+   "lng": -67.188333,
+   "municipality": "Cabo Rojo"
+  },
+  "reason": "The proposed point lies 7 m from Isla de Ratones inventory feature 78 and 33 m from USGS GNIS 1609830, the Cabo Rojo cay. The old pin was in Mayagüez waters.",
+  "sources": [
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_PR_Text.zip",
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7",
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58827/41073"
+  ]
+ },
+ {
+  "id": "b27064d9-68a5-4910-a034-9796d5b93972",
+  "slug": "la-boca-rio-grande-de-arecibo",
+  "before": {
+   "lat": 18.4728,
+   "lng": -66.713,
+   "municipality": "Arecibo"
+  },
+  "after": {
+   "lat": 18.4727228,
+   "lng": -66.7104527,
+   "municipality": "Arecibo"
+  },
+  "reason": "USGS GNIS 1612506 records the Río Grande de Arecibo mouth here, approximately 269 m east of the former city-block point. This marks the river mouth, with no access implied.",
+  "sources": [
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_PR_Text.zip",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58690/41247"
+  ]
+ },
+ {
+  "id": "9702946d-2b18-45dc-b341-bb5b913b6a73",
+  "slug": "la-endija-de-blanca",
+  "before": {
+   "lat": 18.35794,
+   "lng": -67.269533,
+   "municipality": "Aguada"
+  },
+  "after": {
+   "lat": 18.35794,
+   "lng": -67.269533,
+   "municipality": "Rincon"
+  },
+  "reason": "Census TIGER 2025 places this point in Puntas, Rincón. The existing point remains on the María shoreline per the prior audit. The municipality is corrected here. The location coincides with María’s Beach and remains excluded from 3D release until its identity is resolved.",
+  "sources": [
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_counties_72.txt"
+  ]
+ },
+ {
+  "id": "5469d0db-30d2-4db1-97a0-77f2cda3ee7c",
+  "slug": "la-parguera-waterfront",
+  "before": {
+   "lat": 17.9722,
+   "lng": -67.0458,
+   "municipality": "Lajas"
+  },
+  "after": {
+   "lat": 17.9734961,
+   "lng": -67.0488031,
+   "municipality": "Lajas"
+  },
+  "reason": "The prior candidate falls on the waterfront plaza and deck in FEMA imagery. Water Quality Portal station SEG41B2-01 identifies the San Pedro Square deck 54 m west. Distinct from the Magueyes pier identified by SEDAR site 91.",
+  "sources": [
+   "https://waterqualitydata.epa.gov/provider/STORET/PR_COAST_WQX/PR_COAST_WQX-SEG41B2-01/",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGV0688_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGV0788_RGB.tif",
+   "https://sedarweb.org/documents/sedar-57-rd-11-pilot-study-of-the-recreational-queen-conch-strombus-gigas-and-spiny-lobster-panulirus-argus-fishery-in-puerto-rico/#page=130"
+  ]
+ },
+ {
+  "id": "4e18b90a-28a1-4417-95ae-0ffd04f7c175",
+  "slug": "la-villa-pesquera-mayaguez",
+  "before": {
+   "lat": 18.1999,
+   "lng": -67.1519,
+   "municipality": "Mayaguez"
+  },
+  "after": {
+   "lat": 18.20379,
+   "lng": -67.15278,
+   "municipality": "Mayaguez"
+  },
+  "reason": "DRNA MAY 27 marks this central Villa Pesquera access, supported by adjacent MAY 26. MAY 11 is the separate El Maní fishing village farther north.",
+  "sources": [
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=91",
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=86",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QFA9513_RGB.tif"
+  ]
+ },
+ {
+  "id": "92036e31-0527-42a7-b87a-66bb70e8c797",
+  "slug": "las-croabas-waterfront",
+  "before": {
+   "lat": 18.371841,
+   "lng": -65.649139,
+   "municipality": "Fajardo"
+  },
+  "after": {
+   "lat": 18.362246,
+   "lng": -65.6247322,
+   "municipality": "Fajardo"
+  },
+  "reason": "Discover Puerto Rico identifies Parque Pasivo on PR-987 as Las Croabas waterfront. The proposed shore point is within 48 m of the mapped park center. The old point matched Playa Cabeza Chiquita.",
+  "sources": [
+   "https://www.discoverpuertorico.com/profile/parque-pasivo-las-croabas/8794",
+   "https://mapcarta.com/W432479875",
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58733/41642"
+  ]
+ },
+ {
+  "id": "a29f192f-5130-4faf-845a-7087e9c683dc",
+  "slug": "mameyes-river-mouth",
+  "before": {
+   "lat": 18.4029,
+   "lng": -65.7522,
+   "municipality": "Rio Grande"
+  },
+  "after": {
+   "lat": 18.3852276,
+   "lng": -65.7498851,
+   "municipality": "Rio Grande"
+  },
+  "reason": "GNIS 1612560 gives the river mouth coordinates. The gazetteer names Luquillo for the stream, while the TIGER point lies in Mameyes II, Río Grande at the municipal boundary. This marks the river mouth only, with no public access established. FEMA imagery places the point in the sandy mouth sector.",
+  "sources": [
+   "https://edits.nationalmap.gov/apps/gaz-domestic/public/search/names/1612560",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_PR_Text.zip",
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://mapcarta.com/21481430",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_20QKF0934_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_20QKF0935_RGB.tif"
+  ]
+ },
+ {
+  "id": "94737a86-defc-4735-a417-aae5c17c2468",
+  "slug": "marina-de-salinas-shore",
+  "before": {
+   "lat": 17.9708,
+   "lng": -66.2972,
+   "municipality": "Salinas"
+  },
+  "after": {
+   "lat": 17.9591653,
+   "lng": -66.2950994,
+   "municipality": "Salinas"
+  },
+  "reason": "SEDAR site 130 identifies La Marina de Salinas within 43 m of the proposed point at the marina. This is the waterfront facility. FEMA imagery confirms the grounds beside the docks.",
+  "sources": [
+   "https://sedarweb.org/documents/sedar-57-rd-11-pilot-study-of-the-recreational-queen-conch-strombus-gigas-and-spiny-lobster-panulirus-argus-fishery-in-puerto-rico/#page=131",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGV8687_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGV8688_RGB.tif"
+  ]
+ },
+ {
+  "id": "21da5e24-4644-436c-8062-86d06b120468",
+  "slug": "martinica-beach",
+  "before": {
+   "lat": 18.4455,
+   "lng": -67.1545,
+   "municipality": "Aguadilla"
+  },
+  "after": {
+   "lat": 18.51131,
+   "lng": -67.126,
+   "municipality": "Aguadilla"
+  },
+  "reason": "The mapped Martinica Beach location is on the surf line in aerial imagery, distinct from Survival Beach. DRNA AGL 02 is the associated trailhead over 600 m inland.",
+  "sources": [
+   "https://mapcarta.com/W527707940",
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=13",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58675/41096"
+  ]
+ },
+ {
+  "id": "d90a9446-4d46-43f5-9dbf-5bc82c71dad5",
+  "slug": "melones-beach",
+  "before": {
+   "lat": 18.303,
+   "lng": -65.3107,
+   "municipality": "Culebra"
+  },
+  "after": {
+   "lat": 18.30316,
+   "lng": -65.31033,
+   "municipality": "Culebra"
+  },
+  "reason": "SEDAR site 160 locates Playa Melones beside the beach. An independent listing is within 6 m. Aerial imagery shows the point in the clearing directly behind the beach.",
+  "sources": [
+   "https://sedarweb.org/documents/sedar-57-rd-11-pilot-study-of-the-recreational-queen-conch-strombus-gigas-and-spiny-lobster-panulirus-argus-fishery-in-puerto-rico/#page=132",
+   "https://puerto-rico.worldplaces.me/view-place/34080112-at-playa-melones.html",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58755/41757"
+  ]
+ },
+ {
+  "id": "b57451b0-f28c-41a7-9e16-7de254c9d24a",
+  "slug": "mosquito-pier-rompeolas",
+  "before": {
+   "lat": 18.1577,
+   "lng": -65.4704,
+   "municipality": "Vieques"
+  },
+  "after": {
+   "lat": 18.132064,
+   "lng": -65.512022,
+   "municipality": "Vieques"
+  },
+  "reason": "NOAA identifies these NAD83 coordinates as the main terminal at the shore end of the Mosquito Pier causeway. SEDAR site 182 is farther out on the pier. This is a facility pin.",
+  "sources": [
+   "https://repository.library.noaa.gov/view/noaa/77615/noaa_77615_DS1.pdf#page=28",
+   "https://sedarweb.org/documents/sedar-57-rd-11-pilot-study-of-the-recreational-queen-conch-strombus-gigas-and-spiny-lobster-panulirus-argus-fishery-in-puerto-rico/#page=132"
+  ]
+ },
+ {
+  "id": "93e0e393-57dc-4f40-9e44-568370cb7d75",
+  "slug": "ojo-del-buey",
+  "before": {
+   "lat": 18.4638,
+   "lng": -66.273,
+   "municipality": "Dorado"
+  },
+  "after": {
+   "lat": 18.4753788,
+   "lng": -66.2573661,
+   "municipality": "Dorado"
+  },
+  "reason": "Aerial imagery shows the proposed Camino point at the back of El Ojo del Buey beach. The mapped feature center is in the pool. The old point was in a shopping district.",
+  "sources": [
+   "https://mapcarta.com/es/W599988079",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58689/41412"
+  ]
+ },
+ {
+  "id": "6f74a726-292b-4c8b-92c7-2dbb993b310b",
+  "slug": "parque-del-litoral-shore",
+  "before": {
+   "lat": 18.201,
+   "lng": -67.142,
+   "municipality": "Mayaguez"
+  },
+  "after": {
+   "lat": 18.198,
+   "lng": -67.15344,
+   "municipality": "Mayaguez"
+  },
+  "reason": "DRNA MAY 29 gives this exact Paseo del Litoral access, one of several entrances along the coastal park.",
+  "sources": [
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=94",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QFA9513_RGB.tif"
+  ]
+ },
+ {
+  "id": "3ad6231e-1213-471d-aae9-e0b44bc24bb0",
+  "slug": "pastillo-beach",
+  "before": {
+   "lat": 18.4736,
+   "lng": -66.9489,
+   "municipality": "Isabela"
+  },
+  "after": {
+   "lat": 18.491963,
+   "lng": -66.979623,
+   "municipality": "Isabela"
+  },
+  "reason": "The prior Pastillo access is within 45 m of DRNA Pastillo shoreline survey points. The cave trail also starts on this beach. TIGER confirms Isabela.",
+  "sources": [
+   "https://www.drna.pr.gov/wp-content/uploads/2022/12/PASTILLO_COASTAL_CONDITION_DRNA-Autosaved.pdf#page=15",
+   "https://www.callejeandopr.com/callejea/cueva-de-las-golondrinas-isabela",
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGA1345_RGB.tif"
+  ]
+ },
+ {
+  "id": "1ebbf02d-4ea2-499b-ab67-8444f2623f50",
+  "slug": "pico-de-piedra",
+  "before": {
+   "lat": 18.3826,
+   "lng": -67.1877,
+   "municipality": "Aguada"
+  },
+  "after": {
+   "lat": 18.3841564,
+   "lng": -67.2121654,
+   "municipality": "Aguada"
+  },
+  "reason": "The Pico de Piedra beach point matches inventory feature 267, 79 m from DRNA access AGD 14 and 90 m from the named RW-22 station. The old point was inland.",
+  "sources": [
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=36",
+   "https://www.waterqualitydata.us/data/Station/search?statecode=US%3A72&mimeType=csv&zip=no",
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58724/41064"
+  ]
+ },
+ {
+  "id": "0d60f498-6112-4acb-9051-bf6bb0f0c140",
+  "slug": "pinones-boardwalk-shore",
+  "before": {
+   "lat": 18.4476,
+   "lng": -65.907,
+   "municipality": "Loiza"
+  },
+  "after": {
+   "lat": 18.46041,
+   "lng": -65.99163,
+   "municipality": "Loiza"
+  },
+  "reason": "ZeePuertoRico publishes this Piñones Boardwalk location on PR-187. FEMA orthophotography places the coordinate on the path at the ocean edge of Punta Cangrejos. This marks boardwalk access.",
+  "sources": [
+   "https://www.zeepuertorico.com/place/pi%C3%B1ones-boardwalk",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_20QJF8443_RGB.tif",
+   "https://greatruns.com/san-juan-puerto-rico-isla-verde-tablado-de-pinones/",
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip"
+  ]
+ },
+ {
+  "id": "af89a00e-6fcd-4904-a77f-e7ebdc7135e9",
+  "slug": "pitahaya",
+  "before": {
+   "lat": 17.952164,
+   "lng": -67.132917,
+   "municipality": "Cabo Rojo"
+  },
+  "after": {
+   "lat": 17.95202,
+   "lng": -67.13405,
+   "municipality": "Cabo Rojo"
+  },
+  "reason": "DRNA CAB 71 gives the Playa La Pitahaya access on PR-302. The prior location description identifies the former point as mangrove vegetation 120 m east.",
+  "sources": [
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=127",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58890/41093"
+  ]
+ },
+ {
+  "id": "f33eb9b1-b40b-4e06-8e5e-734830e2bd8b",
+  "slug": "playa-azul",
+  "before": {
+   "lat": 18.3807836,
+   "lng": -65.7184957,
+   "municipality": "Luquillo"
+  },
+  "after": {
+   "lat": 18.381667,
+   "lng": -65.718517,
+   "municipality": "Luquillo"
+  },
+  "reason": "SEDAR site 101 locates Playa Azul on the sand in the FEMA orthophoto, 14.7 m from NOAA’s shoreline. Water Quality Portal station PR_BEACH_WQX-RW-32 lies 23 m away. The previous pin was on the tower grounds.",
+  "sources": [
+   "https://sedarweb.org/documents/sedar-57-rd-11-pilot-study-of-the-recreational-queen-conch-strombus-gigas-and-spiny-lobster-panulirus-argus-fishery-in-puerto-rico/#page=131",
+   "https://www.waterqualitydata.us/data/Station/search?statecode=US%3A72&mimeType=csv&zip=no",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_20QKF1234_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_20QKF1334_RGB.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_275000_260000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_275000_261000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_276000_260000.tif"
+  ]
+ },
+ {
+  "id": "5d689927-ac2f-488a-b4cd-b4993fd996eb",
+  "slug": "playa-ballena-guanica",
+  "before": {
+   "lat": 17.9566297,
+   "lng": -66.8562165,
+   "municipality": "Guanica"
+  },
+  "after": {
+   "lat": 17.946089,
+   "lng": -66.864819,
+   "municipality": "Guanica"
+  },
+  "reason": "CallejeandoPR separates the PR-333 parking location in Yauco from this Punta Ballena destination. The latter is a clearing beside the beach in Carenero, Guánica, confirmed in aerial imagery and TIGER. Discover Puerto Rico confirms a hike is involved.",
+  "sources": [
+   "https://www.callejeandopr.com/callejea/reserva-natural-punta-ballena",
+   "https://www.discoverpuertorico.com/profile/playa-ballena/8928",
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58892/41191"
+  ]
+ },
+ {
+  "id": "37248dac-ab6a-48bf-bcea-458ead631b52",
+  "slug": "playa-brava-culebra",
+  "before": {
+   "lat": 18.3310321,
+   "lng": -65.2870068,
+   "municipality": "Culebra"
+  },
+  "after": {
+   "lat": 18.33063,
+   "lng": -65.28665,
+   "municipality": "Culebra"
+  },
+  "reason": "SEDAR site 163 identifies Playa Brava on Culebra. The new position has positive USGS terrain and is 10.3 m from NOAA’s shoreline. The prior audit places the former point in the surf.",
+  "sources": [
+   "https://sedarweb.org/documents/sedar-57-rd-11-pilot-study-of-the-recreational-queen-conch-strombus-gigas-and-spiny-lobster-panulirus-argus-fishery-in-puerto-rico/#page=132",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_PR_Text.zip",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_3_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_320000_255000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_3_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_321000_255000.tif"
+  ]
+ },
+ {
+  "id": "90c68cbe-928f-4887-b8d1-b3e67ee1f468",
+  "slug": "playa-caracoles",
+  "before": {
+   "lat": 18.493078,
+   "lng": -66.625218,
+   "municipality": "Caguas"
+  },
+  "after": {
+   "lat": 18.493078,
+   "lng": -66.625218,
+   "municipality": "Arecibo"
+  },
+  "reason": "Census TIGER 2025 places this point in Islote, Arecibo. Beach inventory feature 141 matches the pin.",
+  "sources": [
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_counties_72.txt",
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7"
+  ]
+ },
+ {
+  "id": "02e12f0f-8b43-4c10-a533-f6f65b4d6cbe",
+  "slug": "playa-dona-lala-beach",
+  "before": {
+   "lat": 18.336753,
+   "lng": -67.252759,
+   "municipality": "Rincon"
+  },
+  "after": {
+   "lat": 18.3363,
+   "lng": -67.25328,
+   "municipality": "Rincon"
+  },
+  "reason": "DRNA RIN 25 identifies the Playa Doña Lala access on the beach lane visible in the FEMA orthophoto, 45.5 m from NOAA’s shoreline. The previous point is on a building by PR-115.",
+  "sources": [
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=54",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QFA8428_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QFA8528_RGB.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_4_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_112000_256000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_4_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_113000_255000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_4_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_113000_256000.tif"
+  ]
+ },
+ {
+  "id": "27d36ac0-4907-4a60-a9e7-0948930b2cfb",
+  "slug": "playa-el-convento",
+  "before": {
+   "lat": 18.362174,
+   "lng": -65.648773,
+   "municipality": "Fajardo"
+  },
+  "after": {
+   "lat": 18.3663,
+   "lng": -65.6537,
+   "municipality": "Fajardo"
+  },
+  "reason": "The geotag of a photograph explicitly titled El Convento Beach lies on the surf line in aerial imagery, about 145 m south of the mapped beach center. The old GNIS point is inland. This marks the natural shore only.",
+  "sources": [
+   "https://commons.wikimedia.org/wiki/File:El_Convento_Beach.JPG",
+   "https://mapcarta.com/21479300",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58731/41632",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_PR_Text.zip"
+  ]
+ },
+ {
+  "id": "8b46d2f6-aee8-49b2-a60c-53fbcff7144a",
+  "slug": "playa-espinar",
+  "before": {
+   "lat": 18.409017,
+   "lng": -67.170195,
+   "municipality": "Aguadilla"
+  },
+  "after": {
+   "lat": 18.409017,
+   "lng": -67.170195,
+   "municipality": "Aguada"
+  },
+  "reason": "Census TIGER 2025 places this point in Espinar, Aguada. DRNA AGD 02–04 identify Playa Espinar. Beach inventory feature 189 is within 20 m. Keep the shoreline point separate from the access.",
+  "sources": [
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_counties_72.txt",
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=30",
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58715/41080"
+  ]
+ },
+ {
+  "id": "9635f6f4-c82c-452e-b7ac-a188e5f95704",
+  "slug": "playa-guardarraya",
+  "before": {
+   "lat": 17.9744,
+   "lng": -65.9883,
+   "municipality": "Patillas"
+  },
+  "after": {
+   "lat": 17.9727666,
+   "lng": -65.945905,
+   "municipality": "Patillas"
+  },
+  "reason": "ZeePuertoRico locates the PR-3 Guardarraya beach at 17.97305, -65.94558, 47 m from this proposed shore pin. SEDAR site 116 identifies the original sector as Balneario de Patillas.",
+  "sources": [
+   "https://www.zeepuertorico.com/lugar/playa-guardarraya",
+   "https://sedarweb.org/documents/sedar-57-rd-11-pilot-study-of-the-recreational-queen-conch-strombus-gigas-and-spiny-lobster-panulirus-argus-fishery-in-puerto-rico/#page=131"
+  ]
+ },
+ {
+  "id": "3ad71050-91bc-40ca-977a-cbb71cf5bbb6",
+  "slug": "playa-inches-patillas",
+  "before": {
+   "lat": 17.9948,
+   "lng": -66.0022,
+   "municipality": "Patillas"
+  },
+  "after": {
+   "lat": 17.972367,
+   "lng": -65.961433,
+   "municipality": "Patillas"
+  },
+  "reason": "SEDAR site 114 identifies Playa Inches at these coordinates.",
+  "sources": [
+   "https://sedarweb.org/documents/sedar-57-rd-11-pilot-study-of-the-recreational-queen-conch-strombus-gigas-and-spiny-lobster-panulirus-argus-fishery-in-puerto-rico/#page=131"
+  ]
+ },
+ {
+  "id": "1324b25e-0d1b-4831-8bba-060c1ffcd18a",
+  "slug": "playa-india",
+  "before": {
+   "lat": 18.4634085,
+   "lng": -67.1634694,
+   "municipality": "Aguadilla"
+  },
+  "after": {
+   "lat": 18.4632,
+   "lng": -67.16796,
+   "municipality": "Aguadilla"
+  },
+  "reason": "Mapcarta identifies Playa India (El Natural) at this surf line, confirmed by aerial imagery. DRNA AGL 11 describes the separate trailhead roughly 103 m inland.",
+  "sources": [
+   "https://mapcarta.com/N4858352680",
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=17",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58694/41080"
+  ]
+ },
+ {
+  "id": "80ec2818-c4c1-4814-ae23-9afc8eda98a4",
+  "slug": "playa-jauca",
+  "before": {
+   "lat": 17.9615,
+   "lng": -66.4165,
+   "municipality": "Santa Isabel"
+  },
+  "after": {
+   "lat": 17.9682999,
+   "lng": -66.3629468,
+   "municipality": "Santa Isabel"
+  },
+  "reason": "GNIS feature 1611695 places Playa de Jauca at these coordinates. FEMA imagery places this pin at the road by the bay shore.",
+  "sources": [
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_PR_Text.zip",
+   "https://geo.mytopo.com/feature/puerto-rico/santa-isabel/beach/1611695/playa-de-jauca/",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGV7988_RGB.tif"
+  ]
+ },
+ {
+  "id": "312bb36e-27e0-4c84-b4b4-27f2f951f38c",
+  "slug": "playa-las-golondrinas",
+  "before": {
+   "lat": 18.477952,
+   "lng": -66.509275,
+   "municipality": "Isabela"
+  },
+  "after": {
+   "lat": 18.5140094,
+   "lng": -67.0567874,
+   "municipality": "Isabela"
+  },
+  "reason": "The named Isabela beach is listed at 18.5141, -67.0566, about 22 m from the proposed pin. The existing point is in Manatí and duplicates Boquillas.",
+  "sources": [
+   "https://www.beachesontheair.com/beaches/playa-las-golondrinas",
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGA0548_RGB.tif"
+  ]
+ },
+ {
+  "id": "69cc5165-416b-4257-99ac-17a503826307",
+  "slug": "playa-las-marias",
+  "before": {
+   "lat": 18.4790055,
+   "lng": -66.5164272,
+   "municipality": "Barceloneta"
+  },
+  "after": {
+   "lat": 18.4790055,
+   "lng": -66.5164272,
+   "municipality": "Manati"
+  },
+  "reason": "Census TIGER 2025 places this point in Tierras Nuevas Poniente, Manatí. Beach inventory feature 228 matches the pin.",
+  "sources": [
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_counties_72.txt",
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7"
+  ]
+ },
+ {
+  "id": "99e5bf97-c1c5-4fdf-ba4b-82064f3f8254",
+  "slug": "playa-lucia",
+  "before": {
+   "lat": 18.0592,
+   "lng": -65.802,
+   "municipality": "Yabucoa"
+  },
+  "after": {
+   "lat": 18.0442101,
+   "lng": -65.8345135,
+   "municipality": "Yabucoa"
+  },
+  "reason": "DRNA lists Balneario Lucía on PR-901 between Punta Quebrada Honda and Yabucoa harbor. The prior park pin is 179 m from the named Lucia Public Beach monitoring point and about 130 m from the mapped beach. The hotel frontage is farther south. FEMA imagery confirms the park near the beach parking area.",
+  "sources": [
+   "https://www.drna.pr.gov/wp-content/uploads/2025/10/Guia-de-Acceso-Publico-a-la-Costa-de-PR-Segmento-Costa-Este.pdf#page=21",
+   "https://waterqualitydata.epa.gov/provider/STORET/PR_COAST_WQX/PR_COAST_WQX-SBZ-037/",
+   "https://www.beachesontheair.com/beaches/playa-lucia",
+   "https://www.drna.pr.gov/wp-content/uploads/2019/02/InventarioPlayas2007.pdf#page=36",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_20QJE9997_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_20QKE0097_RGB.tif"
+  ]
+ },
+ {
+  "id": "e2500dce-317d-4a7e-a709-8ee78a99e4f4",
+  "slug": "playa-negra-black-sand-beach",
+  "before": {
+   "lat": 18.09,
+   "lng": -65.47,
+   "municipality": "Vieques"
+  },
+  "after": {
+   "lat": 18.09587,
+   "lng": -65.49119,
+   "municipality": "Vieques"
+  },
+  "reason": "SEDAR site 174 locates Playa Negra here. An independent beach guide places the shore at 18.095997, -65.491158, about 15 m away. Use the surveyed beach point.",
+  "sources": [
+   "https://sedarweb.org/documents/sedar-57-rd-11-pilot-study-of-the-recreational-queen-conch-strombus-gigas-and-spiny-lobster-panulirus-argus-fishery-in-puerto-rico/#page=132",
+   "https://viequesferrytickets.com/vieques-beaches/"
+  ]
+ },
+ {
+  "id": "b69dc8b9-769d-48d7-bb96-910902f1485a",
+  "slug": "playa-sardinera-fajardo",
+  "before": {
+   "lat": 18.3659,
+   "lng": -65.6526,
+   "municipality": "Fajardo"
+  },
+  "after": {
+   "lat": 18.3452108,
+   "lng": -65.6365426,
+   "municipality": "Fajardo"
+  },
+  "reason": "Aerial imagery shows the shore road about 20 m from the water between marinas in barrio Sardinera. SEDAR site 54, Asociación de Pescadores de Sardinera, is 12 m away. This is a waterfront location only.",
+  "sources": [
+   "https://sedarweb.org/documents/sedar-57-rd-11-pilot-study-of-the-recreational-queen-conch-strombus-gigas-and-spiny-lobster-panulirus-argus-fishery-in-puerto-rico/#page=130",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_PR_Text.zip",
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58739/41638",
+   "https://gis.myfwc.com/OilSpill/Sector_SanJuan/Maps_GRS/GRS_MAP_SSJ_PR_27.pdf#page=7"
+  ]
+ },
+ {
+  "id": "da866e32-ccea-4718-8501-dfcec0b34f21",
+  "slug": "playa-tamarindo",
+  "before": {
+   "lat": 17.953452,
+   "lng": -66.846965,
+   "municipality": "Guanica"
+  },
+  "after": {
+   "lat": 17.953452,
+   "lng": -66.846965,
+   "municipality": "Guayanilla"
+  },
+  "reason": "Census TIGER 2025 places this point in Boca, Guayanilla. Beach inventory feature 297 matches Playa Tamarindo (Atolladora). The forest name does not determine the municipio.",
+  "sources": [
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_counties_72.txt",
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7"
+  ]
+ },
+ {
+  "id": "eb2250fb-e35a-4a1f-a418-3a3462c7bbed",
+  "slug": "puerto-de-las-vacas-shore",
+  "before": {
+   "lat": 18.465,
+   "lng": -66.5638,
+   "municipality": "Barceloneta"
+  },
+  "after": {
+   "lat": 18.487598,
+   "lng": -66.5517382,
+   "municipality": "Barceloneta"
+  },
+  "reason": "Puerto Las Vacas Beach inventory feature 323 gives this point in Palmas Altas, Barceloneta. Descubra Puerto Rico confirms the beach name and town. The old point was in pasture.",
+  "sources": [
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7",
+   "https://www.descubrapuertorico.com/turismo/playa-puerto-de-las-vacas-barceloneta-puerto-rico/",
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58684/41305"
+  ]
+ },
+ {
+  "id": "e7e66c37-694b-4664-91aa-99c6609a118c",
+  "slug": "punta-arenas-green-beach",
+  "before": {
+   "lat": 18.1545,
+   "lng": -65.5099,
+   "municipality": "Vieques"
+  },
+  "after": {
+   "lat": 18.1185684,
+   "lng": -65.5767525,
+   "municipality": "Vieques"
+  },
+  "reason": "The prior shore pin lies between two public Green Beach references, within 120 m of each. GNIS 1612955 places the named Punta Arenas headland 72 m away. The conflicting original pin is off Mosquito Pier.",
+  "sources": [
+   "https://mapcarta.com/W1179852476",
+   "https://www.zeepuertorico.com/lugar/playa-punta-arenas",
+   "https://edits.nationalmap.gov/apps/gaz-domestic/public/search/names/1612955"
+  ]
+ },
+ {
+  "id": "4894d73a-34ff-425a-8ef1-b9bba84ab695",
+  "slug": "punta-del-viento-patillas",
+  "before": {
+   "lat": 17.980889,
+   "lng": -65.989853,
+   "municipality": "Patillas"
+  },
+  "after": {
+   "lat": 17.9680229,
+   "lng": -65.976552,
+   "municipality": "Patillas"
+  },
+  "reason": "GNIS feature 1611874 locates Punta Viento at these coordinates on the cape. This is a geographic feature, with no public access established here.",
+  "sources": [
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_PR_Text.zip",
+   "https://geo.mytopo.com/feature/puerto-rico/patillas/cape/1611874/punta-viento/"
+  ]
+ },
+ {
+  "id": "db550596-b5e5-4499-8876-86bff7b8639a",
+  "slug": "rincon",
+  "before": {
+   "lat": 18.338959,
+   "lng": -67.249779,
+   "municipality": "Rincon"
+  },
+  "after": {
+   "lat": 18.34155,
+   "lng": -67.25574,
+   "municipality": "Rincon"
+  },
+  "reason": "The listing explicitly describes the public balneario between Doña Lala and the marina. DRNA RIN 23 identifies that exact entrance. Review the generic title.",
+  "sources": [
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=53",
+   "https://waterqualitydata.epa.gov/provider/STORET/PR_BEACH_WQX/PR_BEACH_WQX-RW-5/",
+   "https://www.puertoricobeachfinder.com/beach/rincon"
+  ]
+ },
+ {
+  "id": "e158174a-82dc-4125-b46f-8dbebef26b13",
+  "slug": "sandy-beach-east",
+  "before": {
+   "lat": 18.3725,
+   "lng": -67.254,
+   "municipality": "Rincon"
+  },
+  "after": {
+   "lat": 18.3708602,
+   "lng": -67.2568626,
+   "municipality": "Rincon"
+  },
+  "reason": "DRNA RIN 05 marks the easternmost named Sandy Beach access about 72 m south of the suggested beach point. RIN 06 and 07 are west, toward the existing main Sandy Beach pin. The original point is offshore at Don Antonio.",
+  "sources": [
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=45",
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=46",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QFA8432_RGB.tif"
+  ]
+ },
+ {
+  "id": "3ab95e23-e827-4226-b903-cf529794dded",
+  "slug": "sardinera-hatillo",
+  "before": {
+   "lat": 18.4926,
+   "lng": -66.8276,
+   "municipality": "Hatillo"
+  },
+  "after": {
+   "lat": 18.4919313,
+   "lng": -66.7934203,
+   "municipality": "Hatillo"
+  },
+  "reason": "The point matches Playa Sardinera de Hatillo inventory feature 291 and El Trotamundos. SEDAR site 78 is about 65 m away.",
+  "sources": [
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7",
+   "https://eltrotamundospr.com/atraccion/playas-playa-sardinera",
+   "https://sedarweb.org/documents/sedar-57-rd-11-pilot-study-of-the-recreational-queen-conch-strombus-gigas-and-spiny-lobster-panulirus-argus-fishery-in-puerto-rico/#page=130",
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/58683/41217"
+  ]
+ },
+ {
+  "id": "e5a05711-f15c-476d-853f-73f906255678",
+  "slug": "spanish-wall-beach",
+  "before": {
+   "lat": 18.3697189,
+   "lng": -67.261046,
+   "municipality": "Rincon"
+  },
+  "after": {
+   "lat": 18.36652,
+   "lng": -67.2688,
+   "municipality": "Rincon"
+  },
+  "reason": "The Spanish Wall Beach polygon is centered here. The existing location instead matches DRNA Pools Beach access RIN 09.",
+  "sources": [
+   "https://mapcarta.com/W77227008",
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=47",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QFA8231_RGB.tif"
+  ]
+ }
+]

@@ -16,7 +16,7 @@ if (!$heroSrcset) {
 $heroSizes = '100vw';
 ?>
 <!-- Hero Image -->
-<div class="relative h-[50vh] max-h-[450px] overflow-hidden">
+<div class="classic-beach-hero relative h-[50vh] max-h-[450px] overflow-hidden">
     <?php if ($beach['cover_image']): ?>
     <img src="<?= h(getBeachImageUrl($beach, 'large')) ?>"
          data-fallback-src="/images/beaches/placeholder-beach.webp"
@@ -35,7 +35,7 @@ $heroSizes = '100vw';
     <div class="absolute inset-0 hero-gradient-beach"></div>
 
     <!-- Title overlay - positioned at bottom -->
-    <div class="absolute bottom-0 left-0 right-0 p-4 md:p-6 lg:p-8">
+    <div class="hero-caption absolute bottom-0 left-0 right-0 p-4 md:p-6 lg:p-8">
         <div class="max-w-7xl mx-auto">
             <!-- Breadcrumbs -->
             <nav class="text-white/70 text-xs sm:text-sm mb-2" aria-label="Breadcrumb">
@@ -55,6 +55,7 @@ $heroSizes = '100vw';
                     <?= h($beach['municipality']) ?>, Puerto Rico
                 </span>
             </h1>
+            <?= $apexEntry ?? '' ?>
         </div>
     </div>
 </div>

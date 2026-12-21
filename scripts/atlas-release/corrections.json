@@ -1,0 +1,424 @@
+[
+ {
+  "slug": "balneario-punta-guilarte",
+  "id": "fe7a23de-2642-402f-99c3-7485b1b16ef7",
+  "before": {
+   "lat": 17.9637985,
+   "lng": -66.0378481,
+   "municipality": "Arroyo"
+  },
+  "after": {
+   "lat": 17.96278,
+   "lng": -66.03877,
+   "municipality": "Arroyo"
+  },
+  "reason": "The published Playa Chiriopolis point is on the beach margin, 8 m from NOAA’s shoreline. Local reporting identifies Chiriópolis as Punta Guilarte, on the bay mapped by EPA PR545607.",
+  "sources": [
+   "https://puerto-rico.worldplaces.me/es/beaches-in-arroyo/44758163-playa-chiriopolis-arroyo.html",
+   "https://www.primerahora.com/noticias/gobierno-politica/notas/residentes-de-arroyo-lamentan-tener-un-pueblo-en-ruinas/",
+   "https://islarica.com/places/balneario-punta-guilarte",
+   "https://www.conoceapuertorico.com/punta-guilarte/",
+   "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/epa_beaches_program/FeatureServer/1/query?objectIds=5764&outFields=*&outSR=4326&f=geojson",
+   "https://waterqualitydata.epa.gov/provider/STORET/PR_BEACH_WQX/PR_BEACH_WQX-RW-7/",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QHV1388_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QHV1488_RGB.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_241000_214000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_242000_214000.tif",
+   "https://www.fisheries.noaa.gov/inport/item/72657",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_812300e_1988500n_orthomosaic.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_812300e_1989500n_orthomosaic.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_813300e_1988500n_orthomosaic.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_813300e_1989500n_orthomosaic.tif"
+  ]
+ },
+ {
+  "slug": "playa-lucia",
+  "id": "99e5bf97-c1c5-4fdf-ba4b-82064f3f8254",
+  "before": {
+   "lat": 18.0592,
+   "lng": -65.802,
+   "municipality": "Yabucoa"
+  },
+  "after": {
+   "lat": 18.044254,
+   "lng": -65.83327,
+   "municipality": "Yabucoa"
+  },
+  "reason": "The published Playa Lucía coordinates lie on the sand, 11 m from NOAA’s shoreline and 135 m north of station SBZ-037. The former point marked the park paths inland.",
+  "sources": [
+   "https://www.beachesontheair.com/beaches/playa-lucia",
+   "https://waterqualitydata.epa.gov/provider/STORET/PR_COAST_WQX/PR_COAST_WQX-SBZ-037/",
+   "https://www.drna.pr.gov/wp-content/uploads/2019/02/Acceso_Playas_1991.pdf#page=63",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_20QJE9997_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_20QKE0097_RGB.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_262000_223000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_263000_223000.tif"
+  ]
+ },
+ {
+  "slug": "playa-dienero",
+  "id": "a6868f15-a715-499e-9940-5bcdea3e77cc",
+  "before": {
+   "lat": 18.286901,
+   "lng": -65.284324,
+   "municipality": "Culebra"
+  },
+  "after": {
+   "lat": 18.28688,
+   "lng": -65.283757,
+   "municipality": "Culebra"
+  },
+  "reason": "The scene center was read from the FEMA aerial on the only crescent directly east of the inland GNIS 1613373 point. NOAA’s shoreline is about 5 m away. USGS records the name Playa Dinero.",
+  "sources": [
+   "https://edits.nationalmap.gov/apps/gaz-domestic/public/summary/1613373",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/USTopo/PDF/PR/PR_Culebra_20130920_TM_geo.pdf#page=1",
+   "https://mapcarta.com/21473906",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_20QKF5823_RGB.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_3_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_321000_250000.tif"
+  ]
+ },
+ {
+  "slug": "playa-icacos",
+  "id": "f0d50c5e-8c44-466f-8a7f-192d9cc7afcb",
+  "before": {
+   "lat": 18.063021,
+   "lng": -65.799605,
+   "municipality": "Yabucoa"
+  },
+  "after": {
+   "lat": 18.062861,
+   "lng": -65.800512,
+   "municipality": "Yabucoa"
+  },
+  "reason": "GNIS 1991879 and inventory 204 mark the water in this cove. The scene center was read from the FEMA aerial on the visible strand, 9 m from NOAA’s shoreline. Secret Beach is farther north.",
+  "sources": [
+   "https://edits.nationalmap.gov/apps/gaz-domestic/public/summary/1991879",
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7",
+   "https://www.puertoricodaytrips.com/guayanes-dry-forest",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/USTopo/PDF/PR/PR_Punta_Guayanes_20130920_TM_geo.pdf#page=1",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_20QKE0399_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_20QKE0499_RGB.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_266000_225000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_267000_225000.tif"
+  ]
+ },
+ {
+  "slug": "las-positas-del-lido",
+  "id": "7bbb76a2-99fb-4ef4-ac0a-ed18fc538b35",
+  "before": {
+   "lat": 18.489733,
+   "lng": -66.409918,
+   "municipality": "Vega Baja"
+  },
+  "after": {
+   "lat": 18.489787,
+   "lng": -66.409918,
+   "municipality": "Vega Baja"
+  },
+  "reason": "The aerial places the beach strip 6 m north of inventory 101 at the same longitude. This interpreted scene center is on the sand, about 5 m landward of NOAA’s shoreline.",
+  "sources": [
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7",
+   "https://eltrotamundospr.com/atraccion/playas-las-positas-del-lido",
+   "https://rightbeaches.com/beach/las-positas-del-lido-puerto-rico/",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGA7346_RGB.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_201000_272000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_202000_272000.tif"
+  ]
+ },
+ {
+  "slug": "playa-del-pueblo",
+  "id": "e9b3d681-9e66-4e7c-acc6-6e1847b8faaa",
+  "before": {
+   "lat": 18.454414,
+   "lng": -66.056895,
+   "municipality": "San Juan"
+  },
+  "after": {
+   "lat": 18.454757,
+   "lng": -66.056894,
+   "municipality": "San Juan"
+  },
+  "reason": "The Calle Gertrudis listing and EPA PR663816 identify the Ocean Park strand. The aerial scene center is 38 m north of the tree-line marker on open sand, about 30 m from NOAA’s shoreline.",
+  "sources": [
+   "https://www.waze.com/live-map/directions/pr/san-juan/san-juan/playa-del-pueblo?to=place.ChIJa98f1spvA4wRT0_2My2YCT4",
+   "https://www.primerahora.com/noticias/puerto-rico/notas/vandalizan-nido-de-tinglar-en-ocean-park/",
+   "https://documento.uagm.edu/cupey/biblioteca/biblioteca_tesisamb_concepcionhidalgoj2010.pdf#page=83",
+   "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/epa_beaches_program/FeatureServer/1/query?objectIds=7506&outFields=*&outSR=4326&f=geojson",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QHA1042_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QHA1043_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QHA1142_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QHA1143_RGB.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_239000_268000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_239000_269000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_240000_268000.tif",
+   "https://www.fisheries.noaa.gov/inport/item/72657",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_810300e_2043500n_orthomosaic.tif"
+  ]
+ },
+ {
+  "slug": "playa-rio-mar",
+  "id": "ecd4ff52-be5b-43df-af8f-c196ce78f4fa",
+  "before": {
+   "lat": 18.3885,
+   "lng": -65.7558,
+   "municipality": "Rio Grande"
+  },
+  "after": {
+   "lat": 18.38951,
+   "lng": -65.755304,
+   "municipality": "Rio Grande"
+  },
+  "reason": "The Río Grande territorial plan identifies Carmelita as Río Mar. The aerial scene center is on the resort’s beach, 11 m from NOAA’s shoreline. The former pin was on a resort building.",
+  "sources": [
+   "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planificaci%C3%B3n%20F%C3%ADsica/Planes%20Territoriales1/Rio%20Grande/Rio-Grande-PT-Memorial.pdf#page=58",
+   "https://www.drna.pr.gov/deslindes-zmt/deslindes-zmt-aprobados/wyndham-rio-mar-beach-resort-spa-rio-grande/",
+   "https://www.wyndhamriomar.com/experiences/beach",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_20QKF0835_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_20QKF0935_RGB.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_271000_261000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_272000_261000.tif"
+  ]
+ },
+ {
+  "slug": "playa-pozuelo-guayama",
+  "id": "5a503f00-dfa5-404f-8345-1b5d5754b1cb",
+  "before": {
+   "lat": 17.936275,
+   "lng": -66.195954,
+   "municipality": "Guayama"
+  },
+  "after": {
+   "lat": 17.937321,
+   "lng": -66.194084,
+   "municipality": "Guayama"
+  },
+  "reason": "The Playa Pozuelo directories place the picnic grounds at WRP4+X9F. The aerial scene center lies on the sand 13 m south of that marker, about 8 m from NOAA’s shoreline. Inventory 320 marks a different property.",
+  "sources": [
+   "https://www.waze.com/live-map/directions/pr/guayama/guayama/playa-pozuelo-pozuelo-beach?to=place.ChIJEboK87q1HIwRs2OABzknJFs",
+   "https://islarica.com/places/playa-pozuelo",
+   "https://rightbeaches.com/beach/playa-pozuelo-pozuelo-beach-guayama/",
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGV9785_RGB_1.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGV9785_RGB_2.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGV9685_RGB_1.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGV9685_RGB_2.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_224000_211000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_225000_211000.tif",
+   "https://www.fisheries.noaa.gov/inport/item/72657",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_796300e_1985500n_orthomosaic.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_796300e_1986500n_orthomosaic.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_797300e_1985500n_orthomosaic.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_797300e_1986500n_orthomosaic.tif"
+  ]
+ },
+ {
+  "slug": "punta-bandera-luquillo-pr",
+  "id": "150eece0-9076-4be8-8bfa-53d1050211bc",
+  "before": {
+   "lat": 18.388273,
+   "lng": -65.721197,
+   "municipality": "Luquillo"
+  },
+  "after": {
+   "lat": 18.388179,
+   "lng": -65.72027,
+   "municipality": "Luquillo"
+  },
+  "reason": "The Punta Bandera reef survey and GNIS 1611822 bracket the east-facing shore. The scene center was read on sand in the aerial between the residential marker and the offshore survey, 17 m from NOAA’s shoreline.",
+  "sources": [
+   "https://edits.nationalmap.gov/apps/gaz-domestic/public/summary/1611822",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC10748467/",
+   "https://www.puertoricodaytrips.com/luquillo-beaches",
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_20QKF1235_RGB.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_274000_261000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_275000_261000.tif",
+   "https://www.fisheries.noaa.gov/inport/item/72657",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_845300e_2036500n_orthomosaic.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_845300e_2037500n_orthomosaic.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_846300e_2036500n_orthomosaic.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_846300e_2037500n_orthomosaic.tif"
+  ]
+ },
+ {
+  "slug": "dorado-reef-beach-playa-publica",
+  "id": "61c37c73-7e9b-4c4b-8c28-cf201a82387d",
+  "before": {
+   "lat": 18.474288,
+   "lng": -66.311717,
+   "municipality": "Dorado"
+  },
+  "after": {
+   "lat": 18.474942,
+   "lng": -66.311834,
+   "municipality": "Dorado"
+  },
+  "reason": "Inventory 57 and the directory identify Dorado Reef in this bay. The scene center was read from the aerial on the open sand between the offshore reference and the inland housing point, 13 m from NOAA’s shoreline.",
+  "sources": [
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7",
+   "https://rightbeaches.com/beach/dorado-reef-beach-playa-publica-dorado/",
+   "https://www.asktheislands.com/dorado/dorado-reef-beach-playa-publica",
+   "https://www.tripadvisor.com/Attraction_Review-g147322-d21324633-Reviews-Dorado_Reef_Beach-Dorado_Puerto_Rico.html",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGA8344_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGA8345_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGA8444_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGA8445_RGB.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_212000_270000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_212000_271000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_213000_270000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_213000_271000.tif"
+  ]
+ },
+ {
+  "slug": "playa-de-sardinas",
+  "id": "6fff6925-a18d-4a88-9acf-17df9797e61d",
+  "before": {
+   "lat": 18.302179,
+   "lng": -65.303769,
+   "municipality": "Culebra"
+  },
+  "after": {
+   "lat": 18.301862,
+   "lng": -65.302791,
+   "municipality": "Culebra"
+  },
+  "reason": "NOAA and Todo Culebra both locate Playa de Sardinas at the ferry landing. The scene center was read on the beach in the aerial, 7 m from the island map point and 3 m from the NOAA shoreline.",
+  "sources": [
+   "https://edits.nationalmap.gov/apps/gaz-domestic/public/summary/1613166",
+   "https://www.todoculebra.com/places/playa-de-sardinas.html",
+   "https://www.nauticalcharts.noaa.gov/publications/coast-pilot/files/cp5/CPB5_C13_WEB.pdf#page=17",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_20QKF5624_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_20QKF5625_RGB.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_3_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_318000_252000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_3_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_319000_251000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_3_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_319000_252000.tif"
+  ]
+ },
+ {
+  "slug": "boquillas-beach",
+  "id": "4aae0360-54b7-4f95-a410-45b2ae2e5e18",
+  "before": {
+   "lat": 18.477952,
+   "lng": -66.509275,
+   "municipality": "Manati"
+  },
+  "after": {
+   "lat": 18.477016,
+   "lng": -66.510324,
+   "municipality": "Manati"
+  },
+  "reason": "The beach guide distinguishes Boquillas and its stream-fed pool from the neighboring cave. Inventory 41 marks the pool. The aerial scene center is on the sand 28 m southwest of that point.",
+  "sources": [
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7",
+   "https://westindiestravel.com/es/boquillas-beach/",
+   "https://westindiestravel.com/es/las-golondrinas-hiking/",
+   "https://documento.uagm.edu/cupey/biblioteca/biblioteca_tesisamb_rosadopaganj2008.pdf#page=92",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGA6244_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGA6245_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGA6344_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGA6345_RGB.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_4_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_191000_270000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_4_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_191000_271000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_4_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_192000_270000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_4_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_192000_271000.tif"
+  ]
+ },
+ {
+  "slug": "pitahaya",
+  "id": "af89a00e-6fcd-4904-a77f-e7ebdc7135e9",
+  "before": {
+   "lat": 17.952164,
+   "lng": -67.132917,
+   "municipality": "Cabo Rojo"
+  },
+  "after": {
+   "lat": 17.9524971,
+   "lng": -67.1365744,
+   "municipality": "Cabo Rojo"
+  },
+  "reason": "Playa Pitahaya inventory point 269 is 14 m from SEDAR site 31 and 19 m from the NOAA shoreline. This western frontage is distinct from the CAB 71 approach.",
+  "sources": [
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7",
+   "https://sedarweb.org/documents/sedar-57-rd-11-pilot-study-of-the-recreational-queen-conch-strombus-gigas-and-spiny-lobster-panulirus-argus-fishery-in-puerto-rico/#page=130",
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=127",
+   "https://ciudadcaborojo.com/turismo/playas/playa-pitahaya/",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip"
+  ]
+ },
+ {
+  "slug": "playa-perdida",
+  "id": "d149b618-1874-45c7-942b-52ce5f71ae81",
+  "before": {
+   "lat": 17.973564,
+   "lng": -66.678387,
+   "municipality": "Ponce"
+  },
+  "after": {
+   "lat": 17.9727861,
+   "lng": -66.67826,
+   "municipality": "Ponce"
+  },
+  "reason": "Inventory feature 266 and the published code X8FC+4M match the same dry spot beside the beach, 36 m from the NOAA shoreline. The original point was 96 m inland.",
+  "sources": [
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7",
+   "https://www.asktheislands.com/ponce/playa-perdida",
+   "https://www.saj.usace.army.mil/Missions/Regulatory/Public-Notices/Article/3046122/saj-2004-07469sp-dcm/",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip"
+  ]
+ },
+ {
+  "slug": "balneario-tres-hermanos",
+  "id": "a7146fad-dc91-4519-b5cb-34660ad18579",
+  "before": {
+   "lat": 18.290266,
+   "lng": -67.191718,
+   "municipality": "Rincon"
+  },
+  "after": {
+   "lat": 18.28555,
+   "lng": -67.19212,
+   "municipality": "Anasco"
+  },
+  "reason": "DRNA’s Tres Hermanos shoreline survey identifies marker A in Añasco, 9 m from the NOAA shoreline. The original parking-area point was 318 m inland.",
+  "sources": [
+   "https://www.drna.pr.gov/wp-content/uploads/2022/12/BALNEARIO_TRES_-HERMANOS_ANASCO_CONDITION_DRNA.pdf#page=15",
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=75",
+   "https://edits.nationalmap.gov/apps/gaz-domestic/public/search/names/1990597",
+   "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_72_cousub.zip",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip"
+  ]
+ },
+ {
+  "slug": "el-mani-beach",
+  "id": "666bb351-07cf-400d-930e-530b2898bb3a",
+  "before": {
+   "lat": 18.2255,
+   "lng": -67.16,
+   "municipality": "Mayaguez"
+  },
+  "after": {
+   "lat": 18.23437,
+   "lng": -67.17315,
+   "municipality": "Mayaguez"
+  },
+  "reason": "Page 15 of DRNA’s Playa Sabaneta El Maní survey gives this beach marker, 22 m from the NOAA shoreline. Page 1 gives the study area’s inland center.",
+  "sources": [
+   "https://www.drna.pr.gov/wp-content/uploads/2022/12/PLAYA_SABANETA_EL_MANI_CONDITION_DRNA.pdf#page=15",
+   "https://www.drna.pr.gov/wp-content/uploads/2026/06/GuiaAccesoCostasPuertoRico_SegmentoOeste_web.pdf#page=86",
+   "https://edits.nationalmap.gov/apps/gaz-domestic/public/search/names/1991892",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip"
+  ]
+ }
+]

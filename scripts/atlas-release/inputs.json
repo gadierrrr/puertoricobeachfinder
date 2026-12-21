@@ -1,0 +1,53 @@
+{
+  "BASE": {
+    "run": 50889051650,
+    "workflow": "beach-atlas",
+    "sha": "a7873a8f50d4c71a9e3664de44800161af03917d",
+    "files": {
+      "public-beach-catalog": "sha256:bec9c6c420d370c7c17c24afcc85d583db8b311e1bb0926c175bc2d98b417763",
+      "beach-atlas-a7873a8f50d4c71a9e3664de44800161af03917d": "sha256:37c1fcaf5841610e22a7dc41b2c450998770ad6341aec7736b46fc2f55278fca"
+    }
+  },
+  "PILOT": {
+    "run": 50888308078,
+    "workflow": "atlas-pilot",
+    "sha": "1c0bcbcd7d958e8d013bb4347274d20f4d8e40e9",
+    "files": {
+      "apex-pilot-1c0bcbcd7d958e8d013bb4347274d20f4d8e40e9": "sha256:3ebdf865e418b303c2e1152b892f55ed6f1a919b0df8068e409d133f65303a9c"
+    }
+  },
+  "ALIGNED": {
+    "run": 50894170289,
+    "workflow": "apex-align",
+    "sha": "cbc2ba9246a350ac7f571fcddfdd7e4b8487a38b",
+    "files": {
+      "aligned-6": "sha256:67e3ca9f8fb5f3ba361ddb0ca62fc4422946fb482a26b074f35c806207bdf8ac",
+      "aligned-14": "sha256:e8f1676ba1f378e786dc25433a5b3fb84cfbaec3782b8bcacab3b2fa7baca727",
+      "aligned-10": "sha256:21c49fc3fb932408e576dda6b2d0cfcb7d6c40fe9f4e2b6afe4d71f814072f98",
+      "aligned-5": "sha256:e9235336188741751f172e38446e685dbc56bf33a08f16a1e01b012a4ecf1c61",
+      "aligned-4": "sha256:be460a08ff3b05d6feeaf4e60012a44a6abf178c0b1e68b858dd8278c76dd5fb",
+      "aligned-9": "sha256:8ab5999506424d60b3de4ab855525fee27cfd40f27dbbe954a19a84252d098ed",
+      "aligned-15": "sha256:c5e81e31e43ace54ae6f67b52b1dd940f300e95bb66ccf26e71b5470627909df",
+      "aligned-0": "sha256:74926460d99efbe257d252614e17e2d2e43457189b1b1104ffcdd04e4f947b85",
+      "aligned-3": "sha256:010d2b478d0260c41e828e890d84ce77eac2d6cca065241ad97f43c75c2f14e3",
+      "aligned-8": "sha256:50cf535a00e28a1468c47de76f9482017e40ab2dbd7b9635e3dad8f71dd4d438",
+      "aligned-1": "sha256:cfabadd4a09d8693830e7488b7e102997147a004946a9d83900d89bc9db8db39",
+      "aligned-2": "sha256:0ac9d481a035b82ed9971b7c819c1521e30bd4f75ed9f73c3eb192dd10b5d435",
+      "aligned-7": "sha256:a0e43097c855b4c56a64e9cf7c582f114a8bd858a5c4d406742fbd9aff9c6901",
+      "aligned-12": "sha256:64e2fc1da21bc6905219e56f6b2cc3f7cce6c9a5001ca2bbf5c0023edb2275d7",
+      "aligned-13": "sha256:8111481cf9c485b023dd43fdcbaa81c008d806c16f7b88c31d15bc42866ebe55",
+      "aligned-11": "sha256:64cb571903d099c5ac46ccf75f922be1c1122d9a513f1306b3ce40dc67e08d4b"
+    }
+  },
+  "CORRECTED": {
+    "run": 50895751276,
+    "workflow": "apex-reframe",
+    "sha": "9d8297df091bda48761ca49c305161f442d564b1",
+    "files": {
+      "relocated-3": "sha256:57778a0a29ce4ac606679695488d90917011625e566d71f29b169109e3f963fb",
+      "relocated-0": "sha256:7007b7a760602464a157c74ef78dd3c3e4fa3a0370fff6606ee8217b49ee7585",
+      "relocated-1": "sha256:18e35cc5d10e12c21181b131ba41956285e6ad133eaf04a1aad610a84994b472",
+      "relocated-2": "sha256:2c22e2576bdc4422b938e97f0081a49cd5c848f9a3e1ab874caa47e434dd0ff9"
+    }
+  }
+}

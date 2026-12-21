@@ -421,6 +421,10 @@ if ($bodyVariant === 'collection-light') {
             crossorigin="anonymous"
             <?= cspNonceAttr() ?>></script>
 
+    <?php if (!empty($apexEntry) && env('BEACH_3D_ROLLOUT', 'pilot') === 'pilot'): ?>
+    <link rel="stylesheet" href="/assets/css/partials/_apex.css?v=1">
+    <script defer src="/assets/js/apex-explorer.js?v=1" <?= cspNonceAttr() ?>></script>
+    <?php endif; ?>
     <?php if (isset($extraHead)) echo $extraHead; ?>
 </head>
 <body class="<?= h($bodyClasses) ?><?= (!empty($redesignLayout)) ? ' redesign' : '' ?>"<?= $rdBodyStyle !== '' ? ' style="' . h($rdBodyStyle) . '"' : '' ?>>

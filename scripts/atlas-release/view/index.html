@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Puerto Rico Beach Finder · 3D</title>
+<meta name="theme-color" content="#10383e"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css">
+<style>
+#closeViewer{padding:0 15px 0 11px;min-height:44px}
+#guide{display:inline-flex;align-items:center;gap:5px;padding:0 12px;min-height:36px;pointer-events:auto;font-size:13px;font-weight:600;text-decoration:none;border-radius:40px;background:#09232acc;border:1px solid #fff4}
+#guide svg{width:15px;height:15px}
+#guide:hover,#closeViewer:hover{background:#153e41}
+@media(max-width:690px){
+ #closeViewer{width:44px;padding:0}#closeViewer span{display:none}
+ #guide{font-size:12px;padding:0 9px}
+ #tourStart:not([hidden])+#guide:not([hidden])+#status{display:none}
+}
+</style>
+<script>
+const atlasRows=/*CATALOG*/[];
+const atlasBySlug=new Map(atlasRows.map(row=>[row.slug,row]));
+function requestedBeach(){
+ const slugs=new URLSearchParams(location.search).getAll('beach');
+ if(!slugs.length)return atlasBySlug.get('mar-chiquita')||atlasRows[0];
+ return slugs.length===1&&slugs[0]?atlasBySlug.get(slugs[0]):undefined;
+}
+const firstBeach=requestedBeach();
+const scenePath=b=>'./scenes/'+encodeURIComponent(b.slug)+'/';
+function requestScene(b){
+ return fetch(scenePath(b)+encodeURIComponent(b.packet),{priority:'high'}).then(r=>{
+  if(!r.ok)throw Error('Scene '+r.status);return r.arrayBuffer();
+ });
+}
+const startURL=b=>scenePath(b)+(b.poster?'start-'+(innerWidth<innerHeight?'tall':'wide')+'.webp':'thumb.webp');
+const poster=new Image();poster.alt='';poster.fetchPriority='high';poster.id='poster';
+let firstPacket;
+if(firstBeach){
+ poster.src=startURL(firstBeach);
+ firstPacket=requestScene(firstBeach);
+ firstPacket.catch(()=>{});
+}else poster.hidden=true;
+const afterPaint=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+</script>
+<link rel="modulepreload" href="./engine.js"><link rel="modulepreload" href="./vendor/three.module.min.js">
+<link rel="modulepreload" href="./vendor/three.core.min.js">
+<link rel="modulepreload" href="./guides.js"><link rel="modulepreload" href="./ocean.js"><link rel="modulepreload" href="./detail.js"><link rel="modulepreload" href="./sea.js">
+<script type="module" src="./app.js"></script></head>
+<body>
+<main id="stage">
+<div id="frame"><script>document.currentScript.parentNode.prepend(poster);
+let firstPreview=0,measuringPreview=!!firstBeach;
+if(firstBeach)poster.decode().then(afterPaint).then(()=>{
+ if(measuringPreview)firstPreview=performance.mark('atlas-first-visual').startTime;
+}).catch(()=>{});</script></div><div class="veil"></div>
+<header>
+<a id="brand" href="https://www.puertoricobeachfinder.com/"><img src="./mark.svg" width="44" height="44" alt=""><span>Puerto Rico<br>Beach Finder</span></a>
+<button id="closeViewer" class="glass" hidden><span></span></button>
+<button id="browse" class="paper"><span id="directory">Explore beaches</span><kbd>/</kbd></button>
+<div class="tools glass"><button id="lang"></button><button id="info"></button></div>
+</header>
+<div id="loading" role="status"></div>
+<div id="hud" hidden>
+<div class="title"><div class="eyebrow"><span id="place"></span><span id="format"></span></div>
+<h1></h1><div class="badges"><button id="tourStart"></button><a id="guide" hidden></a><button id="status"></button></div></div>
+<section class="glass" id="tour" hidden><div><strong></strong><p></p></div><button id="step"></button><button id="exit"></button></section>
+<div id="adjust" class="glass"></div>
+<footer><nav class="paper" id="views"></nav><div class="glass" id="lights"></div></footer>
+</div>
+</main>
+<dialog id="list" aria-labelledby="directory-title"><div class="row"><h2 id="directory-title"></h2><button class="close"></button></div>
+<div class="field"><input autocomplete="off" spellcheck="false" id="search" type="search" autofocus></div>
+<div id="filters" aria-live="polite"></div><div id="results"></div></dialog>
+<dialog id="about" aria-labelledby="about-title"><div class="row"><h2 id="about-title"></h2><button class="close"></button></div><article></article></dialog>
+<noscript>Enable JavaScript to explore the beaches of Puerto Rico.</noscript>
+</body></html>

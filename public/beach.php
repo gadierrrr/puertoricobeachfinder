@@ -246,6 +246,14 @@ $beachReferralBottom = referralRenderBeachAnchor(
 );
 
 $redesignLayout = useRedesign();
+// Decide once, before emitting the head. A control page pays no client cost.
+// The shared header loads the scoped stylesheet only for a valid pilot.
+$apexEntry = '';
+if (env('BEACH_3D_ENABLED', '0') === '1') {
+    ob_start();
+    include APP_ROOT . '/components/beach/apex-link.php';
+    $apexEntry = (string) ob_get_clean();
+}
 if ($redesignLayout) {
     // Redesign beach uses the SVG island locator + lazy satellite iframe —
     // no MapLibre map, so skip its CSS preload and JS bundle.

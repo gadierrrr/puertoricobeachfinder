@@ -1,0 +1,83 @@
+name: Apex aligned imagery
+on:
+  push:
+    branches: [codex/apex-beach-atlas]
+    paths:
+      - '.github/workflows/apex-align.yml'
+      - 'scripts/atlas-release/align.py'
+      - 'scripts/atlas-release/targets.json'
+      - 'scripts/beach-atlas/pipeline/images.py'
+  workflow_dispatch:
+    inputs:
+      survey_run:
+        description: Successful survey run
+        required: true
+        type: string
+      survey_sha:
+        description: Exact survey revision
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  SURVEY_RUN: ${{ inputs.survey_run || '50892603464' }}
+  SURVEY_SHA: ${{ inputs.survey_sha || '257d447c6a782f3a164519be6792d5b6310e0179' }}
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    if: github.ref == 'refs/heads/codex/apex-beach-atlas'
+    steps:
+      - name: Verify all sixteen input shards were built by our survey workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$SURVEY_RUN" =~ ^[0-9]+$ && "$SURVEY_SHA" =~ ^[a-f0-9]{40}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SURVEY_RUN" | jq -e '
+            .conclusion=="success" and .head_sha==env.SURVEY_SHA and .path==".github/workflows/apex-surveys.yml"
+            and .head_branch=="codex/apex-beach-atlas" and .head_repository.full_name==env.GITHUB_REPOSITORY'
+  align:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: apex-layers-${{ matrix.part }}
+          github-token: ${{ github.token }}
+          run-id: ${{ env.SURVEY_RUN }}
+          path: layers
+      - name: Reproject tiles without TIFF padding and refresh close-up imagery
+        run: |
+          python3 -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0 pillow==13.0.0 \
+            rasterio==1.5.2 pyproj==3.8.0 affine==3.0.1 tifffile==2026.12.12 imagecodecs==2026.11.11 \
+            laspy==2.7.0 lazrs==0.9.0
+          python3 scripts/atlas-release/align.py layers scripts/atlas-release/targets.json
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          target=json.loads(Path('scripts/atlas-release/targets.json').read_text())
+          Path('corrected').mkdir()
+          for folder in Path('layers').iterdir():
+              if folder.name in target:
+                  folder.rename(Path('corrected')/folder.name)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aligned-${{ matrix.part }}
+          path: corrected
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error

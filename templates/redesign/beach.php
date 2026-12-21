@@ -407,6 +407,7 @@ $subnav = array_values(array_filter([
 
   <div class="wrap hero-body" style="width:100%">
     <div class="h-tags">
+      <?= $apexEntry ?? '' ?>
       <?php foreach ($chipTags as $t): ?><span class="h-tag"><?= h(getTagLabel($t)) ?></span><?php endforeach; ?>
     </div>
     <h1 class="h-title"><?= h($nameMain) ?><?php if ($nameAlt !== ''): ?> <span class="h-title-alt"><?= h($nameAlt) ?></span><?php endif; ?></h1>
