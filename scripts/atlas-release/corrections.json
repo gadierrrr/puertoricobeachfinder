@@ -211,7 +211,12 @@
    "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGV9685_RGB_1.tif",
    "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGV9685_RGB_2.tif",
    "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_224000_211000.tif",
-   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_225000_211000.tif"
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_225000_211000.tif",
+   "https://www.fisheries.noaa.gov/inport/item/72657",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_796300e_1985500n_orthomosaic.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_796300e_1986500n_orthomosaic.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_797300e_1985500n_orthomosaic.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_797300e_1986500n_orthomosaic.tif"
   ]
  },
  {
@@ -236,7 +241,12 @@
    "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
    "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_20QKF1235_RGB.tif",
    "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_274000_261000.tif",
-   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_275000_261000.tif"
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_6_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_275000_261000.tif",
+   "https://www.fisheries.noaa.gov/inport/item/72657",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_845300e_2036500n_orthomosaic.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_845300e_2037500n_orthomosaic.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_846300e_2036500n_orthomosaic.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_RGBN_2019_10138/2019_846300e_2037500n_orthomosaic.tif"
   ]
  },
  {
@@ -293,6 +303,36 @@
    "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_3_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_318000_252000.tif",
    "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_3_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_319000_251000.tif",
    "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_3_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_319000_252000.tif"
+  ]
+ },
+ {
+  "slug": "boquillas-beach",
+  "id": "4aae0360-54b7-4f95-a410-45b2ae2e5e18",
+  "before": {
+   "lat": 18.477952,
+   "lng": -66.509275,
+   "municipality": "Manati"
+  },
+  "after": {
+   "lat": 18.477016,
+   "lng": -66.510324,
+   "municipality": "Manati"
+  },
+  "reason": "The beach guide distinguishes Boquillas and its stream-fed pool from the neighboring cave. Inventory 41 marks the pool. The aerial scene center is on the sand 28 m southwest of that point.",
+  "sources": [
+   "https://www.arcgis.com/home/item.html?id=10b9112996fa4e048e93c9d803ce0bc7",
+   "https://westindiestravel.com/es/boquillas-beach/",
+   "https://westindiestravel.com/es/las-golondrinas-hiking/",
+   "https://documento.uagm.edu/cupey/biblioteca/biblioteca_tesisamb_rosadopaganj2008.pdf#page=92",
+   "https://nsde.ngs.noaa.gov/downloads/N15W070.zip",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGA6244_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGA6245_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGA6344_RGB.tif",
+   "https://coastalimagery.blob.core.windows.net/digitalcoast/PuertoRico_2018_8633/2018_FEMA_PuertoRico_19QGA6345_RGB.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_4_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_191000_270000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_4_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_191000_271000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_4_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_192000_270000.tif",
+   "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/PR_PuertoRicoUSVI_D24/PR_PuertoRicoUSVI_4_D24/TIFF/USGS_OPR_PR_PuertoRicoUSVI_D24_192000_271000.tif"
   ]
  },
  {
