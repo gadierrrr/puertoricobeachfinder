@@ -15,6 +15,7 @@ import tempfile
 from pathlib import Path
 
 import release
+import review_gate
 import runtime
 
 
@@ -89,6 +90,7 @@ def inspect(catalog, dist):
     for path in (catalog, release.ROOT / 'review.json', release.BATCH):
         read(path)  # Reject symlinks and ambiguous objects before release.prepare.
     rows = release.prepare(catalog)
+    blocked, _ = review_gate.review(rows, read(review_gate.PATH))
     slugs = {b['slug'] for b in rows}
     if (len(slugs) != len(rows) or any(not re.fullmatch('[a-z0-9-]+', s) for s in slugs)
             or {p.name for p in (dist / 'scenes').iterdir()} != slugs):
@@ -105,7 +107,7 @@ def inspect(catalog, dist):
         if record != json.loads(raw, object_pairs_hook=unique_fields):
             raise ValueError(f'Changed scene during verification: {slug}')
         cards.append(release.index(record))
-        if slug in IDENTITY_HOLDS or row['status'] not in ELIGIBLE or record['mode'] != '3d':
+        if slug in blocked or slug in IDENTITY_HOLDS or row['status'] not in ELIGIBLE or record['mode'] != '3d':
             continue
         if (any(not (folder / n).stat().st_size for n in record['hashes'])
                 or record['bytes'] != sum((folder / n).stat().st_size for n in ('ground.png', 'aerial.webp'))):

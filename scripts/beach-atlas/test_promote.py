@@ -23,6 +23,9 @@ class Promotion(unittest.TestCase):
         self.approvals = root / 'approvals.json'
         self.out = root / 'out'
         self.enterContext(patch.object(release, 'ROOT', source))
+        self.enterContext(patch.object(promote.review_gate, 'PATH', root / 'decisions.json'))
+        release.write(root / 'decisions.json', [])
+        self.enterContext(patch.object(promote.review_gate, 'review', promote.review_gate.check))
         self.enterContext(patch.object(release, 'BATCH', root / 'batch.json'))
         self.enterContext(patch.object(promote, 'SEA_SHA256', promote.digest(b'sea')))
         self.enterContext(patch.object(runtime, 'THREE_FILES', {'three.js': ('', promote.digest(b'three'))}))

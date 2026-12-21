@@ -8,17 +8,17 @@ The public directory contains 421 published listings. The map also contains eigh
 
 | Review code | Listings | Interpretation |
 | --- | ---: | --- |
-| checked | 165 | A named source corroborates the location or beach sector. Some references are inventories and mapping compilations. |
-| changed | 46 | The preview uses a proposed coordinate correction. |
+| checked | 173 | A named source corroborates the location or beach sector. Some references are inventories and mapping compilations. |
+| changed | 47 | The preview uses a proposed coordinate correction. |
 | town | 13 | The municipality changes. The pin stays in place. |
-| prior | 46 | A prior review supports the point. Fresh confirmation is incomplete. |
-| review | 151 | Includes conflicting names, likely aliases, locations offshore and ambiguous approaches. |
+| prior | 27 | A prior review supports the point. Fresh confirmation is incomplete. |
+| review | 161 | Includes conflicting names, likely aliases, locations offshore and ambiguous approaches. |
 
-The 59 database changes and references are in [the proposed batch](../config/beach-pins/2026-12.json). The source-locked [review table](../scripts/beach-atlas/review.json) maps slug to the original public UUID, latitude, longitude, municipality, review code and distance in metres from the proposed or retained pin to NOAA CUSP shoreline. Proximity does not establish identity. A park entrance, viewpoint or dock can be a valid site and a poor swimming or driving destination. No access, water depth or swimming safety is certified.
+The 60 database changes and references are in [the proposed batch](../config/beach-pins/2026-12.json). The source-locked [review table](../scripts/beach-atlas/review.json) maps slug to the original public UUID, latitude, longitude, municipality, review code and distance in metres from the proposed or retained pin to NOAA CUSP shoreline. Proximity does not establish identity. A park entrance, viewpoint or dock can be a valid site and a poor swimming or driving destination. No access, water depth or swimming safety is certified.
 
-The public release exporter excludes prior-only and unresolved records. It separately holds La Endija de Blanca, which has a valid town fix but overlaps María’s Beach. It permits a reviewer to select up to 223 candidates, all initially off. No listings are removed, merged or renamed.
+The [second pass](../scripts/beach-review/decisions.json) covers 198 initially withheld records and 17 related records. Among the first 198, it corroborates 19 existing positions and moves Dogman’s to the surf location. It proposes 25 aliases, separates 36 other features and leaves 117 sites unresolved. Four location decisions also have open description or access checks. Dogman’s is one of these. Keep it out of driving directions.
 
-The December 21 cloud QA build produced 393 interactive scenes and 28 aerial-only views, all 28 on hold. Median terrain-plus-photo size was 768,019 bytes, excluding shared viewer files. Visual sign-off and latency tests remain separate. The runtime requests approximately 2.24 MB before HTTP compression for a first visit to Mar Chiquita.
+The exporter excludes unresolved entries, duplicate candidates, other feature types, ambiguous names and records awaiting page corrections. Its 222 candidates all start disabled. The review artifact includes aliases.json as a proposed search index. Keep the original records and URLs. An alias has no power to approve its primary. The ten enhanced scenes are built by a separate [pilot workflow](../.github/workflows/atlas-pilot.yml).
 
 ## Reproduce in cloud CI
 

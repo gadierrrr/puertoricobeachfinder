@@ -4,6 +4,7 @@ on:
     branches: [codex/apex-beach-atlas]
     paths:
       - 'scripts/beach-atlas/**'
+      - 'scripts/beach-review/**'
       - 'scripts/test-beach-3d.php'
       - 'scripts/test-beach-pins.php'
       - 'scripts/apply-beach-pins.php'
@@ -191,6 +192,7 @@ jobs:
           python3 -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0 pillow==13.0.0
           python3 release.py stage build/catalog.json dist
           python3 promote.py template build/catalog.json dist build/approvals.json
+          python3 review_gate.py build/catalog.json build/approvals.json build/aliases.json
           python3 - <<'PY'
           import json, os
           from pathlib import Path
@@ -209,7 +211,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: review-template
-          path: scripts/beach-atlas/build/approvals.json
+          path: |
+            scripts/beach-atlas/build/approvals.json
+            scripts/beach-atlas/build/aliases.json
           if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-artifact@v4
