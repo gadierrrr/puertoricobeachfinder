@@ -88,6 +88,7 @@ jobs:
         run: |
           php scripts/test-locale-routing.php
           php scripts/test-page-heroes.php
+          php scripts/test-beach-3d.php
 
       - name: Initialize base schema
         run: php scripts/init-db.php
