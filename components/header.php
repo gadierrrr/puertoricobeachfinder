@@ -421,7 +421,7 @@ if ($bodyVariant === 'collection-light') {
             crossorigin="anonymous"
             <?= cspNonceAttr() ?>></script>
 
-    <?php if (!empty($apexEntry) && env('BEACH_3D_ROLLOUT', 'pilot') === 'pilot'): ?>
+    <?php if (!empty($apexEntry)): ?>
     <link rel="stylesheet" href="/assets/css/partials/_apex.css?v=1">
     <script defer src="/assets/js/apex-explorer.js?v=1" <?= cspNonceAttr() ?>></script>
     <?php endif; ?>

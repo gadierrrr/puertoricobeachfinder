@@ -23,6 +23,7 @@ CLI = 'scripts/apply-apex-pins.php'
 LEGACY = 'scripts/apply-beach-pins.php'
 LINKS = 'scripts/atlas-release/test_links.php'
 GATE = 'components/beach/apex-link.php'
+BRIDGE = ['public/assets/js/apex-explorer.js', 'public/assets/css/partials/_apex.css']
 LAYOUTS = ['components/beach/hero.php', 'templates/redesign/beach.php']
 
 
@@ -58,7 +59,8 @@ def cli(root, *args, reject=False):
 
 
 def stage(root, package, release):
-    files = [BATCH, CLI, LEGACY, LINKS, GATE, *LAYOUTS, 'inc/env.php','inc/helpers.php','inc/constants.php',
+    files = [BATCH, CLI, LEGACY, LINKS, GATE, 'components/beach/apex-experience.php', *BRIDGE,
+             *LAYOUTS, 'inc/env.php','inc/helpers.php','inc/constants.php',
              'public/beach.php','scripts/test-beach-pins.php','scripts/test-beach-3d.php']
     if (REPO/EXTRA).is_file():
         files.append(EXTRA)
@@ -87,6 +89,35 @@ def inspect(db):
                       'FROM beaches ORDER BY slug').fetchall()
 
 
+def check_incomplete_install(root, release, slug):
+    """Break only the disposable checkout. A mixed release must not advertise a launch."""
+    site = root/'public/3d'/release
+    scene = site/'scenes'/slug
+    packet = scene/read(scene/'scene.json')['packet']
+    missing = [root/'config/3d'/(release+'.json'), site/'index.html', site/'app.js',
+               site/'vendor/three.core.min.js', site/'catalog.json', scene/'scene.json',
+               scene/'thumb.webp', packet, *(root/f for f in BRIDGE)]
+    for path in missing:
+        saved = path.read_bytes()
+        path.unlink()
+        cli(root, LINKS, release, slug)
+        path.write_bytes(saved)
+    # Most full scenes have only a thumbnail. The opening renders are
+    # mandatory for a scene marked with poster=true, including Mar Chiquita.
+    for name in ('start-wide.webp', 'start-tall.webp'):
+        path = site/'scenes/mar-chiquita'/name
+        saved = path.read_bytes()
+        path.unlink()
+        cli(root, LINKS, release, 'mar-chiquita')
+        path.write_bytes(saved)
+    for path, bad in [(packet, packet.read_bytes()[:-1]), (scene/'scene.json', b'{'),
+                      (site/'catalog.json', b'[]'), (site/'engine.js', b'')]:
+        saved = path.read_bytes()
+        path.write_bytes(bad)
+        cli(root, LINKS, release, slug)
+        path.write_bytes(saved)
+
+
 def exercise(root, db, catalog, release, manifest):
     rows = [r for r in read(catalog) if r['is_beach']]
     decisions = [r for region in ['east','west']
@@ -112,11 +143,14 @@ def exercise(root, db, catalog, release, manifest):
     surf = 'dogmans-beach'
     held = [surf] if surf in manifest else []
     eligible = set(manifest) - set(held)
+    # Reject every unresolved move, including a change to the town alone.
+    eligible_before = eligible - changes.keys()
     writable = len(batch) - len(held)
     expected = {}
     db.execute('CREATE TABLE beaches (id TEXT PRIMARY KEY, slug TEXT UNIQUE NOT NULL, '
                'lat REAL NOT NULL, lng REAL NOT NULL, municipality TEXT NOT NULL, '
-               'publish_status TEXT, location_type TEXT, approved INTEGER, updated_at TEXT)')
+               'publish_status TEXT, location_type TEXT, approved INTEGER, updated_at TEXT, '
+               'name TEXT NOT NULL, eligible_before INTEGER NOT NULL)')
     for r in rows:
         slug = r['slug']
         require(reviewed[slug]['id']==r['id'], 'directory identity '+slug)
@@ -126,8 +160,9 @@ def exercise(root, db, catalog, release, manifest):
             require(r['id']==change['id'] and old in (change['before'],change['after']), 'stale baseline '+slug)
             old = change['before']
         expected[slug] = changes[slug]['after'] if slug in changes and slug in manifest else old
-        db.execute("INSERT INTO beaches VALUES(?,?,?,?,?,'published','beach',?,NULL)",
-                   (r['id'],slug,old['lat'],old['lng'],old['municipality'],int(slug in eligible)))
+        db.execute("INSERT INTO beaches VALUES(?,?,?,?,?,'published','beach',?,NULL,?,?)",
+                   (r['id'],slug,old['lat'],old['lng'],old['municipality'],int(slug in eligible),
+                    r['name'],int(slug in eligible_before)))
     db.commit()
     before = inspect(db)
     require(set(manifest) <= set(expected), 'unknown slug in manifest')
@@ -140,6 +175,16 @@ def exercise(root, db, catalog, release, manifest):
     # destination and embedded guide link must stay at their original state.
     if held:
         expected[surf] = original[surf]['before']
+
+    def check_links(baseline=False):
+        wanted = eligible_before if baseline else eligible
+        flags = ['--baseline'] if baseline else []
+        result = json.loads(cli(root, LINKS, release, *flags))
+        require(result == dict(approved=len(wanted), excluded=len(rows)-len(wanted), switchable=len(manifest)),
+                'bilingual links or scene switching coverage')
+        return result
+
+    check_links(baseline=True)
 
     def run(*modes):
         out = json.loads(cli(root, CLI, release, *modes))
@@ -219,19 +264,14 @@ def exercise(root, db, catalog, release, manifest):
     require(db.execute('SELECT count(*) FROM beaches WHERE updated_at IS NOT NULL').fetchone()[0]
             ==writable, 'unexpected updates outside release')
     require(run('--apply')['changed']==0 and inspect(db)==after, 'repeat application')
-    gate = json.loads(cli(root,LINKS,release))
-    require(gate == dict(approved=len(eligible),excluded=len(rows)-len(eligible)), 'link coverage')
-    site = root/'public/3d'/release
-    for missing in [approved,site/'index.html',site/'scenes'/sample['slug']/'scene.json']:
-        saved = missing.read_bytes()
-        missing.unlink()
-        cli(root,LINKS,release,sample['slug'])
-        missing.write_bytes(saved)
+    gate = check_links()
+    check_incomplete_install(root, release, sample['slug'])
     edit(dict(sample['after'],lat=sample['after']['lat']+.01))
     refuse(release,'--rollback')
     edit(sample['after'])
     reverse = run('--rollback')
     require(inspect(db)==before and run('--rollback')['changed']==0 and inspect(db)==before, 'rollback')
+    check_links(baseline=True)
     for run_info, state in [(first,before),(reverse,after)]:
         backup = Path(run_info['backup'])
         require(run_info['changed']==writable and run_info['withheld']==held and backup.parent == root/'backups/beach-pins'
@@ -257,6 +297,7 @@ def exercise(root, db, catalog, release, manifest):
         db.execute('UPDATE beaches SET updated_at=NULL')
         db.commit()
     print(json.dumps(dict(release=release,reviewed=len(batch),withheld=held,writable=writable,catalog=len(rows),
+                          approved_before=len(eligible_before),
                           locales=['en','es'],layouts=['classic','redesign'],**gate)))
 
 

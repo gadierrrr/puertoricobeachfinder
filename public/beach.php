@@ -247,7 +247,7 @@ $beachReferralBottom = referralRenderBeachAnchor(
 
 $redesignLayout = useRedesign();
 // Decide once, before emitting the head. A control page pays no client cost.
-// The shared header loads the scoped stylesheet only for a valid pilot.
+// The shared header loads the scoped assets only for a verified 3D entry.
 $apexEntry = '';
 if (env('BEACH_3D_ENABLED', '0') === '1') {
     ob_start();

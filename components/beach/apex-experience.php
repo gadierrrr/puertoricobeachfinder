@@ -10,8 +10,8 @@ $closeText = $es ? 'Volver a la guía' : 'Back to guide';
     </svg>
     <?= $launchText ?>
 </a>
-<dialog id="apex-explorer" aria-label="<?= h($launchText . ' · ' . $beach['name']) ?>"
-        data-scenes="<?= h(implode(' ', $pilot)) ?>" hidden>
+<dialog id="apex-explorer" aria-label="<?= h($launchText . ' · ' . ($beach['name'] ?? $slug)) ?>"
+        data-scenes="<?= h(implode(' ', array_keys($slugs))) ?>" hidden>
     <button type="button" class="apex-return" autofocus>← <?= $closeText ?></button>
     <p role="status" data-failed="<?= $es ? 'No se pudo abrir la vista 3D. Puedes volver a la guía.' : 'The 3D view could not load. You can return to the guide.' ?>">
         <?= $es ? 'Abriendo la vista 3D…' : 'Opening the 3D view…' ?>
