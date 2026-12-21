@@ -109,6 +109,10 @@ def exercise(root, db, catalog, release, manifest):
     require(len(batch) >= 2 and len(batch) < len(changes), 'need changed and excluded vetted rows')
     require(len(batch) == len(set(manifest) & set(changes)), 'incomplete selection')
     require(all(r == changes.get(r['slug']) and r['slug'] in manifest for r in batch), 'wrong subset')
+    surf = 'dogmans-beach'
+    held = [surf] if surf in manifest else []
+    eligible = set(manifest) - set(held)
+    writable = len(batch) - len(held)
     expected = {}
     db.execute('CREATE TABLE beaches (id TEXT PRIMARY KEY, slug TEXT UNIQUE NOT NULL, '
                'lat REAL NOT NULL, lng REAL NOT NULL, municipality TEXT NOT NULL, '
@@ -123,7 +127,7 @@ def exercise(root, db, catalog, release, manifest):
             old = change['before']
         expected[slug] = changes[slug]['after'] if slug in changes and slug in manifest else old
         db.execute("INSERT INTO beaches VALUES(?,?,?,?,?,'published','beach',?,NULL)",
-                   (r['id'],slug,old['lat'],old['lng'],old['municipality'],int(slug in manifest)))
+                   (r['id'],slug,old['lat'],old['lng'],old['municipality'],int(slug in eligible)))
     db.commit()
     before = inspect(db)
     require(set(manifest) <= set(expected), 'unknown slug in manifest')
@@ -132,6 +136,10 @@ def exercise(root, db, catalog, release, manifest):
         require(pin == want, 'unapproved coordinates '+slug)
         require(pin == dict(lat=reviewed[slug]['lat'],lng=reviewed[slug]['lon']),
                 'moved since approval '+slug)
+    # The scene center remains in the authenticated manifest. The driving
+    # destination and embedded guide link must stay at their original state.
+    if held:
+        expected[surf] = original[surf]['before']
 
     def run(*modes):
         out = json.loads(cli(root, CLI, release, *modes))
@@ -145,10 +153,12 @@ def exercise(root, db, catalog, release, manifest):
         require(db.execute('SELECT * FROM beaches ORDER BY slug').fetchall()==original, 'write on failure')
         require(set(root.glob('backups/beach-pins/*.sqlite'))==backups, 'backup on failure')
 
-    require(json.loads(cli(root,LEGACY))['reviewed']==len(original), 'legacy command scope')
+    legacy = json.loads(cli(root,LEGACY))
+    require(legacy['reviewed']==len(original) and legacy['withheld']==[surf]
+            and legacy['pending_before_run']==len(original)-1, 'legacy command scope')
     for flags in [(),('--dry-run',)]:
         out = run(*flags)
-        require(out['mode']=='--dry-run' and out['pending_before_run']==len(batch)
+        require(out['mode']=='--dry-run' and out['pending_before_run']==writable and out['withheld']==held
                 and not out['changed'] and not out['backup'] and inspect(db)==before, 'read-only preview')
     refuse('../'+release, '--apply')
     refuse(release, '--apply', '--rollback')
@@ -180,7 +190,7 @@ def exercise(root, db, catalog, release, manifest):
         (root/EXTRA).unlink()
     else:
         (root/EXTRA).write_bytes(orig_extra)
-    sample = batch[-1]
+    sample = next(row for row in reversed(batch) if row['slug'] != surf)
     stale = deepcopy(manifest)
     stale[sample['slug']]['lng'] += .0000001
     approved.write_text(json.dumps(stale))
@@ -207,10 +217,10 @@ def exercise(root, db, catalog, release, manifest):
         require(row[2:5] == tuple(expected[row[1]][k] for k in ['lat','lng','municipality']),
                 'unexpected database coordinates '+row[1])
     require(db.execute('SELECT count(*) FROM beaches WHERE updated_at IS NOT NULL').fetchone()[0]
-            ==len(batch), 'unexpected updates outside release')
+            ==writable, 'unexpected updates outside release')
     require(run('--apply')['changed']==0 and inspect(db)==after, 'repeat application')
     gate = json.loads(cli(root,LINKS,release))
-    require(gate == dict(approved=len(manifest),excluded=len(rows)-len(manifest)), 'link coverage')
+    require(gate == dict(approved=len(eligible),excluded=len(rows)-len(eligible)), 'link coverage')
     site = root/'public/3d'/release
     for missing in [approved,site/'index.html',site/'scenes'/sample['slug']/'scene.json']:
         saved = missing.read_bytes()
@@ -224,12 +234,29 @@ def exercise(root, db, catalog, release, manifest):
     require(inspect(db)==before and run('--rollback')['changed']==0 and inspect(db)==before, 'rollback')
     for run_info, state in [(first,before),(reverse,after)]:
         backup = Path(run_info['backup'])
-        require(run_info['changed']==len(batch) and backup.parent == root/'backups/beach-pins'
+        require(run_info['changed']==writable and run_info['withheld']==held and backup.parent == root/'backups/beach-pins'
                 and not backup.stat().st_mode & 0o077, 'private backup')
         with closing(sqlite3.connect(backup.as_uri()+'?mode=ro',uri=True)) as snapshot:
             require(inspect(snapshot)==state, 'incorrect backup content')
     require(len(list(root.glob('backups/beach-pins/*.sqlite')))==2, 'unexpected backup count')
-    print(json.dumps(dict(release=release,reviewed=len(batch),catalog=len(rows),
+    # Simulate a pre-guard database and prove the original full rollback
+    # still restores every pin. Never expose the old surf destination again.
+    for command, size in [((LEGACY,),len(original)), ((CLI,release),len(batch))]:
+        if command[0]==CLI and not held:
+            continue
+        result = json.loads(cli(root,*command,'--apply'))
+        require(result['changed']==size-1 and result['withheld']==[surf], 'surf move not withheld')
+        require(db.execute('SELECT updated_at FROM beaches WHERE slug=?',(surf,)).fetchone()==(None,),
+                'surf record touched')
+        db.execute('UPDATE beaches SET lat=:lat,lng=:lng,municipality=:municipality WHERE slug=:slug',
+                   dict(original[surf]['after'],slug=surf))
+        db.commit()
+        cli(root,*command,'--apply', reject=True)
+        rollback = json.loads(cli(root,*command,'--rollback'))
+        require(rollback['changed']==size and inspect(db)==before, 'pre-guard rollback')
+        db.execute('UPDATE beaches SET updated_at=NULL')
+        db.commit()
+    print(json.dumps(dict(release=release,reviewed=len(batch),withheld=held,writable=writable,catalog=len(rows),
                           locales=['en','es'],layouts=['classic','redesign'],**gate)))
 
 

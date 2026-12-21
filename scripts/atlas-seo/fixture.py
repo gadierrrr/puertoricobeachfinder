@@ -69,7 +69,8 @@ def setup(tmp, args, rows):
     shutil.copy(ROOT / 'config/3d/seo-pilot.json', tmp / 'config/3d')
     shutil.copy(args.package / f'config/3d/{args.release}.json', tmp / 'config/3d')
     (tmp / 'public/3d').mkdir()
-    (tmp / 'public/3d' / args.release).symlink_to(args.package.resolve() / 'public/3d' / args.release)
+    # Negative tests below mutate only this disposable copy.
+    shutil.copytree(args.package.resolve() / 'public/3d' / args.release, tmp / 'public/3d' / args.release)
     assets = tmp / 'public/assets'
     shutil.copytree(ROOT / 'public/assets', assets, ignore=lambda path, files:
                     [f for f in files if (Path(path) / f).is_symlink() or f.endswith('.php')])
@@ -208,6 +209,30 @@ def compare(before, after, layout, lang, slug, pilot, release):
                 schemas=len(data['schema']), body_sha256=hashlib.sha256(' '.join(data['body']).encode()).hexdigest())
 
 
+def check_fail_closed(tmp, release, slug):
+    site = tmp / 'public/3d' / release
+    scene = site / 'scenes' / slug
+    packet = scene / json.loads((scene / 'scene.json').read_bytes())['packet']
+    def hidden(reason):
+        html = render(tmp, release, 'redesign', slug, ROUTES['es'] + slug, True)
+        if (any(key in html for key in ('data-apex-launch', 'apex-explorer.js', '/_apex.css', '/3d/'))
+                or COPY['es'] not in html):
+            raise ValueError(f'Hidden pilot or readable guide expected for {reason}')
+    for target in (site / 'app.js', site / 'vendor/three.core.min.js', packet,
+                   scene / 'start-tall.webp', scene / 'start-wide.webp'):
+        data = target.read_bytes()
+        target.unlink()
+        hidden(target.name)
+        target.write_bytes(data)
+    original = packet.read_bytes()
+    packet.write_bytes(original[:64])
+    hidden('truncated packet')
+    packet.write_bytes(original)
+    with sqlite3.connect(tmp / 'fixture.db') as db:
+        db.execute("UPDATE beaches SET location_type='park' WHERE slug=?", (slug,))
+    hidden('reclassified location')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ('package', 'catalog', 'out'):
@@ -243,6 +268,7 @@ def main():
                     target = root / path[1:]
                     target.mkdir(parents=True)
                     (target / 'index.html').write_text(on)
+        check_fail_closed(tmp, args.release, cohorts['pilot'][0])
     result = dict(release=args.release, synthetic=True, pairs=len(records), pages=records)
     (args.out / 'parity.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
     print(f"Passed {len(records)} PHP parity pairs across two layouts and two languages.")

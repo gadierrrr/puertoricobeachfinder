@@ -53,6 +53,7 @@ jobs:
           python3 -m unittest discover -s scripts/atlas-seo -p 'test_*.py'
           node --check public/assets/js/apex-explorer.js
           node --check scripts/atlas-seo/check_pages.mjs
+          node --check scripts/atlas-seo/check_landscape.mjs
           for f in components/{header,beach/{hero,apex-link,apex-experience}}.php templates/redesign/beach.php public/beach.php; do php -l "$f"; done
           php scripts/test-beach-3d.php
       - name: Check the public catalog, live sitemap and robots directives
@@ -89,6 +90,8 @@ jobs:
             --release "$RELEASE" --out build/seo
           cp build/seo/parity.json reports/
           python3 scripts/atlas-release/test_delivery.py --site "$SITE" | tee reports/delivery.json
+      - name: Check landscape and zoomed classic guide layout
+        run: node scripts/atlas-seo/check_landscape.mjs build/seo
       - name: Verify zero early scene requests, fallback links, history and the real WebGL modal
         run: node scripts/atlas-seo/check_pages.mjs build/seo reports/seo
       - name: Measure the ten scenes with the cloud software renderer

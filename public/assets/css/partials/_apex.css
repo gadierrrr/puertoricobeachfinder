@@ -21,6 +21,24 @@ a.apex-entry, #apex-explorer .apex-return {
   white-space: nowrap;
 }
 a.apex-entry { margin-top: 14px }
+/* Classic pilot guides reserve the actual nav height. Let the hero grow
+   around the title and link when text wraps or a phone rotates. */
+#main-nav.fixed { position: sticky; container: beach-header / inline-size }
+.classic-beach-hero {
+  display: grid;
+  align-items: end;
+  height: auto;
+  min-height: max(0px, min(50vh, 450px) - 4rem);
+  max-height: none;
+}
+.classic-beach-hero > :first-child { position: absolute; inset: 0 }
+.classic-beach-hero > .hero-caption { position: relative; overflow-wrap: anywhere }
+/* At large text sizes the full menu can overflow its desktop breakpoint. */
+@container beach-header (width < 38rem) {
+  #main-nav > :first-child > .md\:flex { display: none }
+  #main-nav > :first-child > .md\:hidden { display: flex }
+  #mobile-menu:not(.hidden) { display: block; max-height: 60dvh; overflow: auto }
+}
 .rd-beach .h-tags:has(.apex-entry) { align-items: center }
 .rd-beach .h-tags .apex-entry { margin: 0 4px 0 0 }
 a.apex-entry:hover, #apex-explorer .apex-return:hover { background: #dcfff1; color: #07382d }

@@ -16,34 +16,42 @@
     ['apex:ready', 'apex_ready'], ['apex:loaded', 'apex_full'],
     ['apex:fallback', 'apex_fallback'], ['apex:change', 'apex_change']
   ]);
-  let frame, timeout, active, started, openedBy;
+  let frame, timeout, active, language, started, openedBy;
 
   function metric(event, extra = {}) {
-    const props = {beach_slug: original, scene_slug: active, language: url.searchParams.get('lang'),
+    const props = {beach_slug: original, scene_slug: active, language,
       entry: openedBy, elapsed_ms: Math.round(performance.now() - started), ...extra};
     window.dispatchEvent(new CustomEvent('apex:metric', {detail: {event, ...props}}));
     try { window.bfTrack?.(event, props); } catch { /* Analytics must never block navigation. */ }
   }
 
-  function show(entry) {
-    if (box.open) return;
-    openedBy = entry;
-    active = original;
+  function waitForFrame(slug, lang) {
+    clearTimeout(timeout);
+    active = slug;
+    language = lang;
     started = performance.now();
     status.textContent = loading;
-    status.hidden = closeButton.hidden = box.hidden = false;
-    box.showModal();
-    frame = document.createElement('iframe');
-    frame.title = box.getAttribute('aria-label');
-    frame.src = url.href;
-    box.append(frame);
-    metric('apex_open');
+    status.hidden = closeButton.hidden = false;
+    closeButton.focus({preventScroll: true});
     timeout = setTimeout(() => {
       // Do not leave someone trapped behind a blank 404 or a blocked iframe.
       frame.hidden = true;
       status.textContent = status.dataset.failed;
       metric('apex_timeout');
     }, 20000);
+  }
+
+  function show(entry) {
+    if (box.open) return;
+    openedBy = entry;
+    box.hidden = false;
+    box.showModal();
+    frame = document.createElement('iframe');
+    frame.title = box.getAttribute('aria-label');
+    frame.src = url.href;
+    box.append(frame);
+    waitForFrame(original, url.searchParams.get('lang'));
+    metric('apex_open');
   }
 
   function hide() {
@@ -89,9 +97,21 @@
   window.addEventListener('hashchange', sync);
   window.addEventListener('message', e => {
     if (!frame || e.origin !== location.origin || e.source !== frame.contentWindow) return;
-    const {type, slug} = e.data || {};
+    const {type, slug, lang} = e.data || {};
     if (!scenes.has(slug)) return;
     if (type === 'apex:close') { exit(); return; }
+    // The iframe's own Back button disappears while changing language.
+    if (type === 'apex:reload') {
+      if (lang !== 'es' && lang !== 'en') return;
+      // Own navigation here so the exit is restored before even a fast 404.
+      // Rebuild from the trusted launch URL, never follow an arbitrary target.
+      const next = new URL(url.href);
+      next.searchParams.set('beach', slug);
+      next.searchParams.set('lang', lang);
+      waitForFrame(slug, lang);
+      frame.contentWindow.location.replace(next.href);
+      return;
+    }
     if (!events.has(type)) return;
     if (type === 'apex:change') {
       if (slug === active) return;
@@ -106,6 +126,8 @@
     }
     metric(events.get(type));
   });
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync, {once:true});
-  else sync();
+  // This deferred script runs before the footer's deferred analytics script.
+  // "interactive" still precedes bfTrack, so wait for all deferred scripts.
+  if (document.readyState === 'complete') sync();
+  else document.addEventListener('DOMContentLoaded', sync, {once:true});
 })();

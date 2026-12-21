@@ -12,6 +12,8 @@ SM = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
 LINK = '{http://www.w3.org/1999/xhtml}link'
 IMAGE = '{http://www.google.com/schemas/sitemap-image/1.1}'
 DETAIL = re.compile(r'/(beach|es/playa)/([a-z0-9-]+)$')
+PAGE_PATH = re.compile(r'(?:/[a-z0-9]+(?:-[a-z0-9]+)*)+')
+DIRECTORIES = {'/', '/guides/', '/es/guias/'}
 VIEWER = '/3d/pr-20261221-123456789abc/index.html'
 
 
@@ -24,13 +26,28 @@ def spanish(path):
     return path == '/es' or path.startswith('/es/')
 
 
-def route(url):
+def same_site_path(url):
     require(url.startswith(ORIGIN + '/') and '#' not in url and not re.search(r'\s', url),
             f'Expected a canonical public URL, got {url!r}')
     path = unquote(urlsplit(url).path)
     require(not re.search(r'(?i)(?:^|/)(?:3d|\.{1,2})(?:/|$)|//|\\', path),
             f'Invalid sitemap route or 3D viewer: {url}')
     return url[len(ORIGIN):]
+
+
+def route(url):
+    # Page and alternate URLs are clean routes. Images may have extensions
+    # and cache-busting queries, so they use only the shared URL checks.
+    path = same_site_path(url)
+    if path in DIRECTORIES:
+        return path
+    require(PAGE_PATH.fullmatch(path) and path + '/' not in DIRECTORIES,
+            f'Noncanonical page route: {url}')
+    require(not re.match(r'^/(?:es/)?(?:go|ad-out|local-out|auth|admin|api|inc|data|components)(?:/|$)', path),
+            f'Private or outbound route in sitemap: {url}')
+    if re.match(r'^/(?:es/)?(?:beach|playa)(?:/|$)', path):
+        require(DETAIL.fullmatch(path), f'Invalid beach route: {url}')
+    return path
 
 
 def baseline():
@@ -111,7 +128,7 @@ def check(sitemap, robots, catalog, viewer=VIEWER):
                     urlsplit(src).path not in ('', '/') and not re.search(r'\s', src),
                     f'Invalid image URL: {path}')
             if src.startswith(ORIGIN + '/'):
-                images.add(route(src))
+                images.add(same_site_path(src))
         match = DETAIL.fullmatch(path)
         if match:
             require(photos, f'Missing beach image: {path}')

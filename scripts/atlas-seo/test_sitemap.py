@@ -65,6 +65,30 @@ class SitemapTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Duplicate URL'):
             self.run_check()
 
+    def test_variants_cannot_bypass_catalog_or_page_checks(self):
+        for path in ('/go?c=123', '/go/tour', '/local-out', '/ad-out', '/auth/google',
+                     '/?municipality=Culebra', '/es?municipality=Vieques', '/abc.php',
+                     '/beach/mar-chiquita?ref=test', '/beach/foo_bar', '/beach/UPPER',
+                     '/es/playa/flamenco-beach/', '/beach/foo/extra', '/beach', '/es/beach/foo',
+                     '/beach/%66oo', '/guides', '/es/guias', '/quiz/'):
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, 'route'):
+                audit.route(audit.ORIGIN + path)
+        add_page(self.root, '/go/affiliate')
+        with self.assertRaisesRegex(ValueError, 'outbound route'):
+            self.run_check()
+
+    def test_queried_alternate_is_rejected_but_image_queries_are_valid(self):
+        page = self.pages['/beach/mar-chiquita']
+        photo = page.find(audit.IMAGE + 'image/' + audit.IMAGE + 'loc')
+        photo.text = audit.ORIGIN + '/images/Mar_Chiquita.webp?v=2'
+        self.assertIn('robots OK', self.run_check())
+        with self.assertRaisesRegex(ValueError, 'robots.txt blocks'):
+            self.run_check('User-agent: *\nDisallow: /images/Mar_Chiquita.webp?v=2$')
+        link = page.find(audit.LINK)
+        link.set('href', link.get('href') + '?ref=duplicate')
+        with self.assertRaisesRegex(ValueError, 'Noncanonical page route'):
+            self.run_check()
+
     def test_missing_spanish_image(self):
         page = self.pages['/es/playa/mar-chiquita']
         page.remove(page.find(audit.IMAGE + 'image'))

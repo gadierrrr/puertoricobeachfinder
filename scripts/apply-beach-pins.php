@@ -146,13 +146,28 @@ function runPinBatch(string $root, array $args, ?callable $select = null): array
         $scope = "id=:id AND slug=:slug AND publish_status='published'
                   AND (location_type='beach' OR location_type IS NULL)";
         $lookup = $db->prepare("SELECT lat, lng, municipality FROM beaches WHERE $scope");
+        $reviewed = count($rows);
+        $withheld = [];
         $pending = 0;
-        foreach ($rows as $row) {
+        foreach ($rows as $i => $row) {
             $lookup->bindValue(':id', $row['id'], SQLITE3_TEXT);
             $lookup->bindValue(':slug', $row['slug'], SQLITE3_TEXT);
             $result = $lookup->execute();
             $current = $result->fetchArray(SQLITE3_ASSOC);
             $result->finalize();
+            // The scene marks a surf break. Guides use the same DB coordinates
+            // for driving directions, so neither importer may write this move.
+            // Still validate the original record and allow older batch rollback.
+            if ($row['slug'] === 'dogmans-beach' || $row['id'] === '034e28ac-b62f-493c-beb4-dd6574ec4949') {
+                if ($current === $row['before']) {
+                    $withheld[] = $row['slug'];
+                    unset($rows[$i]);
+                    continue;
+                }
+                if ($current === $row['after'] && $mode !== '--rollback') {
+                    throw new RuntimeException("Surf-only pin already applied for {$row['slug']}. Review rollback first.");
+                }
+            }
             if ($current === $row[$from]) {
                 ++$pending;
             } elseif ($current !== $row[$to]) {
@@ -189,7 +204,7 @@ function runPinBatch(string $root, array $args, ?callable $select = null): array
             }
         }
         $db->exec('COMMIT');
-        return ['mode' => $mode, 'reviewed' => count($rows), 'pending_before_run' => $pending,
+        return ['mode' => $mode, 'reviewed' => $reviewed, 'withheld' => $withheld, 'pending_before_run' => $pending,
                 'changed' => $dry ? 0 : $pending, 'backup' => $backup];
     } catch (Throwable $e) {
         $db->exec('ROLLBACK');

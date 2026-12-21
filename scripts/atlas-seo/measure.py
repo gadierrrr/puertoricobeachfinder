@@ -6,6 +6,8 @@ Pass by-page.json from scripts/gsc-fetch.php, a Pages.csv export, or a folder
 containing either file. Supply the *first data day*, not the snapshot date.
 Use equivalent property, search type and filters. Optional totals.json beside
 a page slice must be a separate, dimension-free Search Analytics response.
+The primary report uses www when available in either window. For a domain
+property with both hosts, the bare domain receives a separate comparison.
 
 Example:
   python3 scripts/atlas-seo/measure.py --before ~/private/baseline --before-start 2026-09-01 \
@@ -24,6 +26,7 @@ from urllib.parse import urlsplit
 CONFIG = Path(__file__).resolve().parents[2]/'config/3d/seo-pilot.json'
 ROUTES = {'en':'/beach/', 'es':'/es/playa/'}
 DOMAIN = 'puertoricobeachfinder.com'
+CANONICAL_HOST = 'www.' + DOMAIN
 SLUG = r'[a-z0-9-]+'
 
 
@@ -44,7 +47,8 @@ def metric(row):
 
 def response(path,start):
     body = json.loads(path.read_bytes())
-    if not isinstance(body,dict) or 'error' in body or not body.get('rows'):
+    if (not isinstance(body,dict) or 'error' in body or not isinstance(body.get('rows'),list)
+            or not body['rows'] or any(not isinstance(row,dict) for row in body['rows'])):
         raise ValueError('Expected a successful, nonempty Search Analytics response')
     for field,d in [('startDate',start),('endDate',start+timedelta(days=27))]:
         if field in body and body[field] != d.isoformat():
@@ -69,6 +73,8 @@ def page_rows(path,start):
                 else:
                     url = r['Páginas principales']
                     fields = ['Clics','Impresiones','Posición']
+                if not url or any(not r.get(k) for k in fields):
+                    raise ValueError('Incomplete Pages CSV row')
                 clicks, impressions, position = [r[k].strip() for k in fields]
                 yield url,metric(dict(clicks=int(clicks),impressions=int(impressions),
                                       position=float(position.replace(',','.'))))
@@ -84,17 +90,18 @@ def read_window(source,start,label,total=None):
         if len(options)!=1:
             raise ValueError('Expected exactly one page slice in a window folder')
         source = options[0]
-    pages = {}
+    by_host = {}
     count = 0
     for url,data in page_rows(source,start):
         count += 1
         u = urlsplit(url)
-        if u.scheme!='https' or u.netloc not in (DOMAIN,'www.'+DOMAIN) or u.query or u.fragment:
+        if u.scheme!='https' or u.netloc not in (DOMAIN,CANONICAL_HOST) or u.query or u.fragment:
             continue
+        pages = by_host.setdefault(u.netloc,{})
         if u.path in pages:
-            raise ValueError('Duplicate page path. Export one canonical host only.')
+            raise ValueError('Duplicate page URL on the same host.')
         pages[u.path] = data
-    if not pages:
+    if not by_host:
         raise ValueError('No clean Puerto Rico Beach Finder URLs. Check the property and page dimension.')
     property_total = None
     if total is not None:
@@ -103,13 +110,15 @@ def read_window(source,start,label,total=None):
             raise ValueError('Property totals require a separate response without dimensions')
         property_total = summary([metric(records[0])])
     end = start+timedelta(days=27)
+    rows_by_host = {host:len(pages) for host,pages in sorted(by_host.items())}
     meta = dict(label=label,start=start.isoformat(),end=end.isoformat(),rows=count,
-                skipped_urls=count-len(pages),property_total=property_total)
+                rows_by_host=rows_by_host,skipped_urls=count-sum(rows_by_host.values()),
+                property_total=property_total)
     if count >= 1000:
         meta['coverage_warning'] = 'Page export may be truncated. The standard fetch stops at 1,000 rows.'
     if end > date.today()-timedelta(days=3):
         meta['freshness_warning'] = 'This window overlaps the usual three-day reporting lag.'
-    return pages,meta
+    return by_host,meta
 
 
 def summary(rows):
@@ -142,18 +151,18 @@ def analyze(config,before,after,protect=()):
         groups[key] = {url for slug in slugs for url in paths(slug)}
     if groups['pilot'] & groups['control']:
         raise ValueError('Pilot and control overlap')
-    leaders = set()
-    for entry in [*config.get('protected_leaders',[]),*protect]:
+    # Freeze leaders from the pre-launch window, never the rollout results.
+    eligible = [u for u in before if re.fullmatch(r'/(beach|es/playa)/'+SLUG,u)]
+    leaders = set(sorted(eligible,key=lambda u:(-before[u][0],u))[:10])
+    extra = [*config.get('protected_leaders',[]),*protect]
+    for entry in extra:
         if re.fullmatch(r'/[a-z0-9/-]*',entry):
             leaders.add(entry)
         else:
             leaders.update(paths(entry))
-    leader_source = 'explicit'
-    if not leaders:
-        # Freeze leaders from the pre-launch window, never the rollout results.
-        eligible = [u for u in before if re.fullmatch(r'/(beach|es/playa)/'+SLUG,u)]
-        leaders.update(sorted(eligible,key=lambda u:(-before[u][0],u))[:10])
-        leader_source = 'top 10 beach page paths by baseline clicks'
+    leader_source = 'top 10 beach page paths by baseline clicks'
+    if extra:
+        leader_source += ' plus explicitly protected paths'
     result = {}
     for locale,prefix in [('both',''),*ROUTES.items()]:
         report = {k:compare(before,after,{u for u in urls if u.startswith(prefix)})
@@ -170,10 +179,29 @@ def analyze(config,before,after,protect=()):
                 pages={k:{u:breakdown(u) for u in sorted(urls)} for k,urls in groups.items()})
 
 
+def analyze_hosts(config,before,after,protect=()):
+    # Pick one primary host across both windows. A host change must yield
+    # missing comparisons, even if the same path appears on the other host.
+    hosts = before.keys() | after.keys()
+    primary = CANONICAL_HOST if CANONICAL_HOST in hosts else DOMAIN
+    reports = {host:analyze(config,before.get(host,{}),after.get(host,{}),protect)
+               for host in sorted(hosts)}
+    result = dict(host=primary,**reports.pop(primary))
+    if reports:
+        result['additional_hosts'] = reports
+        result['host_warning'] = (
+            'Both www and the bare domain appear in these exports. Compare each host separately. '
+            'A path moving between hosts is missing from the original host in the other window.')
+    elif primary != CANONICAL_HOST:
+        result['host_warning'] = 'Only the bare domain appears. Verify coverage of the canonical www host.'
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--config',type=Path,default=CONFIG)
-    parser.add_argument('--protect',action='append',default=[],help='Additional slug or canonical path')
+    parser.add_argument('--protect',action='append',default=[],
+                        help='Add a slug or canonical path to the ten baseline beach leaders')
     for flag in ['before','after']:
         parser.add_argument('--'+flag,required=True,type=Path)
         parser.add_argument('--'+flag+'-start',required=True,type=date.fromisoformat)
@@ -187,7 +215,7 @@ def main():
     try:
         before,baseline = read_window(args.before,args.before_start,args.before_label,args.before_total)
         after,rollout = read_window(args.after,args.after_start,args.after_label,args.after_total)
-        result = analyze(json.loads(args.config.read_bytes()),before,after,args.protect)
+        result = analyze_hosts(json.loads(args.config.read_bytes()),before,after,args.protect)
     except (ValueError,KeyError,TypeError,OSError,csv.Error) as exc:
         parser.error(str(exc))
     print(json.dumps(dict(windows=[baseline,rollout],**result,notes=[

@@ -29,7 +29,20 @@ class PrivateExportTests(unittest.TestCase):
         self.assertEqual(both['pilot_minus_control_click_growth_points'],40)
         self.assertEqual(report['cohorts']['es']['pilot']['change']['clicks'],50)
         self.assertEqual(report['cohorts']['en']['pilot']['change']['ctr_points'],5)
-        self.assertEqual(len(report['protected_leaders']),3)
+        self.assertEqual(len(report['protected_leaders']),13)
+
+    def test_extra_leaders_preserve_and_deduplicate_baseline(self):
+        self.before['/beach/leader'] = (55,120,3)
+        self.after['/beach/rollout-winner'] = (70,100,1)
+        baseline = measure.analyze(self.config,self.before,self.after)['protected_leaders']
+        self.assertEqual(len(baseline),10)
+        self.config['protected_leaders'] = ['/beach/leader','/guides/']
+        report = measure.analyze(self.config,self.before,self.after,['/guides/','extra'])
+        self.assertEqual(set(report['protected_leaders']),
+                         set(baseline) | {'/guides/','/beach/extra','/es/playa/extra'})
+        self.assertIn('/beach/leader',report['protected_leaders'])
+        self.assertNotIn('/beach/rollout-winner',report['protected_leaders'])
+        self.assertIn('plus explicitly protected paths',report['leader_source'])
 
     def test_missing_leader_and_zero_baseline(self):
         self.before['/beach/leader'] = (55,120,3)
@@ -55,16 +68,60 @@ class PrivateExportTests(unittest.TestCase):
         totals = self.dir/'totals.json'
         totals.write_text(json.dumps({'rows':[dict(clicks=400,impressions=23000,position=10)]}))
         rows,meta = measure.read_window(self.dir,date(2025,3,1),'before')
-        self.assertEqual(rows['/beach/fixture'],(3,60,7.5))
+        self.assertEqual(rows[measure.CANONICAL_HOST]['/beach/fixture'],(3,60,7.5))
+        self.assertEqual(meta['rows_by_host'],{measure.CANONICAL_HOST:1})
         self.assertEqual(meta['property_total']['clicks'],400)
         self.assertEqual(meta['end'],'2025-03-28')
         with self.assertRaisesRegex(ValueError,'without dimensions'):
             measure.read_window(path,date(2025,3,1),'before',path)
         for bad in [{'error':'synthetic','rows':[]}, {'endDate':'2024-01-02','rows':[record]},
+                    {'rows':[None]}, {'rows':{'wrong':'shape'}},
                     {'rows':[dict(record,keys=['query','page'])]}]:
             path.write_text(json.dumps(bad))
             with self.assertRaises(ValueError):
                 measure.read_window(path,date(2025,3,1),'before')
+
+    def test_mixed_domain_exports_keep_the_same_path_separate(self):
+        path = self.dir/'by-page.json'
+        www,apex = measure.CANONICAL_HOST,measure.DOMAIN
+        rows = [dict(keys=['https://'+host+'/beach/pilot-1'],clicks=clicks,
+                     impressions=100,position=4) for host,clicks in [(www,10),(apex,35)]]
+        path.write_text(json.dumps({'rows':rows}))
+        before,meta = measure.read_window(path,date(2025,1,1),'before')
+        self.assertEqual(meta['rows_by_host'],{www:1,apex:1})
+        self.assertEqual(meta['skipped_urls'],0)
+        after = {www:{'/beach/pilot-1':(12,100,3)},apex:{'/beach/pilot-1':(28,100,5)}}
+        report = measure.analyze_hosts(self.config,before,after)
+        self.assertEqual(report['host'],www)
+        self.assertIn('host_warning',report)
+        self.assertEqual(report['cohorts']['en']['pilot']['change']['clicks'],2)
+        other = report['additional_hosts'][apex]
+        self.assertEqual(other['cohorts']['en']['pilot']['change']['clicks'],-7)
+        path.write_text(json.dumps({'rows':[rows[0],rows[0]]}))
+        with self.assertRaisesRegex(ValueError,'Duplicate page URL'):
+            measure.read_window(path,date(2025,1,1),'before')
+
+    def test_switched_hosts_never_match_even_with_all_paths(self):
+        www,apex = measure.CANONICAL_HOST,measure.DOMAIN
+        for first,second in [(www,apex),(apex,www)]:
+            report = measure.analyze_hosts(self.config,{first:self.before},{second:self.after})
+            self.assertEqual(report['host'],www)
+            self.assertIn('host_warning',report)
+            for data in [report,report['additional_hosts'][apex]]:
+                cohort = data['cohorts']['both']
+                self.assertEqual(cohort['pilot']['matched'],0)
+                self.assertIsNone(cohort['pilot_minus_control_click_growth_points'])
+        only = measure.analyze_hosts(self.config,{apex:self.before},{apex:self.after})
+        self.assertEqual(only['host'],apex)
+        self.assertIn('host_warning',only)
+        self.assertEqual(only['cohorts']['both']['pilot']['matched'],20)
+
+    def test_short_csv_row(self):
+        path = self.dir/'Pages.csv'
+        path.write_text('Top pages,Clicks,Impressions,Position\n'
+                        'https://www.puertoricobeachfinder.com/beach/pilot-1,1,100\n')
+        with self.assertRaisesRegex(ValueError,'Incomplete Pages CSV row'):
+            measure.read_window(path,date(2025,1,1),'before')
 
     def test_csv_variants_and_private_cli(self):
         first,second,conf = [self.dir/k for k in ['Pages.csv','Páginas.csv','cohorts.json']]
@@ -81,6 +138,8 @@ class PrivateExportTests(unittest.TestCase):
             measure.main()
             self.assertNotIn('redacted',output.getvalue())
             report = json.loads(output.getvalue())
+            self.assertEqual(report['host'],measure.CANONICAL_HOST)
+            self.assertNotIn('host_warning',report)
             self.assertEqual(report['windows'][0]['skipped_urls'],2)
             self.assertEqual(report['windows'][0]['label'],'baseline')
             self.assertIsNone(report['windows'][0]['property_total'])

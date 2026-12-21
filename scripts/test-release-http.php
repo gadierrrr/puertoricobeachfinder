@@ -43,6 +43,12 @@ $criticalPaths = [
     '/beaches-in-san-juan',
     '/guides/',
     '/guides/beach-photography-tips',
+    '/guides/culebra-vs-vieques',
+    '/es/guias/culebra-vs-vieques',
+    '/beaches-in-culebra',
+    '/beaches-in-vieques',
+    '/es/playas-en-culebra',
+    '/es/playas-en-vieques',
     '/quiz',
     '/compare',
     '/login',
@@ -104,6 +110,18 @@ foreach (array_chunk($requests, 16) as $batch) {
         if ($response['body'] === '' || str_contains($response['body'], 'Application Error')) {
             $failures[] = "{$variant} {$path}: empty or application-error response";
             continue;
+        }
+        if (in_array($path, ['/guides/culebra-vs-vieques', '/es/guias/culebra-vs-vieques'], true)) {
+            // The footer also links to these towns. Verify the article's own CTAs.
+            $prefix = str_starts_with($path, '/es/') ? '/es/playas-en-' : '/beaches-in-';
+            preg_match('~<article\b[^>]*>(.*?)</article>~is', $response['body'], $article);
+            $content = $article[1] ?? '';
+            foreach (['culebra', 'vieques'] as $island) {
+                if (!str_contains($content, 'href="' . $prefix . $island . '"')
+                    || stripos($content, '?municipality=' . $island) !== false) {
+                    $failures[] = "{$variant} {$path}: missing canonical {$island} guide link";
+                }
+            }
         }
         if (!str_contains(strtolower($response['body']), '<!doctype html>')) {
             $failures[] = "{$variant} {$path}: missing HTML document";

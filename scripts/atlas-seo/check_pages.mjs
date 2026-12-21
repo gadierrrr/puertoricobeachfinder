@@ -108,7 +108,25 @@ async function controls(page, state, lang) {
     report.controls++;
   }
 }
+async function legacyLink(page, state, lang) {
+  await page.addInitScript(() => {
+    delete HTMLDialogElement.prototype.showModal;
+    delete HTMLDialogElement.prototype.close;
+  });
+  await openGuide(page, main, lang);
+  const href = await anchor(page, main, lang);
+  assert.deepEqual(state.requests, []);
+  await page.locator(launch).click();
+  await page.waitForURL(href);
+  await page.locator('#guide').waitFor();
+  assert.equal(await page.locator('#guide').getAttribute('href'), pagePath(main, lang).slice(0, -1));
+  assert.equal(await page.locator('#browse:visible, #status:visible, #info:visible, dialog:visible').count(), 0);
+  await page.waitForFunction(() => performance.getEntriesByName('atlas-full-frame').length > 0,
+    null, { timeout: 40000 });
+  assert(await page.locator('#frame canvas').isVisible());
+}
 const events = page => page.evaluate(() => window.__guideQA.events);
+const tracked = page => page.evaluate(() => window.__guideQA.tracked);
 const guideSnapshot = page => page.evaluate(() => {
   const description = document.querySelector('meta[name=description]')?.content;
   return {
@@ -186,7 +204,47 @@ async function viewer(page, state, check, lang, phone, direct, exit) {
   assert(await page.locator(launch).evaluate(link => link === document.activeElement), 'Guide link lost focus');
   const observed = await events(page);
   assert.deepEqual(observed, lifecycle, 'Unexpected or duplicate viewer metrics');
+  assert.deepEqual(await tracked(page), observed, 'Analytics did not receive the complete lifecycle');
   report.samples.push({ check, entry, exit, early, events: observed, viewerRequests: state.requests });
+}
+
+async function languageReload(page, state, lang) {
+  await openGuide(page, main, lang, '#3d');
+  const frame = page.frameLocator(modal + ' iframe');
+  const back = page.locator(modal + ' .apex-return');
+  const full = count => page.waitForFunction(n =>
+    window.__guideQA.events.filter(e => e === 'apex_full').length === n, count, { timeout: 40000 });
+  await full(1);
+  await frame.locator('#browse').tap();
+  await frame.locator('#search').fill('flamenco');
+  await frame.locator('#results button').first().tap();
+  await full(2);
+  await frame.locator('#lang').tap();
+  await full(3);
+  assert.equal(await frame.locator('#guide').getAttribute('href'), '/beach/flamenco-beach');
+  assert.deepEqual(await page.evaluate(() => window.__guideQA.full), [
+    [main, 'es'], ['flamenco-beach', 'es'], ['flamenco-beach', 'en']
+  ]);
+  assert(await back.isHidden(), 'Parent exit obscures a working viewer');
+
+  // Break only the second language request. A shared #3d link has no prior
+  // browser history to return to when the new frame lacks a close button.
+  const failed = new URL(await frame.locator('body').evaluate(() => location.href));
+  failed.searchParams.set('lang', lang);
+  state.expected404 = failed.href;
+  await page.route(failed.href, route => route.fulfill({ status: 404, body: 'Missing viewer' }));
+  await page.clock.install();
+  await frame.locator('#lang').tap();
+  await back.waitFor({ state: 'visible' });
+  await frame.getByText('Missing viewer').waitFor();
+  assert(await back.evaluate(button => button === document.activeElement));
+  await page.clock.fastForward(20001);
+  assert((await events(page)).includes('apex_timeout'), 'Language timeout did not rearm');
+  await back.tap();
+  await page.locator(modal).waitFor({ state: 'hidden' });
+  assert.equal(page.url(), urlBase + pagePath(main, lang));
+  assert(await page.locator(launch).evaluate(link => link === document.activeElement));
+  assert.deepEqual(await tracked(page), await events(page));
 }
 
 const executable = process.env.BENCH_CHROMIUM;
@@ -206,11 +264,18 @@ async function check(layout, phone, kind, test) {
     await fixture(context, join(site, layout), state);
     await page.addInitScript(() => {
       if (window !== top) return;
-      window.__guideQA = { events: [], id: crypto.randomUUID() };
+      window.__guideQA = { events: [], tracked: [], full: [], id: crypto.randomUUID() };
+      // Keep the real deferred analytics.js and intercept its local GA sink.
+      window.gtag = (kind, name, props) => {
+        if (kind !== 'event' || !name.startsWith('apex_')) return;
+        window.__guideQA.tracked.push(name);
+        if (name === 'apex_full') window.__guideQA.full.push([props.scene_slug, props.language]);
+      };
       window.addEventListener('apex:metric', event => window.__guideQA.events.push(event.detail.event));
     });
     page.on('pageerror', err => state.errors.push(err.message));
     page.on('response', response => {
+      if (response.url() === state.expected404 && response.status() === 404) return;
       const path = new URL(response.url()).pathname;
       if ((isViewer(path) || path.includes('apex-explorer.js') || path.includes('_apex.css')) && response.status() >= 400)
         state.errors.push(response.status() + ' ' + path);
@@ -238,6 +303,8 @@ try {
     '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'
   ]});
   report.browser = browser.version();
+  await check('redesign', true, 'language-reload', languageReload);
+  await check('classic', false, 'legacy-link', legacyLink);
   for (const layout of ['classic', 'redesign']) {
     for (const phone of [false, true]) {
       await check(layout, phone, 'launch', (page, state, lang, name) =>
