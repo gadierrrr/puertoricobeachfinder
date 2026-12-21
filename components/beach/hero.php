@@ -55,7 +55,7 @@ $heroSizes = '100vw';
                     <?= h($beach['municipality']) ?>, Puerto Rico
                 </span>
             </h1>
-            <?php include APP_ROOT . '/components/beach/apex-link.php'; ?>
+            <?= $apexEntry ?? '' ?>
         </div>
     </div>
 </div>

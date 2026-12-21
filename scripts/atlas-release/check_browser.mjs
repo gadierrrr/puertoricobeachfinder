@@ -74,6 +74,32 @@ async function check(name, body) {
 const shot = (page,name) => page.screenshot({path:join(out,name + '.png'),scale:'css',timeout:20000});
 const packets = requests => requests.filter(p=>p.endsWith('.bin'));
 const url = (row, lang) => server.origin + '/?beach=' + encodeURIComponent(row.slug) + '&lang=' + lang;
+async function guide(view, row, lang, embedded=false) {
+  const link = view.locator('a#guide');
+  assert(await link.isVisible(), 'Missing beach guide');
+  assert.equal(await link.getAttribute('href'), (lang==='es'?'/es/playa/':'/beach/')+row.slug);
+  assert.equal(await link.textContent(), lang==='es'?'Guía de playa':'Beach guide');
+  assert.equal(await link.getAttribute('target'), embedded?'_top':null);
+  assert.equal(await view.locator('#closeViewer').isVisible(), embedded);
+}
+// A same-origin guide stand-in keeps the check independent of the PHP server.
+async function embed(page, row, lang) {
+  const host = server.origin + (lang==='es'?'/es/playa/':'/beach/')+row.slug;
+  await page.route(host, route=>route.fulfill({contentType:'text/html',body:`
+    <!doctype html><script>
+    window.events=[];
+    window.addEventListener('message',e=>{
+      if(e.origin===location.origin && e.source===document.querySelector('iframe').contentWindow)
+        window.events.push(e.data);
+    });
+    </script><iframe width="390" height="740" src="${url(row,lang).replace('&','&amp;')}"></iframe>`}));
+  await page.goto(host+'#3d',{waitUntil:'domcontentloaded'});
+  return page.frameLocator('iframe');
+}
+async function message(page,type,row) {
+  await page.waitForFunction(()=>window.events.length,null,{timeout:35000});
+  assert.deepEqual(await page.evaluate(()=>window.events.shift()), {type:'apex:'+type,slug:row.slug});
+}
 async function measure(page, row, check) {
   const switching = check === 'switch';
   const target = switching ? 'atlas-switch-full' : 'atlas-full-frame';
@@ -108,6 +134,13 @@ async function measure(page, row, check) {
 }
 
 try {
+  const html = await readFile(join(site,'index.html'),'utf8');
+  const catalogStart = html.indexOf('const atlasRows=');
+  assert(catalogStart>0, 'Missing inline catalog');
+  const early = html.slice(0,catalogStart);
+  assert.match(early, /<meta name="robots" content="noindex">/);
+  assert.match(early, /<link rel="stylesheet" href="\.\/style\.css">/);
+  report.passed.push('early noindex and stylesheet');
   const rows = JSON.parse(await readFile(join(site,'catalog.json'),'utf8'));
   const pilot = rows.find(r=>r.poster && r.slug==='mar-chiquita') || rows.find(r=>r.poster);
   const others = rows.filter(r=>!r.poster);
@@ -122,6 +155,7 @@ try {
   await check('desktop',async(page, requests)=>{
     await page.goto(url(pilot,'en'),{waitUntil:'domcontentloaded'});
     const start = await measure(page,pilot,'desktop');
+    await guide(page,pilot,'en');
     assert(requests.includes('/scenes/'+pilot.slug+'/start-wide.webp'));
     await shot(page,'desktop');
     await page.keyboard.press('/');
@@ -137,12 +171,14 @@ try {
       e=>{window.selectionStart=e.timeStamp}, {once:true,capture:true}));
     await choice.press('Enter');
     assert.equal(await measure(page,keyboard,'switch'),start,'Selection reloaded the document');
+    await guide(page,keyboard,'en');
     assert.equal(packets(requests).length,2);
     await shot(page,'switch');
   });
   await check('phone',async(page, requests)=>{
     await page.goto(url(phone,'es'),{waitUntil:'domcontentloaded'});
     await measure(page,phone,'phone');
+    await guide(page,phone,'es');
     assert.equal(await page.locator('html').getAttribute('lang'),'es');
     assert(requests.includes('/scenes/'+phone.slug+'/thumb.webp'));
     assert.equal(packets(requests).length,1);
@@ -156,11 +192,37 @@ try {
     await page.locator('article a[href$="scene.json"]').waitFor();
     assert.equal(await page.locator('article dd').count(),0,'Debug timings visible');
   });
+  await check('embedded',async(page,requests)=>{
+    const frame = await embed(page,pilot,'es');
+    await message(page,'ready',pilot);
+    await message(page,'loaded',pilot);
+    const historySize = await page.evaluate(()=>history.length);
+    const close = frame.getByRole('button',{name:'Volver a la guía'});
+    assert(await close.isVisible());
+    assert(!await frame.locator('#guide').isVisible());
+    await close.click();
+    await message(page,'close',pilot);
+    await frame.locator('#browse').click();
+    await frame.locator('#search').press('Escape');
+    await frame.locator('#list').waitFor({state:'hidden'});
+    await frame.locator('#browse').click();
+    await frame.locator('#search').fill(alias);
+    await frame.locator('#results').getByRole('button',{name:keyboard.name,exact:true}).click();
+    await message(page,'change',keyboard);
+    await message(page,'ready',keyboard);
+    await message(page,'loaded',keyboard);
+    await guide(frame,keyboard,'es',true);
+    assert.equal(await page.evaluate(()=>history.length),historySize,'Scene added modal history');
+    assert.equal(packets(requests).length,2,'Expected one scene packet per selection');
+    await frame.locator('#closeViewer').press('Escape');
+    await message(page,'close',keyboard);
+  });
   await check('fallback',async(page, requests)=>{
     for (const query of ['beach=__unknown__','beach=','beach='+pilot.slug+'&beach='+phone.slug]) {
       await page.goto(server.origin+'/?'+query,{waitUntil:'domcontentloaded'});
       await page.getByText('Beach unavailable.',{exact:false}).waitFor();
       assert(!await page.locator('#hud').isVisible());
+      assert.equal(await page.locator('#guide').getAttribute('href'),null);
       assert(!requests.some(path=>path.startsWith('/scenes/')),'Invalid link fetched a beach');
     }
     await page.goto(url(phone,'en'),{waitUntil:'domcontentloaded'});
@@ -169,11 +231,14 @@ try {
       return img&&!img.hidden&&img.src.startsWith('blob:')&&img.naturalWidth>0;
     },null,{timeout:25000});
     assert.equal(await page.locator('h1').textContent(),phone.name);
+    await guide(page,phone,'en');
     assert.match(await page.locator('#format').textContent(),/3D unavailable/);
     assert(!await page.locator('footer').isVisible());
     assert(!await page.locator('#tourStart').isVisible());
     assert.equal(await page.evaluate(()=>performance.getEntriesByName('atlas-full-frame').length),0);
     await shot(page,'fallback');
+    await embed(page,phone,'en');
+    await message(page,'fallback',phone);
   });
 } catch (e) {
   report.failures.push({check:'setup',message:e.message});

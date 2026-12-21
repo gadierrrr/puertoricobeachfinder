@@ -59,7 +59,7 @@ def cli(root, *args, reject=False):
 
 def stage(root, package, release):
     files = [BATCH, CLI, LEGACY, LINKS, GATE, *LAYOUTS, 'inc/env.php','inc/helpers.php','inc/constants.php',
-             'scripts/test-beach-pins.php','scripts/test-beach-3d.php']
+             'public/beach.php','scripts/test-beach-pins.php','scripts/test-beach-3d.php']
     if (REPO/EXTRA).is_file():
         files.append(EXTRA)
     for file in files:

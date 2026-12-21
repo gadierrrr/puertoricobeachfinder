@@ -30,6 +30,7 @@ function checkApexLink(array $beach, string $release, bool $expected): void
 
 $release = $argv[1];
 $_ENV['BEACH_3D_ENABLED'] = '1';
+$_ENV['BEACH_3D_ROLLOUT'] = 'all';
 $_ENV['BEACH_3D_RELEASE'] = $release;
 $db = new SQLite3(APP_ROOT . '/fixture.sqlite', SQLITE3_OPEN_READONLY);
 $beaches = $db->query('SELECT * FROM beaches ORDER BY slug');

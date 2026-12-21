@@ -41,6 +41,10 @@ try {
     $_ENV['BEACH_3D_ENABLED'] = '';
     checkLink(renderLink($pin) === '', 'default off');
     $_ENV['BEACH_3D_ENABLED'] = '1';
+    checkLink(renderLink($pin) === '', 'pilot requires a cohort and a ten-beach manifest');
+    $_ENV['BEACH_3D_ROLLOUT'] = 'typo';
+    checkLink(renderLink($pin) === '', 'unknown scope');
+    $_ENV['BEACH_3D_ROLLOUT'] = 'all';
     foreach (['en' => 'Explore in 3D', 'es' => 'Explorar en 3D'] as $lang => $text) {
         foreach (['btn-primary mt-3', 'btn'] as $i => $class) {
             $link = renderLink($pin, $lang, (bool) $i);
@@ -68,9 +72,11 @@ try {
         checkLink(renderLink($pin) === '', 'missing ' . basename($file));
         file_put_contents($file, $bytes);
     }
+    $page = file_get_contents(__DIR__ . '/../public/beach.php');
+    checkLink(substr_count($page, '/components/beach/apex-link.php') === 1, 'shared entry');
     foreach (['components/beach/hero.php', 'templates/redesign/beach.php'] as $hero) {
         $source = file_get_contents(__DIR__ . '/../' . $hero);
-        checkLink(substr_count($source, '/components/beach/apex-link.php') === 1, $hero);
+        checkLink(substr_count($source, '$apexEntry') === 1, $hero);
     }
     echo "3D link checks passed ($checks)\n";
 } finally {

@@ -40,12 +40,42 @@ const town=row=>towns[row.municipality]||row.municipality;
 const rows=[...atlasRows].sort((a,b)=>a.name.localeCompare(b.name,'es')||town(a).localeCompare(town(b),'es'));
 const queries=rows.map(row=>clean([row.name,town(row),row.slug,row.aliases].flat().join(' ')));
 let current=firstBeach,engine,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// frameElement is null for a foreign parent. Its src keeps the original guide
+// even when changing language reloads the frame on a different beach.
+const embedded=!!window.frameElement && location.origin!=='null' && parent.location.origin===location.origin;
+const initial=embedded && atlasBySlug.get(new URL(window.frameElement.src||location.href).searchParams.get('beach')) || firstBeach;
+const events=new Set(['apex:ready','apex:loaded','apex:fallback','apex:change','apex:close']);
+function notify(type,row=current){
+ if(embedded && row && events.has(type))parent.postMessage({type,slug:row.slug},location.origin);
+}
+const back=$('#closeViewer'),link=$('#guide');
+$('#brand').hidden=embedded;
+back.hidden=!embedded;
+if(embedded){
+ back.prepend(icon('close'));
+ back.onclick=()=>notify('apex:close',current||initial);
+ link.target='_top';
+}
+link.append(t('Beach guide','Guía de playa'),icon('next'));
+function navigation(row){
+ const original=row===initial;
+ if(embedded){
+  const text=original?t('Back to guide','Volver a la guía'):t('Close 3D','Cerrar 3D');
+  label(back,text);back.querySelector('span').textContent=text;
+ }
+ link.hidden=!row || (embedded && original);
+ if(!row){link.removeAttribute('href');return}
+ link.href=t('/beach/','/es/playa/')+encodeURIComponent(row.slug);
+ label(link,t('Beach guide','Guía de playa')+' · '+row.name);
+}
 function navigate(row){
  $('#list').close();
  if(row===current&&!busy)return;
  const url=new URL(location.href);
  url.searchParams.set('beach',row.slug);
- history.pushState(null,'',url);
+ // A scene selection must not add a step to the parent modal's Back history.
+ if(embedded)history.replaceState(null,'',url);
+ else history.pushState(null,'',url);
  show(row);
 }
 addEventListener('popstate',()=>show(requestedBeach()));
@@ -53,7 +83,8 @@ $('#lang').textContent=t('ES','EN');label($('#lang'),t('Español','English'));
 $('#lang').onclick=()=>{
  const url=new URL(location.href);
  url.searchParams.set('lang',t('es','en'));
- location.assign(url);
+ if(embedded)location.replace(url);
+ else location.assign(url);
 };
 $('#directory').textContent=t('Explore '+rows.length+' beaches',rows.length+' playas');
 $('#browse').prepend(icon('search'));$('#info').append(icon('info'));
@@ -189,6 +220,7 @@ function notice(text){
 }
 function invalid(){
  engine?.dispose();engine=current=null;
+ navigation(null);
  $('#hud').hidden=$('#info').hidden=poster.hidden=true;
  poster.removeAttribute('src');canvas.style.opacity='0';hideControls();
  document.title=t('Choose a beach','Elige una playa')+' · Puerto Rico Beach Finder';
@@ -201,6 +233,7 @@ function fallback(){
  $('#format').textContent=t('Aerial · 3D unavailable','Aérea · Sin 3D');
  notice(poster.naturalWidth?'':t('View unavailable. Choose another beach.','Vista no disponible. Elige otra playa.'));
  $('#status').textContent=t('About this photo','Sobre la foto');
+ notify('apex:fallback');
 }
 canvas.addEventListener('sceneerror',fallback);canvas.addEventListener('webglcontextlost',fallback);
 async function show(row,isFirst=false){
@@ -217,7 +250,9 @@ async function show(row,isFirst=false){
  const packet=isFirst?firstPacket:requestScene(row);
  firstPacket=null;packet.catch(()=>{});
  engine?.dispose();engine=null;
- current=row;notice('');hideControls();
+ const changed=row!==current;
+ current=row;navigation(row);notice('');hideControls();
+ if(changed)notify('apex:change');
  canvas.style.opacity='0';
  if(!isFirst){
   poster.removeAttribute('src');poster.src=startURL(row);poster.hidden=false;
@@ -237,6 +272,7 @@ async function show(row,isFirst=false){
    engine=api;controls();
    $('#adjust').hidden=$('footer').hidden=$('#tourStart').hidden=false;
    interactive=performance.mark('atlas-interactive').startTime-origin;
+   notify('apex:ready');
   },paused);
   if(isFirst){measuringPreview=false;firstVisual=firstPreview}
   if(row!==current||!engine)return;
@@ -244,6 +280,7 @@ async function show(row,isFirst=false){
   $('#format').textContent='3D';
   if(isFirst&&!firstVisual){await afterPaint();firstVisual=performance.mark('atlas-first-visual').startTime}
   complete=performance.mark(isFirst?'atlas-full-frame':'atlas-switch-full').startTime-origin;
+  notify('apex:loaded',row);
   if(debug)$('#status').replaceChildren('3D · '+(complete/1000).toFixed(2)+' s',icon('next'));
  }catch(e){
   if(isFirst)measuringPreview=false;
@@ -267,7 +304,10 @@ async function show(row,isFirst=false){
 document.addEventListener('keydown',e=>{
  if(document.querySelector('dialog[open]')||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.key==='/'){e.preventDefault();$('#browse').click()}
- if(e.key==='Escape')$('#tour').hidden=true;
+ if(e.key==='Escape'){
+  if(!$('#tour').hidden)$('#tour').hidden=true;
+  else if(embedded&&!e.repeat){e.preventDefault();back.click()}
+ }
  if(engine&&(e.key==='+'||e.key==='-'))engine.zoom(e.key==='+'?.8:1.25);
 });
 show(firstBeach,true);

@@ -1,5 +1,7 @@
 # Puerto Rico Beach Finder · 3D release
 
+> **Separate full rollout.** The first release is the [ten-beach SEO pilot](apex-seo.md). Its package has no pin updates. Keep the full archive and all pin commands out of that release.
+
 The atlas is a static viewer and a repeatable public-data build. The two beach templates load no scene code until a visitor selects the link. The global switch is off by default. The generator has read-only repository access and no deployment, database or object-store credentials.
 
 > **Historical review workflow.** Use the [Apex release candidate checklist](apex-release.md) for the final scoped package and pin command. The earlier 60-row proposal and template below are for audit and reproduction only.
@@ -49,7 +51,7 @@ Use a new output path per run. The last command is only needed when regenerating
 3. Run `python3 promote.py export build/catalog.json dist approvals.json pr-001 package-pr-001` with a fresh immutable release ID and output directory. Empty, held, stale or altered approvals fail. The package contains only approved scenes, a rebuilt viewer and a matching per-slug manifest. It excludes review notes, aliases on hold, previous pins and the correction batch.
 4. Put the package's `public/3d/<release>/` subtree on the static origin and the matching `config/3d/<release>.json` outside the web root in the application. Preserve these directories across deployments. Serve correct MIME types for JS, JSON, WebP and PNG. Use immutable caching only on versioned release URLs, with Brotli or gzip on text. Keep the previous release until smoke tests pass. Check the approved URLs and the absence of links for held records in both site layouts and languages.
 5. The data update is a separate operation. From the repository root `php scripts/apply-beach-pins.php --dry-run` checks the configured database. After separate authorization, the same tool with `--apply` makes a verified private backup, checks that each published beach still matches its expected identity and original values, then applies the batch atomically. It rejects mixed or stale states. Keep the exact batch for `--rollback`, which reverses just those pin fields. Repeating either operation is safe. Recheck any cached directory/map responses after a data change.
-6. Follow the existing independent code review and production release process. Only an authorized live rollout sets BEACH_3D_RELEASE to the matching release and BEACH_3D_ENABLED to 1. A missing file or coordinate mismatch hides the link. Disable discovery immediately with BEACH_3D_ENABLED=0. To withdraw static content too, remove the affected version from the origin and purge its cache. The PHP switch alone cannot revoke bookmarked public URLs.
+6. Follow the existing independent code review and production release process. Only an authorized live rollout sets BEACH_3D_RELEASE to the matching release and explicitly sets BEACH_3D_ROLLOUT to all and BEACH_3D_ENABLED to 1. A missing file or coordinate mismatch hides the link. Disable discovery immediately with BEACH_3D_ENABLED=0. To withdraw static content too, remove the affected version from the origin and purge its cache. The PHP switch alone cannot revoke bookmarked public URLs.
 
 ## Representation and limits
 

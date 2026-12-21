@@ -1,0 +1,122 @@
+name: Apex SEO pilot
+on:
+  push:
+    branches: [codex/apex-beach-atlas]
+    paths:
+      - '.github/workflows/apex-seo.yml'
+      - 'scripts/atlas-seo/**'
+      - 'scripts/atlas-release/**'
+      - 'scripts/atlas-pilot/**'
+      - 'scripts/test-beach-3d.php'
+      - 'config/3d/seo-pilot.json'
+      - 'public/beach.php'
+      - 'public/robots.txt'
+      - 'public/assets/css/partials/_apex.css'
+      - 'public/assets/js/apex-explorer.js'
+      - 'components/header.php'
+      - 'components/beach/**'
+      - 'templates/redesign/beach.php'
+      - 'deploy/nginx/beach-finder.conf'
+      - 'docs/apex-seo.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: apex-seo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/codex/apex-beach-atlas'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify URL and measurement logic using synthetic data
+        run: |
+          mkdir -p reports build
+          echo "RELEASE=pr-20261221-${GITHUB_SHA:12:12}" >> "$GITHUB_ENV"
+          python3 -m unittest discover -s scripts/atlas-seo -p 'test_*.py'
+          node --check public/assets/js/apex-explorer.js
+          node --check scripts/atlas-seo/check_pages.mjs
+          for f in components/{header,beach/{hero,apex-link,apex-experience}}.php templates/redesign/beach.php public/beach.php; do php -l "$f"; done
+          php scripts/test-beach-3d.php
+      - name: Check the public catalog, live sitemap and robots directives
+        run: |
+          python3 scripts/beach-atlas/public_catalog.py build/catalog.json
+          for file in sitemap.xml robots.txt; do
+            curl -fsS --retry 3 --max-time 90 "https://www.puertoricobeachfinder.com/$file" -o "build/$file"
+          done
+          for robots in build/robots.txt public/robots.txt; do
+            python3 scripts/atlas-seo/sitemap.py --sitemap build/sitemap.xml --robots "$robots" \
+              --catalog build/catalog.json --viewer "/3d/$RELEASE/index.html" | tee -a reports/urls.txt
+          done
+          echo "SITE=package/public/3d/$RELEASE" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          name: apex-candidate-e325610b15091deb523016b2c04e7283d56189b8
+          github-token: ${{ github.token }}
+          run-id: 50896310561
+          path: source
+      - name: Authenticate previously tested assets and isolate the ten unchanged scenes
+        run: |
+          echo 'fc93c24a36349af8e16115b3c578fa654cfd7712c9efba918b8ed75b16e3b567  source/pr-20261221-e325610b1509.tar' | sha256sum -c -
+          mkdir previous
+          tar -xf source/pr-20261221-e325610b1509.tar -C previous
+          (cd previous && sha256sum --quiet -c SHA256SUMS)
+          python3 scripts/atlas-seo/pilot.py --base previous --catalog build/catalog.json \
+            --release "$RELEASE" --output package | tee reports/package.json
+      - name: Render bilingual PHP fixtures and check production Nginx rules on loopback
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends nginx-light php-cli php-mbstring php-sqlite3
+          npm ci --ignore-scripts --prefix scripts/atlas-pilot/bench
+          python3 scripts/atlas-seo/fixture.py --package package --catalog build/catalog.json \
+            --release "$RELEASE" --out build/seo
+          cp build/seo/parity.json reports/
+          python3 scripts/atlas-release/test_delivery.py --site "$SITE" | tee reports/delivery.json
+      - name: Verify zero early scene requests, fallback links, history and the real WebGL modal
+        run: node scripts/atlas-seo/check_pages.mjs build/seo reports/seo
+      - name: Measure the ten scenes with the cloud software renderer
+        run: node scripts/atlas-pilot/bench/run.mjs "$SITE" reports/lab
+      - name: Reverify and seal only the pilot package
+        run: |
+          python3 scripts/atlas-seo/pilot.py --base previous --catalog build/catalog.json \
+            --release "$RELEASE" --output package --verify-only
+          (cd package && sha256sum --quiet -c SHA256SUMS)
+          tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -cf "$RELEASE.tar" -C package .
+          sha256sum "$RELEASE.tar" | tee "$RELEASE.tar.sha256" | tee -a "$GITHUB_STEP_SUMMARY"
+          cp "$RELEASE.tar.sha256" reports/
+      - name: Summarize checks
+        if: always()
+        run: |
+          for file in reports/{urls.txt,package.json,delivery.json,seo/index.md,lab/index.md}; do
+            if [ -f "$file" ]; then cat "$file" >> "$GITHUB_STEP_SUMMARY"; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-evidence-${{ github.sha }}
+          path: reports
+          retention-days: 30
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seo-pilot-${{ github.sha }}
+          path: |
+            pr-*.tar
+            pr-*.tar.sha256
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 90

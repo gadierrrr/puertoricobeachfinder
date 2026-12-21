@@ -246,6 +246,14 @@ $beachReferralBottom = referralRenderBeachAnchor(
 );
 
 $redesignLayout = useRedesign();
+// Decide once, before emitting the head. A control page pays no client cost.
+// The short scoped partial is inlined so no CSS request delays the hero.
+$apexEntry = '';
+if (env('BEACH_3D_ENABLED', '0') === '1') {
+    ob_start();
+    include APP_ROOT . '/components/beach/apex-link.php';
+    $apexEntry = (string) ob_get_clean();
+}
 if ($redesignLayout) {
     // Redesign beach uses the SVG island locator + lazy satellite iframe —
     // no MapLibre map, so skip its CSS preload and JS bundle.

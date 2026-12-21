@@ -144,6 +144,8 @@ def check(client, site, files):
         cache = {v.strip().lower() for v in reply.getheader('Cache-Control','').split(',')}
         require(cache=={'public','max-age=31536000','immutable'}, 'Cache policy mismatch '+url)
         require(reply.getheader('X-Content-Type-Options')=='nosniff', 'Missing nosniff '+url)
+        require(reply.getheader('X-Robots-Tag')=='noindex', 'Missing viewer noindex '+url)
+        require(reply.getheader('X-Frame-Options')=='SAMEORIGIN', 'Unexpected frame policy '+url)
         mime = reply.getheader('Content-Type','').split(';')[0]
         require(mime in MIME[path.suffix], 'Incorrect MIME '+mime+' for '+url)
         coding = reply.getheader('Content-Encoding')

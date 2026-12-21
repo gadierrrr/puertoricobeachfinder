@@ -38,6 +38,27 @@ if (env('BEACH_3D_ENABLED', '0') !== '1' || ($beach['publish_status'] ?? '') !==
 
     $es = $lang === 'es';
     $href = $root . '/index.html?beach=' . $slug . '&lang=' . ($es ? 'es' : 'en');
+    $scope = env('BEACH_3D_ROLLOUT', 'pilot');
+    if ($scope === 'pilot') {
+        // A broader release manifest must never expand a ten-beach experiment.
+        $cohort = json_decode((string) @file_get_contents(APP_ROOT . '/config/3d/seo-pilot.json'), true, 8);
+        $pilot = $cohort['pilot'] ?? [];
+        $controls = $cohort['control'] ?? [];
+        if (!is_array($pilot) || !is_array($controls) || count($pilot) !== 10 || count($controls) !== 10
+            || count(array_filter(array_merge($pilot, $controls), 'is_string')) !== 20
+            || count(array_unique(array_merge($pilot, $controls))) !== 20
+            || count($approved) !== 10 || array_diff($pilot, array_keys($approved))
+            || !in_array($slug, $pilot, true)
+            || !is_readable(PUBLIC_ROOT . '/assets/css/partials/_apex.css')
+            || !is_readable(PUBLIC_ROOT . '/assets/js/apex-explorer.js')) {
+            return;
+        }
+        include __DIR__ . '/apex-experience.php';
+        return;
+    }
+    if ($scope !== 'all') {
+        return;
+    }
     ?>
     <a class="<?= $redesign ? 'btn' : 'btn-primary mt-3' ?>" href="<?= h($href) ?>"><?= $es ? 'Explorar en 3D' : 'Explore in 3D' ?></a>
     <?php
