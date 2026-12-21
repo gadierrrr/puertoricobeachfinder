@@ -103,15 +103,33 @@ for (const landingPath of landingPaths) {
   expect(rules, landingPath + '?page=2', true, 'unfiltered pagination');
   expect(rules, landingPath + '?utm_source=test&page=2', true, 'pagination after tracking');
   for (const query of facetQueries) {
-    expect(rules, landingPath + '?' + query, false, 'first facet');
+    const mapView = landingPath === '/best-surfing-beaches' && query === 'view=map';
+    expect(rules, landingPath + '?' + query, mapView, 'first facet');
     expect(rules, landingPath + '?utm_source=test&' + query, false, 'later facet');
     expect(rules, landingPath + '?page=2&' + query, false, 'facet after pagination');
     expect(rules, landingPath + '?' + query + '&page=2', false, 'pagination after facet');
   }
 }
 
+// Only let the two-key municipal filter through, including the encoded brackets
+// that crawlers can substitute for literal brackets in the source links.
+for (const tags of ['tags[]', 'tags%5B%5D']) {
+  const town = '/es?municipality=San+Juan';
+  const tag = tags + '=snorkeling';
+  expect(rules, town + '&' + tag, true);
+  expect(rules, town + '&sort=name&' + tag, false);
+  expect(rules, town + '&' + tag + '&page=2', false);
+  expect(rules, town + '&' + tag + '&' + tag, false);
+  expect(rules, '/es?' + tag + '&municipality=Ponce', false);
+  expect(rules, '/?municipality=Ponce&' + tag, false);
+}
+
 // Real collection links, rendering dependencies, redirects, and private areas.
 for (const [requestPath, allowed] of [
+  ['/index.php', true], ['/login.php', true],
+  ['/index.php?ref=test', false], ['/login.php?redirect=%2F', false],
+  ['/login.php/extra', false], ['/best-surfing-beaches?view=maps', false],
+  ['/best-surfing-beaches?view=map&ref=test', false],
   ['/best-beaches?collection=best-beaches&include_all=0&view=list&sort=rating&page=1&limit=15', false],
   ['/es/mejores-playas?utm_source=test&tags%5B0%5D=snorkeling&municipality=San+Juan', false],
   ['/beach/flamenco-beach', true],

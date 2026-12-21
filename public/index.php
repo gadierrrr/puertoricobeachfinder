@@ -91,6 +91,11 @@ if ($requestPath !== '/') {
 $pageTitle = __('pages.home.title');
 $pageDescription = __('pages.home.description');
 
+// Linked municipal tag views are duplicates of the directory for search.
+if ($requestPath === '/es' && isset($_GET['municipality'], $_GET['tags'])) {
+    $robotsOverride = 'noindex, follow';
+}
+
 // Add structured data for homepage
 $extraHead = websiteSchema() . organizationSchema();
 

@@ -20,6 +20,9 @@ $lang = getCurrentLanguage();
 $pageTitle = __('pages.best_surfing_beaches.title');
 $pageDescription = __('pages.best_surfing_beaches.description');
 $canonicalUrl = absoluteUrl('/best-surfing-beaches');
+if (($_GET['view'] ?? null) === 'map') {
+    $robotsOverride = 'noindex, follow';
+}
 
 $collectionKey = 'best-surfing-beaches';
 $collectionAnchorId = 'top-beaches';
