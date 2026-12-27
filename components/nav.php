@@ -88,6 +88,14 @@ if (!is_string($navMapHref) || $navMapHref === '') {
                             <i data-lucide="compass" class="w-4 h-4"></i>
                             <span><?= h(__('nav.view_all_beaches')) ?></span>
                         </a>
+                        <a href="<?= h(routeUrl('compare', $currentLang)) ?>" class="flex items-center gap-3 px-4 py-2.5 text-sm text-white/80 hover:text-sunset-400 hover:bg-white/5 transition-colors">
+                            <span class="text-lg">⚖️</span>
+                            <span><?= h(__('discovery.nav_compare')) ?></span>
+                        </a>
+                        <a href="<?= h(routeUrl('planner', $currentLang)) ?>" class="flex items-center gap-3 px-4 py-2.5 text-sm text-white/80 hover:text-sunset-400 hover:bg-white/5 transition-colors">
+                            <span class="text-lg">🎒</span>
+                            <span><?= h(__('discovery.nav_planner')) ?></span>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -205,6 +213,14 @@ if (!is_string($navMapHref) || $navMapHref === '') {
                    data-context-map-link>
                     <i data-lucide="map" class="w-5 h-5" aria-hidden="true"></i>
                     <span><?= h(__('nav.map_view')) ?></span>
+                </a>
+                <a href="<?= h(routeUrl('compare', $currentLang)) ?>" class="flex items-center gap-3 text-white/80 hover:text-sunset-400 py-2.5 px-3 rounded-lg hover:bg-white/5 transition-colors" role="menuitem">
+                    <span class="text-lg">⚖️</span>
+                    <span><?= h(__('discovery.nav_compare')) ?></span>
+                </a>
+                <a href="<?= h(routeUrl('planner', $currentLang)) ?>" class="flex items-center gap-3 text-white/80 hover:text-sunset-400 py-2.5 px-3 rounded-lg hover:bg-white/5 transition-colors" role="menuitem">
+                    <span class="text-lg">🎒</span>
+                    <span><?= h(__('discovery.nav_planner')) ?></span>
                 </a>
             </div>
             <?php if ($user): ?>

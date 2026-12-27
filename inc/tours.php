@@ -601,13 +601,12 @@ function renderToursSection(array $beach, string $lang, string $variant = 'class
     $isBoatBeach = str_contains($accessLabel, 'boat') || str_contains($accessLabel, 'kayak');
     $municipality = trim((string) ($beach['municipality'] ?? ''));
     if ($hasProduct && $isBoatBeach && $curated !== []) {
-        // Curated products on a boat-only beach ARE the access method — the
-        // heading pays off the hero's "See tours" click. Auto-only matches
-        // stay generic because they may not actually sail to this beach.
+        // Curated trips that list this boat-only beach. They are excursions,
+        // not transport: getting there is explained in #getting-there.
         $heading = $isEs ? 'Tours a ' . $nameShort : 'Tours to ' . $nameShort;
         $sub = $isEs
-            ? 'La única forma de llegar a esta playa — los tours salen desde ' . ($municipality !== '' ? $municipality : 'la costa') . '.'
-            : 'The only way to reach this beach — tours depart from ' . ($municipality !== '' ? $municipality : 'the coast') . '.';
+            ? 'Excursiones que incluyen esta playa. Confirma con el operador si para aquí y cuánto tiempo te quedas.'
+            : 'Trips that include this beach. Confirm with the operator that it lands here and how long you stay.';
     } elseif ($hasProduct) {
         $heading = $isEs ? 'Cómo disfrutar ' . $nameShort : 'Ways to experience ' . $nameShort;
         $sub = $isEs

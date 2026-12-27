@@ -91,6 +91,11 @@ Do not edit generated bundles without also updating their source. Shared head, C
 - Advertising: `inc/advertising.php`, `public/admin/advertising.php`, `public/api/ads/`
 - Guide CMS: `inc/guide_cms.php`, `public/guides/cms-router.php`
 - Security headers: `inc/security_headers.php`
+- Beach facts (amenity status, access, arrival links): `inc/beach_facts.php`, `inc/beach_prose.php`; sourced arrival points in `config/beach-arrivals.php`
+- Discovery filters, picks and cards: `inc/discovery.php` and its twin `public/assets/js/discovery-core.js`
+- Approximate drive times: `inc/travel.php` and its twin `public/assets/js/beach-travel.js`
+- Quiz matching: `inc/quiz_match.php`
+- Beach-day planner and comparison: `inc/beach_plan.php`, `inc/beach_compare.php`, `components/planner/`, `public/api/beach-plan.php`; saved and compared beaches live in the browser through `public/assets/js/beach-shelf.js`
 
 ## Common change playbooks
 
@@ -100,6 +105,12 @@ Do not edit generated bundles without also updating their source. Shared head, C
 2. Reuse `components/page-shell.php` or existing header/footer components.
 3. Add clean-route and localized-route mappings where needed.
 4. Update sitemap, canonical/hreflang behavior, and HTTP smoke coverage when the page is indexable.
+
+### Change what a page says about a beach
+
+1. Read facilities, access and directions through `beachAmenityStatus()`, `beachAccessProfile()` and `beachArrival()`; do not read `has_lifeguard` or build map links in a template.
+2. Never treat the coordinates on a beach row or a 3D pin as an arrival point. Add a verified one to `config/beach-arrivals.php` with its source.
+3. Change PHP and JavaScript twins together; `scripts/test-discovery.php` and `scripts/test-travel.php` compare them.
 
 ### Add an API endpoint
 

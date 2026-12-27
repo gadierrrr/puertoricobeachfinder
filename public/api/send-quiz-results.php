@@ -11,6 +11,7 @@ require_once APP_ROOT . '/inc/db.php';
 require_once APP_ROOT . '/inc/helpers.php';
 require_once APP_ROOT . '/inc/email.php';
 require_once APP_ROOT . '/inc/rate_limiter.php';
+require_once APP_ROOT . '/inc/quiz_match.php';
 
 header('Content-Type: application/json');
 
@@ -56,7 +57,19 @@ if (!is_array($matches) || empty($matches)) {
 }
 
 $appUrl = getPublicBaseUrl();
-$resultsUrl = absoluteUrl('/quiz-results?token=' . urlencode($token));
+// Links open in the language the quiz was taken in; the email copy is English.
+$answers = json_decode((string) ($row['answers'] ?? '[]'), true);
+$answers = is_array($answers) ? $answers : [];
+$linkLang = ($answers['lang'] ?? '') === 'es' ? 'es' : 'en';
+$resultsUrl = absoluteUrl(routeUrl('quiz_results', $linkLang) . '?token=' . urlencode($token));
+
+$current = [];
+$ids = array_values(array_unique(array_filter(array_map(static fn($m): string => is_array($m) ? (string) ($m['id'] ?? '') : '', $matches))));
+if ($ids !== []) {
+    $rows = query('SELECT * FROM beaches WHERE publish_status = "published" AND id IN (' . implode(',', array_fill(0, count($ids), '?')) . ')', $ids) ?: [];
+    attachBeachMetadata($rows);
+    $current = array_column($rows, null, 'id');
+}
 
 $itemsHtml = '';
 $i = 0;
@@ -66,10 +79,22 @@ foreach ($matches as $m) {
     $name = h((string)($m['name'] ?? 'Beach'));
     $muni = h((string)($m['municipality'] ?? ''));
     $slug = (string)($m['slug'] ?? '');
-    $score = (int)($m['score'] ?? 0);
-    $detailUrl = $slug !== '' ? absoluteUrl('/beach/' . $slug) : $resultsUrl;
-    $itemsHtml .= "<li style=\"margin: 0 0 10px;\"><strong>{$name}</strong> <span style=\"color:#64748b;\">({$muni})</span> <span style=\"color:#fbbf24;\">{$score}%</span><br>"
-        . "<a href=\"{$detailUrl}\" style=\"color:#fbbf24;text-decoration:none;\">View details</a></li>";
+    $record = $current[(string) ($m['id'] ?? '')] ?? null;
+    $view = quizSavedMatchView($m, 'en', $record, $answers);
+    $score = $view['type'] === 'saved' ? '' : ' <span style="color:#fbbf24;">' . $view['score'] . '%</span>';
+    $detailUrl = h($slug !== '' ? absoluteUrl(routeUrl('beach_detail', $linkLang, ['slug' => $slug])) : $resultsUrl);
+    $missing = $view['type'] === 'near'
+        ? '<br><span style="color:#fca5a5;">' . h(trustText('near_badge', 'en') . ': ' . implode('; ', $view['misses'])) . '</span>'
+        : '';
+    $arrivalLink = '';
+    if ($record !== null) {
+        $arrival = beachArrival($record, 'en');
+        $arrivalUrl = $arrival['external'] ? $arrival['url'] : absoluteUrl($arrival['url']);
+        $arrivalLink = ' · <a href="' . h($arrivalUrl) . '" style="color:#fbbf24;text-decoration:none;">' . h($arrival['label']) . '</a>'
+            . ($arrival['note'] !== '' ? ' <span style="color:#64748b;">(' . h($arrival['note']) . ')</span>' : '');
+    }
+    $itemsHtml .= "<li style=\"margin: 0 0 10px;\"><strong>{$name}</strong> <span style=\"color:#64748b;\">({$muni})</span>{$score}{$missing}<br>"
+        . "<a href=\"{$detailUrl}\" style=\"color:#fbbf24;text-decoration:none;\">View details</a>{$arrivalLink}</li>";
     if ($i >= 8) break;
 }
 
@@ -83,7 +108,7 @@ $html = <<<HTML
     <div style="background:#1e293b;border-radius:16px;overflow:hidden;border:1px solid #334155;">
       <div style="padding:20px 24px;background:linear-gradient(135deg,#fbbf24 0%,#f59e0b 100%);color:#0f172a;">
         <h1 style="margin:0;font-size:20px;">{$subject}</h1>
-        <p style="margin:8px 0 0;opacity:.85;">Open the full list + map links here:</p>
+        <p style="margin:8px 0 0;opacity:.85;">Open the full list here:</p>
       </div>
       <div style="padding:22px 24px;color:#e2e8f0;">
         <p style="margin:0 0 18px;"><a href="{$resultsUrl}" style="color:#fbbf24;text-decoration:none;\">{$resultsUrl}</a></p>

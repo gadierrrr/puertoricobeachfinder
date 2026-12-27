@@ -4,7 +4,7 @@
  */
 return [
     'intro' => '<p class="lead text-xl text-gray-700 mb-8">Las playas de Puerto Rico son impresionantes, pero los ambientes oceanicos demandan respeto y conciencia. Cada ano, ocurren accidentes prevenibles cuando los visitantes subestiman las condiciones del agua, la exposicion solar o los peligros marinos. Esta guia completa de seguridad cubre todo lo que necesitas saber para protegerte a ti, a tu familia y al medio ambiente mientras disfrutas de la increible costa de Puerto Rico.</p>
-<p class="mb-8">¿Buscas <em>dónde</em> ir más que cómo mantenerte seguro? Comienza con nuestra lista de las <a href="/es/mejores-playas">mejores playas de Puerto Rico</a> o, si te quedas en la capital, las <a href="/es/mejores-playas-san-juan">mejores playas de San Juan</a>. Esta guía es para que la playa que elijas sea segura.</p>',
+<p class="mb-8">¿Buscas <em>dónde</em> ir más que cómo mantenerte seguro? Comienza con nuestra lista de las <a href="/es/mejores-playas">mejores playas de Puerto Rico</a> o, si te quedas en la capital, las <a href="/es/mejores-playas-san-juan">mejores playas de San Juan</a>. Esta guía explica qué revisar en la playa que elijas.</p>',
 
     'rip_currents' => '
 <h2 id="rip-currents" class="text-3xl font-bold text-gray-900 mt-12 mb-6">Entender y Sobrevivir las Corrientes de Resaca</h2>

@@ -13,6 +13,8 @@ function closeMobileMenu() {
     if (!menu || !button) return;
     menu.classList.add('hidden');
     button.setAttribute('aria-expanded', 'false');
+    // Lets the beach search drop in under the bar on phones (redesign.css).
+    document.getElementById('main-nav').classList.remove('menu-open');
 }
 
 function closeBeachesDropdown() {
@@ -44,6 +46,7 @@ function toggleMobileMenu() {
     const isOpen = !menu.classList.contains('hidden');
     menu.classList.toggle('hidden');
     button.setAttribute('aria-expanded', (!isOpen).toString());
+    document.getElementById('main-nav').classList.toggle('menu-open', !isOpen);
 }
 
 function toggleBeachesDropdown() {
@@ -101,7 +104,7 @@ document.addEventListener('click', function(e) {
     if (!e.target.closest('#lang-dropdown')) {
         closeLangDropdown();
     }
-    if (!e.target.closest('#mobile-menu') && !e.target.closest('#mobile-menu-button')) {
+    if (!e.target.closest('#mobile-menu') && !e.target.closest('#mobile-menu-button') && !e.target.closest('#nav-search')) {
         closeMobileMenu();
     }
 });
@@ -113,4 +116,32 @@ document.addEventListener('keydown', function(e) {
         closeMobileMenu();
     }
 });
+
+// Signed-out visitors save beaches on this device (beach-shelf.js). Works for
+// any button with data-bf-save="<beach id>", including cards added later.
+function syncSavedBeaches() {
+    if (!window.BFShelf) return;
+    document.querySelectorAll('[data-bf-save]').forEach(function(button) {
+        const saved = window.BFShelf.saves.has(button.dataset.bfSave);
+        button.classList.toggle('on', saved);
+        button.setAttribute('aria-pressed', String(saved));
+        button.setAttribute('aria-label', saved ? button.dataset.labelSaved : button.dataset.labelSave);
+        const glyphs = (button.dataset.glyphs || '♡ ♥').split(' ');
+        if (!button.firstElementChild) button.textContent = glyphs[saved ? 1 : 0];
+    });
+}
+document.addEventListener('DOMContentLoaded', syncSavedBeaches);
+document.addEventListener('bf:shelf', syncSavedBeaches);
+document.addEventListener('htmx:afterSwap', syncSavedBeaches);
+// Capture phase: a card around the button must not open as well.
+document.addEventListener('click', function(e) {
+    const button = e.target.closest('[data-bf-save]');
+    if (!button || !window.BFShelf) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const saved = window.BFShelf.saves.toggle(button.dataset.bfSave);
+    if (typeof window.showToast === 'function') {
+        window.showToast(saved ? <?= json_encode(__('discovery.saved_toast')) ?> : <?= json_encode(__('discovery.unsaved_toast')) ?>, 'success', 2200);
+    }
+}, true);
 </script>

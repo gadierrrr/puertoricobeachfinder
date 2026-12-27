@@ -183,6 +183,12 @@ if (is_file($nginxConfigPath)) {
         if (!$hasMatch) {
             $failures[] = sprintf('nginx config missing static ES route location for %s (%s)', $routeKey, $esPath);
         }
+        // Guides go through cms-router.php; every other location must open its own script.
+        $script = (string) ($route['script'] ?? '');
+        if ($hasMatch && $script !== '' && !str_starts_with($script, '/guides/')
+            && !preg_match('~location = ' . preg_quote(rtrim($esPath, '/'), '~') . '/?\s*\{\s*rewrite \^ ' . preg_quote($script, '~') . '[ ?]~', $nginxConfig)) {
+            $failures[] = sprintf('nginx config opens another script for %s (%s, expected %s)', $routeKey, $esPath, $script);
+        }
     }
 }
 

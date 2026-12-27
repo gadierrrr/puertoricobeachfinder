@@ -13,6 +13,7 @@ require_once APP_ROOT . '/inc/email.php';
 require_once APP_ROOT . '/inc/rate_limiter.php';
 require_once APP_ROOT . '/inc/constants.php';
 require_once APP_ROOT . '/inc/collection_query.php';
+require_once APP_ROOT . '/inc/beach_facts.php';
 
 header('Content-Type: application/json');
 
@@ -70,7 +71,7 @@ if ($contextType === 'municipality') {
     }
 
     $title = "Beaches in {$municipality}, Puerto Rico";
-    $subtitle = "Here are beaches in {$municipality} with Google Maps directions links.";
+    $subtitle = "Here are beaches in {$municipality} with directions or arrival notes.";
 
     $beaches = query("
         SELECT b.*
@@ -93,7 +94,7 @@ if ($contextType === 'municipality') {
     $collectionData = fetchCollectionBeaches($collectionKey, $filters);
     $collection = $collectionData['collection'] ?? [];
     $title = (string)($collection['title'] ?? 'Puerto Rico Beach List');
-    $subtitle = (string)($collection['subtitle'] ?? 'Here are your requested beaches with directions links.');
+    $subtitle = (string)($collection['subtitle'] ?? 'Here are your requested beaches with directions or arrival notes.');
     $beaches = $collectionData['beaches'] ?? [];
 }
 
@@ -113,10 +114,12 @@ foreach ($beaches as $beach) {
     $name = h($beach['name'] ?? 'Beach');
     $muni = h($beach['municipality'] ?? '');
     $detailUrl = absoluteUrl('/beach/' . ($beach['slug'] ?? ''));
-    $directionsUrl = h(getDirectionsUrl($beach));
+    $arrival = beachArrival($beach, 'en');
+    $arrivalUrl = h($arrival['external'] ? $arrival['url'] : absoluteUrl($arrival['url']));
+    $arrivalNote = $arrival['note'] !== '' ? ' <span style="color:#64748b;">(' . h($arrival['note']) . ')</span>' : '';
     $itemsHtml .= "<li style=\"margin: 0 0 10px;\"><strong>{$name}</strong> <span style=\"color:#64748b;\">({$muni})</span><br>"
         . "<a href=\"{$detailUrl}\" style=\"color:#fbbf24;text-decoration:none;\">View details</a> · "
-        . "<a href=\"{$directionsUrl}\" style=\"color:#fbbf24;text-decoration:none;\">Directions</a></li>";
+        . "<a href=\"{$arrivalUrl}\" style=\"color:#fbbf24;text-decoration:none;\">" . h($arrival['label']) . "</a>{$arrivalNote}</li>";
 }
 
 $html = <<<HTML

@@ -60,7 +60,7 @@ These beaches have the highest Google ratings and review counts, representing th
 ### 6. Sardinas II (town beach) (Culebra)
 - **Rating**: 4.9/5 (2,107 reviews)
 - **URL**: https://www.puertoricobeachfinder.com/beach/sardinas-ii-town-beach-culebra-183-65298
-- **Summary**: Sardinas II (town beach) is one of Culebra's most visually stunning coastal destinations. Townside shoreline with sandy pockets; boat traffic; no lifeguard.
+- **Summary**: Sardinas II (town beach) is one of Culebra's most visually stunning coastal destinations. Townside shoreline with sandy pockets; boat traffic; lifeguard coverage not confirmed.
 
 ### 7. Playa Datiles (Dátiles) (Culebra)
 - **Rating**: 4.9/5 (2,107 reviews)
@@ -436,7 +436,7 @@ World-renowned surfing destination with consistent winter swells:
 Home to Flamenco Beach, consistently rated among the world's best beaches:
 
 - **Carlos Rosario Beach**: Tucked away in Culebra, Carlos Rosario Beach offers a peaceful escape from crowded tourist beaches. Top snorkel reef; short hike from Flamenco lot ove
-- **Flamenco Beach**: Flamenco Beach is one of Culebra's most visually stunning coastal destinations. World‑renowned crescent; lifeguards in season; camp area nearby. (Di
+- **Flamenco Beach**: Flamenco Beach is one of Culebra's most visually stunning coastal destinations. World‑renowned crescent; lifeguard coverage not confirmed; camp area nearby. (Di
 - **Isla Culebrita – Tortuga Beach**: Isla Culebrita – Tortuga Beach is one of Culebra's most visually stunning coastal destinations. Boat‑only cay beach with turtles and clear water;
 - **Melones Beach**: Melones Beach is one of Culebra's most visually stunning coastal destinations. Rocky entry with reef; sunset views; near town. (Local guides/OSM)
 - **Playa Brava (Culebra)**: Tucked away in Culebra, Playa Brava (Culebra) offers a peaceful escape from crowded tourist beaches. Remote, wave‑exposed beach; long walk; no facil

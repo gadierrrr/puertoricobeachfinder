@@ -115,7 +115,7 @@ test('guide scroll events initialize on the served guide article', () => {
 // Minimal DOM: `chain` is the clicked element followed by its ancestors.
 function element(chain) {
   const nodes = chain.map(attrs => ({ attrs, getAttribute: k => attrs[k] ?? null, setAttribute: (k, v) => { attrs[k] = v; } }));
-  const matches = (n, s) => s === 'a[href]' ? 'href' in n.attrs : s.slice(1, -1) in n.attrs;
+  const matches = (n, s) => s === 'a[href]' ? 'href' in n.attrs : s === '.bday' ? n.attrs.class === 'bday' : s.slice(1, -1) in n.attrs;
   nodes.forEach((n, i) => { n.closest = s => nodes.slice(i).find(x => matches(x, s)) || null; });
   return nodes[0];
 }
@@ -186,4 +186,73 @@ test('menu search reports before opening a result and skips personal data', asyn
   assert.equal(s.opened(), 1);
   await s.type('me@example.com'); s.on.blur(); await s.type('7875551234'); s.on.blur();
   assert.equal(s.sent.length, 1);
+});
+
+test('an outside link on the planner or compare page counts its site, and stops before other listeners', () => {
+  const visit = (href, chain) => {
+    const app = boot([], new Map(), true, '/compare'), target = element([{ href }, ...chain]);
+    let stopped = false;
+    const event = { type: 'click', button: 0, target, stopImmediatePropagation() { stopped = true; } };
+    for (const handler of app.handlers.click) if (!stopped) handler(event);
+    return { stopped, sent: app.captured.map(e => [e[1], e[2].domain, e[2].url]) };
+  };
+  const place = 'https://www.google.com/maps/place/Flamenco+Beach', mine = [{ class: 'bday' }];
+  assert.deepEqual(visit(place, mine), { stopped: true, sent: [['outbound_click', 'www.google.com', undefined]] });
+  assert.deepEqual(visit('https://www.google.com/maps/dir/?api=1&destination=Flamenco', mine), { stopped: true, sent: [] });
+  assert.deepEqual(visit('/beach/flamenco-beach', mine), { stopped: false, sent: [] });
+  assert.deepEqual(visit(place, []), { stopped: false, sent: [['outbound_click', 'www.google.com', 'www.google.com/maps/place/Flamenco+Beach']] });
+});
+
+// The set-up in components/header.php, run as the page would with $privateAnalyticsTitle filled in.
+function pageAnalytics(title) {
+  const header = fs.readFileSync(require('node:path').join(__dirname, '../components/header.php'), 'utf8');
+  const block = header.match(/window\.BF_PRIVATE_TITLE = <\?=.*?\?>;([\s\S]*?)<\/script>/);
+  assert.ok(block && !block[1].includes('<?'), 'the set-up block has no other server value');
+  const window = { BF_PRIVATE_TITLE: title };
+  let options;
+  // Same realm, so the plain-object check sees the test's objects as the page would its own.
+  new Function('window', 'posthog', block[1])(window, { init: (key, value) => { options = value; } });
+  const send = (event, properties, more) => options.before_send({ event, properties, ...more });
+  return { window, options, send };
+}
+
+test('planner and compare never record a session and send only the page and counts', () => {
+  const page = pageAnalytics('Compare Beaches'), site = 'https://www.example.test';
+  assert.equal(page.options.disable_session_recording, true);
+  assert.equal(page.options.advanced_disable_flags, true, 'that request does not pass before_send');
+  assert.equal(page.options.mask_personal_data_properties, true);
+  for (const name of ['beach', 'beaches', 'from', 'date', 'backup']) assert.ok(page.options.custom_personal_data_properties.includes(name), name);
+  for (const name of ['$snapshot', '$autocapture', '$rageclick', '$dead_click']) assert.equal(page.send(name, {}), null, name);
+
+  const event = page.send('$pageview', {
+    title: 'Flamenco vs Crash Boat', $current_url: site + '/compare?beaches=11,22&from=fajardo&utm_source=mail', $pathname: '/compare',
+    $referrer: site + '/beach/flamenco-beach', $session_entry_url: site + '/es/playa/flamenco-beach?date=2027-01-02',
+    $session_entry_referrer: 'https://search.example/find?q=flamenco', beach_slug: 'flamenco-beach', page_type: 'compare', beach_count: 2,
+    $web_vitals_LCP_event: { value: 900, attribution: { url: '/images/beaches/flamenco-beach.webp' } }
+  }, { $set_once: { $initial_current_url: site + '/beach-day?beach=flamenco-beach&arrive=11:00', $initial_referrer: site + '/beach/flamenco-beach' } });
+  assert.deepEqual(event.properties, {
+    title: 'Compare Beaches', $current_url: site + '/compare?beaches=&from=&utm_source=mail', $pathname: '/compare',
+    $referrer: site + '/', $session_entry_url: site + '/es/playa/?date=', $session_entry_referrer: 'https://search.example/',
+    page_type: 'compare', beach_count: 2, $web_vitals_LCP_event: { value: 900 }
+  });
+  assert.deepEqual(event.$set_once, { $initial_current_url: site + '/beach-day?beach=&arrive=', $initial_referrer: site + '/' });
+});
+
+test('other pages keep their analytics, without a plan carried in an address', () => {
+  const page = pageAnalytics(null), site = 'https://www.example.test';
+  assert.equal(page.options.disable_session_recording, false);
+  assert.equal(page.options.advanced_disable_flags, false);
+  assert.equal(page.options.mask_personal_data_properties, false, 'campaign click ids stay');
+  assert.equal(page.options.autocapture, true);
+  assert.ok(page.send('$snapshot', {}));
+  const sent = page.send('$$heatmap', {
+    title: 'Flamenco Beach', beach_slug: 'flamenco-beach', $referrer: site + '/beach/flamenco-beach',
+    $current_url: site + '/login?redirect=%2Fcompare%3Fbeaches%3D11%252C22%26from%3Dfajardo&step=2',
+    $heatmap_data: { [site + '/?base=ponce']: [1], [site + '/?base=rincon']: [2] }
+  }).properties;
+  assert.deepEqual(sent, {
+    title: 'Flamenco Beach', beach_slug: 'flamenco-beach', $referrer: site + '/beach/flamenco-beach',
+    $current_url: site + '/login?redirect=%2Fcompare%3Fbeaches%3D%26from%3D&step=2',
+    $heatmap_data: { [site + '/?base=']: [1, 2] }
+  });
 });

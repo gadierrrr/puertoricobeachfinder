@@ -4,50 +4,38 @@
  * Rendered inside <main> (header.php output <head>+<body>, nav skipped).
  * In scope from index.php: $siteStats, $publishedCount, $popularBeaches, $lang.
  */
-require_once APP_ROOT . '/inc/beach_score.php';
-require_once APP_ROOT . '/inc/island_chart.php';
+require_once APP_ROOT . '/inc/discovery.php';
 require_once APP_ROOT . '/inc/weather.php';
 
 $lang = $lang ?? (function_exists('getCurrentLanguage') ? getCurrentLanguage() : 'en');
 $isEs = $lang === 'es';
-$rdMapMode = (($viewMode ?? '') === 'map');
 
-// ---- build the beach dataset (real, published) ----
-$rows = query(
-    "SELECT id, slug, name, municipality, cover_image, surf, sargassum, access_label,
-            google_rating, avg_user_rating, google_review_count, safe_for_children, lat, lng
-     FROM beaches
-     WHERE publish_status = 'published' AND (location_type = 'beach' OR location_type IS NULL)"
-);
-attachBeachMetadata($rows);
+// Filters come from the URL so the first page already shows what was asked for;
+// redesign-home.js keeps the URL and the page in step from there.
+$rdState = $rdState ?? discoveryState($_GET);
+$rdMapMode = $rdState['view'] === 'map';
 
-$surfWord = ['calm' => 'flat', 'small' => '1–2 ft', 'medium' => '3–4 ft', 'large' => 'head-high'];
-$regionCounts = array_fill_keys(['metro', 'north', 'west', 'south', 'east', 'cays'], 0);
-$rd = [];
-foreach ($rows as $b) {
-    $sc = computeBeachScore($b, $b['tags'] ?? [], $b['amenities'] ?? []);
-    $region = islandRegionForMunicipality($b['municipality'] ?? '');
-    if ($region) { $regionCounts[$region]++; }
-    $surf = strtolower((string) ($b['surf'] ?? ''));
-    // crowd derived from the seclusion sub-score
-    $secl = 55; foreach ($sc['bars'] as $bar) { if ($bar[0] === 'Seclusion') { $secl = $bar[1]; } }
-    $crowd = $secl >= 74 ? 'low' : ($secl >= 45 ? 'med' : 'high');
-    $imageUrl = function_exists('getBeachImageUrl')
-        ? getBeachImageUrl($b, 'medium')
-        : (($b['cover_image'] ?? '') ?: '/images/beaches/placeholder-beach.webp');
-    $rd[] = [
-        'id' => (string) $b['id'], 'n' => $b['name'], 'slug' => $b['slug'], 'm' => $b['municipality'],
-        'rg' => $region, 'img' => $imageUrl,
-        'sc' => $sc['overall'], 'rt' => round((float) $sc['rating'], 1),
-        'water' => $surf ?: 'calm', 'surf' => $surfWord[$surf] ?? 'flat', 'crowd' => $crowd,
-        'bars' => $sc['bars'], 't' => array_values($b['tags'] ?? []),
-        'lat' => (float) ($b['lat'] ?? 0), 'lng' => (float) ($b['lng'] ?? 0),
-    ];
+// Favorites for the tile hearts. index.php's lookup runs before header.php
+// starts the session, so query here now that the session is active.
+$favIds = [];
+if (isAuthenticated() && !empty($_SESSION['user_id'])) {
+    $favIds = array_map('strval', array_column(
+        query('SELECT beach_id FROM user_favorites WHERE user_id = :user_id', [':user_id' => $_SESSION['user_id']]),
+        'beach_id'
+    ));
 }
-// default order: Beach Score desc
-usort($rd, fn($a, $b) => $b['sc'] <=> $a['sc']);
+
+$rd = discoveryRows();
+$rdCtx = discoveryContext($lang, $favIds);
+$rdT = $rdCtx['i18n'];
+$rdList = discoveryResults($rd, $rdState);
+$rdFiltered = discoveryActive($rdState) !== [];
 $total = count($rd);
 $municipios = count(array_unique(array_column($rd, 'm')));
+$regionCounts = array_fill_keys(DISCOVERY_REGIONS, 0);
+foreach ($rd as $b) {
+    if ($b['rg']) { $regionCounts[$b['rg']]++; }
+}
 
 // Hero category chips mirror the classic homepage category copy. Each one is
 // still backed by a real tag so the JS filter works.
@@ -63,19 +51,13 @@ $chipLabels = [
     'scenic' => __('tags.scenic'),
 ];
 
-// Strings shared between the PHP-rendered first page of tiles and the JS
-// re-renders (filters, sort, load-more) — keep the two in sync.
+// Strings redesign-home.js needs beyond the shared discovery copy.
 $rdI18n = [
     'beach' => $isEs ? 'playa' : 'beach',
     'beaches' => $isEs ? 'playas' : 'beaches',
-    'viewBeach' => $isEs ? 'Ver playa →' : 'View beach →',
-    'noMatch' => $isEs ? 'Ninguna playa coincide — prueba otra costa o búsqueda.' : 'No beaches match — try another coast or search.',
     'findYourBeach' => $isEs ? 'Encuentra tu playa' : 'Find your beach',
     'wholeIsland' => $isEs ? 'Toda la isla' : 'The whole island',
     'byCoast' => $isEs ? 'Filtrado por costa' : 'Filtered by coast',
-    'manyMunicipios' => $isEs ? '· varios municipios' : '· many municipalities',
-    'municipalities' => $isEs ? 'municipios' : 'municipalities',
-    'save' => $isEs ? 'Guardar' : 'Save',
     'beachScore' => $isEs ? 'Puntaje' : 'Score',
     'showMore' => $isEs ? 'Ver 12 más' : 'Show 12 more',
     'showRemaining' => $isEs ? 'Quedan %s de %s playas' : '%s of %s beaches left',
@@ -86,28 +68,16 @@ $rdI18n = [
     'mapIntro' => $isEs ? 'Explora playas por costa, pueblo y ambiente sin salir del mapa.' : 'Explore beaches by coast, town, and vibe without leaving the map.',
     'mapSearch' => $isEs ? 'Buscar en el mapa...' : 'Search the map...',
     'mapAllCoasts' => $isEs ? 'Todas las costas' : 'All coasts',
-    'mapSelected' => $isEs ? 'Seleccionada' : 'Selected',
-    'mapOpen' => $isEs ? 'Abrir playa' : 'Open beach',
     'mapClusterHint' => $isEs ? 'Mostrando costas. Elige una costa o busca una playa para ver puntos individuales.' : 'Showing coast groups. Pick a coast or search a beach to reveal individual points.',
     'mapPinHint' => $isEs ? 'Mostrando playas individuales en el mapa.' : 'Showing individual beaches on the map.',
-    'mapBest' => $isEs ? 'mejor' : 'best',
     'nearMe' => $isEs ? '⌖ Cerca de mí' : '⌖ Near me',
     'useMyLocation' => $isEs ? '⌖ Cerca de mí' : '⌖ Use my location',
     'locating' => $isEs ? '⌖ Ubicando…' : '⌖ Locating…',
-    'overall' => $isEs ? '⭐ General' : '⭐ Overall',
-    'water' => ['calm' => $isEs ? 'calmada' : 'calm', 'small' => $isEs ? 'suave' : 'small', 'medium' => $isEs ? 'media' : 'medium', 'large' => $isEs ? 'fuerte' : 'large'],
-    'crowd' => ['low' => $isEs ? 'poco' : 'low', 'med' => $isEs ? 'medio' : 'med', 'high' => $isEs ? 'mucho' : 'high'],
-    'barLabels' => [
-        'Calm water' => $isEs ? '🌊 Calma' : '🌊 Calm', 'Snorkeling' => '🤿 Snorkel',
-        'Seclusion' => $isEs ? '🌾 Tranquila' : '🌾 Quiet', 'Family' => $isEs ? '👨‍👩‍👧 Familia' : '👨‍👩‍👧 Family',
-        'Facilities' => $isEs ? '🚻 Servicios' : '🚻 Facilities',
-    ],
 ];
-$regionNames = [
-    'north' => $isEs ? 'Costa Norte' : 'North Coast', 'metro' => $isEs ? 'Metro · San Juan' : 'Metro · San Juan',
-    'west' => 'Porta del Sol', 'south' => $isEs ? 'Costa Sur' : 'South Coast',
-    'east' => $isEs ? 'Este · Fajardo' : 'East · Fajardo', 'cays' => $isEs ? 'Los Cayos' : 'The Cays',
-];
+$rdCount = static fn(int $n): string => number_format($n) . ' ' . $rdI18n[$n === 1 ? 'beach' : 'beaches'];
+$rdMapUrl = discoveryUrl($rdState, $lang, ['view' => 'map']);
+$rdListUrl = discoveryUrl($rdState, $lang, ['view' => 'list']);
+$rdEmpty = $rdList ? '' : discoveryEmpty($rd, $rdState, $rdCtx);
 $regionShortNames = [
     'north' => $isEs ? 'Norte' : 'North',
     'metro' => 'Metro',
@@ -122,27 +92,7 @@ $heroSuggestions = [
     ['label' => $isEs ? 'Snorkel' : 'Snorkeling', 'tag' => 'snorkeling'],
     ['label' => $isEs ? 'Agua calmada' : 'Calm water', 'sort' => 'calm'],
 ];
-$beachUrlPrefix = $isEs ? '/es/playa/' : '/beach/';
-
-/** Server-rendered beach tile — MUST mirror tile() in redesign-home.js. */
-$rdTile = function (array $b, int $rank) use ($rdI18n, $beachUrlPrefix, &$favIds): string {
-    $url = $beachUrlPrefix . $b['slug'];
-    // Honest signals only: the corner badge and hover show the real Google
-    // rating (never the internal heuristic score, which stays ranking-only).
-    $rt = !empty($b['rt']) ? number_format($b['rt'], 1) : '';
-    $fav = in_array($b['id'], $favIds, true);
-    return '<div class="btile">'
-        . '<a class="btile-link" href="' . h($url) . '">'
-        . '<div class="btile-photo" style="background-image:url(\'' . h($b['img']) . '\')"></div><div class="btile-grad"></div>'
-        . '<div class="btile-rest"><div class="bt-top"><span class="bt-rank">' . $rank . '</span>'
-        . ($rt !== '' ? '<span class="bt-score-mini">⭐ ' . $rt . '</span>' : '')
-        . '</div>'
-        . '<div class="bt-name">' . h($b['n']) . '</div><div class="bt-muni">' . h($b['m']) . '</div>'
-        . '<div class="bt-rest-stats"><span>🌊 ' . h($rdI18n['water'][$b['water']] ?? $b['water']) . '</span><span>👥 ' . h($rdI18n['crowd'][$b['crowd']] ?? $b['crowd']) . '</span></div></div>'
-        . '<div class="btile-hover"><div class="bt-hovtop"><span>' . ($rt !== '' ? '⭐ ' . $rt . ' Google' : h($b['m'])) . '</span></div>'
-        . '<span class="bt-view">' . h($rdI18n['viewBeach']) . '</span></div></a>'
-        . '<button class="bt-fav' . ($fav ? ' on' : '') . '" type="button" data-id="' . h($b['id']) . '" title="' . h($rdI18n['save']) . '">' . ($fav ? '♥' : '♡') . '</button></div>';
-};
+$beachUrlPrefix = $rdCtx['prefix'];
 
 // island-representative conditions (San Juan) — cached
 $w = null; try { $w = getWeatherForLocation(18.46, -66.11); } catch (\Throwable $e) {}
@@ -159,36 +109,6 @@ $regionMeta = [
 $popular = array_slice($popularBeaches ?? [], 0, 3);
 $rdBySlug = [];
 foreach ($rd as $b) { $rdBySlug[$b['slug']] = $b; }
-$barValue = static function (array $b, string $label): int {
-    foreach ($b['bars'] as $bar) {
-        if (($bar[0] ?? '') === $label) { return (int) ($bar[1] ?? 0); }
-    }
-    return 0;
-};
-$pickByBar = static function (array $items, string $label, array $exclude = []) use ($barValue): ?array {
-    $pool = array_values(array_filter($items, static fn($b) => !in_array($b['id'], $exclude, true)));
-    usort($pool, static function ($a, $b) use ($label, $barValue) {
-        $cmp = $barValue($b, $label) <=> $barValue($a, $label);
-        return $cmp !== 0 ? $cmp : (($b['sc'] ?? 0) <=> ($a['sc'] ?? 0));
-    });
-    return $pool[0] ?? null;
-};
-$todayPicks = [];
-$usedPickIds = [];
-foreach ([
-    ['Calm water', $isEs ? 'Agua calmada' : 'Calm water', $isEs ? 'Mejor opción para un baño fácil.' : 'Best shot for an easier swim.'],
-    ['Family', $isEs ? 'Familias' : 'Families', $isEs ? 'Mezcla agua tranquila, acceso y servicios.' : 'Balances calmer water, access, and facilities.'],
-    ['Snorkeling', $isEs ? 'Snorkel' : 'Snorkeling', $isEs ? 'Mejor potencial para agua clara y arrecife.' : 'Best clear-water and reef potential.'],
-] as $pickMeta) {
-    $picked = $pickByBar($rd, $pickMeta[0], $usedPickIds);
-    if ($picked) {
-        $picked['pick_label'] = $pickMeta[1];
-        $picked['pick_reason'] = $pickMeta[2];
-        $picked['pick_score'] = $barValue($picked, $pickMeta[0]);
-        $todayPicks[] = $picked;
-        $usedPickIds[] = $picked['id'];
-    }
-}
 $windSpeed = isset($wc['wind_speed']) ? (int) round((float) $wc['wind_speed']) : null;
 $weatherTemp = isset($wc['temperature']) ? (int) round((float) $wc['temperature']) : null;
 $weatherDesc = trim((string) ($wc['description'] ?? ''));
@@ -226,7 +146,6 @@ $popularReason = static function (array $b) use ($isEs): string {
     return $isEs ? 'Muy reseñada' : 'Highly reviewed';
 };
 $calmUrl = getLocalizedTagPageUrl('calm-waters', $lang);
-$mapUrl = ($isEs ? '/es/' : '/') . '?view=map';
 $guideCards = [
     ['slug' => 'snorkeling-guide', 'type' => 'Guide', 'emoji' => '🤿', 'title' => 'Best Snorkeling Spots & What to Bring', 'desc' => 'Crystal-clear waters, vibrant reefs, and the gear you need.'],
     ['slug' => 'surfing-guide', 'type' => 'Guide', 'emoji' => '🏄‍♂️', 'title' => 'Surfing Puerto Rico: A Complete Guide', 'desc' => 'From beginner breaks to world-class waves across the island.'],
@@ -234,15 +153,18 @@ $guideCards = [
     ['slug' => 'beach-safety-tips', 'type' => 'Safety', 'emoji' => '🛟', 'title' => 'Beach Safety Tips for Visitors', 'desc' => 'Currents, sun protection, and local safety guidelines.'],
 ];
 
-// Favorites for the tile hearts. index.php's lookup runs before header.php
-// starts the session, so re-query here now that the session is active.
-$favIds = [];
-if (isAuthenticated() && !empty($_SESSION['user_id'])) {
-    $favIds = array_map('strval', array_column(
-        query('SELECT beach_id FROM user_favorites WHERE user_id = :user_id', [':user_id' => $_SESSION['user_id']]),
-        'beach_id'
-    ));
-}
+$rdSortOptions = static function () use ($rdState, $rdT, $isEs): void {
+    foreach ([
+        'score' => $isEs ? 'Orden: Puntuación' : 'Sort: Beach Score',
+        'rating' => $isEs ? 'Mejor calificadas' : 'Top rated',
+        'calm' => $isEs ? 'Aguas más calmadas' : 'Calmest water',
+        'crowd' => $isEs ? 'Menos gentío' : 'Least crowded',
+        'closest' => $rdT['sort_closest'],
+    ] as $value => $label) {
+        echo '<option value="' . $value . '"' . ($rdState['sort'] === $value ? ' selected' : '')
+            . ($value === 'closest' && $rdState['base'] === '' ? ' hidden disabled' : '') . '>' . h($label) . '</option>';
+    }
+};
 
 // ---- homepage design settings (admin-editable: /admin/homepage-design) ----
 require_once APP_ROOT . '/inc/settings.php';
@@ -279,21 +201,20 @@ $stickerSvg = [
         <h1><?= h($rdI18n['mapTitle']) ?></h1>
         <p><?= h($rdI18n['mapIntro']) ?></p>
       </div>
-      <a class="mapview-back" href="<?= h(routeUrl('home', $lang)) ?>#beaches"><?= h($rdI18n['browseDirectory']) ?></a>
+      <a class="mapview-back" href="<?= h($rdListUrl) ?>#beaches" data-rd-link="list"><?= h($rdI18n['browseDirectory']) ?></a>
     </div>
     <div class="mapview-shell" id="rdMapView">
       <section class="mapview-map" aria-label="<?= h($rdI18n['mapTitle']) ?>">
         <div class="mapview-toolbar">
           <div class="dir-search map-search">
             <svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3" stroke-linecap="round"/></svg>
-            <input id="rdMapSearch" placeholder="<?= h($rdI18n['mapSearch']) ?>" aria-label="<?= h($rdI18n['mapSearch']) ?>">
+            <input id="rdMapSearch" value="<?= h($rdState['q']) ?>" placeholder="<?= h($rdI18n['mapSearch']) ?>" aria-label="<?= h($rdI18n['mapSearch']) ?>">
           </div>
           <select class="dir-select" id="rdMapSort" aria-label="<?= h($isEs ? 'Ordenar mapa' : 'Sort map') ?>">
-            <option value="rating"><?= h($isEs ? 'Mejor calificadas' : 'Top rated') ?></option>
-            <option value="calm"><?= h($isEs ? 'Agua calmada' : 'Calmest water') ?></option>
-            <option value="crowd"><?= h($isEs ? 'Menos gentío' : 'Least crowded') ?></option>
+            <?php $rdSortOptions(); ?>
           </select>
         </div>
+        <?php include APP_ROOT . '/components/redesign/discovery-filters.php'; ?>
         <p class="map-mode-note" id="rdMapModeNote"><?= h($rdI18n['mapClusterHint']) ?></p>
         <div class="mapcanvas">
           <svg class="mapcanvas-chart" viewBox="0 0 560 360" role="img" aria-hidden="true">
@@ -309,28 +230,32 @@ $stickerSvg = [
             <path class="island" d="<?= ISLAND_CHART_ISLAND_D ?>"/>
             <path class="cay" d="<?= ISLAND_CHART_CUL_D ?>"/><path class="cay" d="<?= ISLAND_CHART_VIE_D ?>"/>
           </svg>
-          <div class="map-pin-layer" id="rdMapPins" aria-label="<?= h($isEs ? 'Marcadores de playas' : 'Beach markers') ?>"></div>
+          <div class="map-pin-layer" id="rdMapPins" role="group" aria-label="<?= h($isEs ? 'Marcadores de playas' : 'Beach markers') ?>"></div>
+          <div class="map-zoom" role="group" aria-label="<?= h($rdI18n['mapTitle']) ?>">
+            <button type="button" data-map-zoom="in" aria-label="<?= h($rdT['map_zoom_in']) ?>">+</button>
+            <button type="button" data-map-zoom="out" aria-label="<?= h($rdT['map_zoom_out']) ?>">−</button>
+            <button type="button" data-map-zoom="reset" aria-label="<?= h($rdT['map_reset']) ?>" title="<?= h($rdT['map_reset']) ?>">⤢</button>
+          </div>
+          <div class="map-preview" id="rdMapPreview" hidden></div>
         </div>
         <div class="mapview-regions" role="group" aria-label="<?= h($isEs ? 'Filtrar por región' : 'Filter by region') ?>">
-          <button type="button" class="map-region is-on" data-map-region=""><?= h($rdI18n['mapAllCoasts']) ?></button>
+          <button type="button" class="map-region<?= $rdState['region'] === '' ? ' is-on' : '' ?>" data-map-region="" aria-pressed="<?= $rdState['region'] === '' ? 'true' : 'false' ?>"><?= h($rdI18n['mapAllCoasts']) ?></button>
           <?php foreach ($regionShortNames as $key => $label): ?>
-          <button type="button" class="map-region" data-map-region="<?= h($key) ?>"><?= h($label) ?></button>
+          <button type="button" class="map-region<?= $rdState['region'] === $key ? ' is-on' : '' ?>" data-map-region="<?= h($key) ?>" aria-pressed="<?= $rdState['region'] === $key ? 'true' : 'false' ?>"><?= h($label) ?></button>
           <?php endforeach; ?>
         </div>
       </section>
-      <aside class="mapview-list" aria-live="polite">
+      <aside class="mapview-list" aria-label="<?= h($rdI18n['beaches']) ?>">
         <div class="mapview-list-head">
-          <span id="rdMapCount"><?= number_format($total) ?> <?= h($rdI18n['beaches']) ?></span>
-          <small id="rdMapSummary"><?= h($rdI18n['wholeIsland']) ?></small>
+          <span id="rdMapCount" role="status"><?= h($rdCount(count($rdList))) ?></span>
+          <small id="rdMapSummary"><?= h($rdT['region'][$rdState['region']] ?? $rdI18n['wholeIsland']) ?></small>
         </div>
-        <div id="rdMapList" class="mapview-results">
-          <?php foreach (array_slice($rd, 0, 8) as $i => $b): ?>
-          <a class="map-result" href="<?= h($beachUrlPrefix . $b['slug']) ?>" data-id="<?= h($b['id']) ?>">
-            <span class="map-result-rank"><?= $i + 1 ?></span>
-            <span class="map-result-copy"><b><?= h($b['n']) ?></b><small><?= h($b['m']) ?><?= !empty($b['rt']) ? ' · ★ ' . number_format($b['rt'], 1) : '' ?></small></span>
-          </a>
-          <?php endforeach; ?>
-        </div>
+        <button type="button" class="map-all" id="rdMapAll" hidden></button>
+        <div id="rdMapList" class="mapview-results"><?php
+          foreach (array_slice($rdList, 0, $rdState['n']) as $i => $b) { echo discoveryMapRow($b, $i + 1, $rdState, $rdCtx); }
+          echo $rdEmpty;
+        ?></div>
+        <button type="button" class="map-more" id="rdMapMore"<?= count($rdList) > $rdState['n'] ? '' : ' hidden' ?>><?= h($rdI18n['showMore']) ?></button>
       </aside>
     </div>
   </div>
@@ -358,9 +283,9 @@ $stickerSvg = [
         <p class="eyebrow"><?= h(__('pages.home.hero_eyebrow')) ?></p>
         <h1 class="headline"><?= h(__('pages.home.hero_headline_1')) ?><br><span class="em"><?= h(__('pages.home.hero_headline_2')) ?></span></h1>
         <p class="lede"><?= h(__('pages.home.hero_subtitle', ['count' => number_format($total)])) ?></p>
-        <form class="search hero-search" role="search">
+        <form class="search hero-search" role="search" action="<?= h(routeUrl('home', $lang)) ?>">
           <svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3" stroke-linecap="round"/></svg>
-          <input id="heroSearch" type="text" placeholder="<?= h($isEs ? 'Busca playas, pueblos o actividades' : 'Search beaches, towns, or activities') ?>" aria-label="<?= h(__('common.search')) ?>">
+          <input id="heroSearch" name="q" type="text" value="<?= h($rdState['q']) ?>" placeholder="<?= h($isEs ? 'Busca playas, pueblos o actividades' : 'Search beaches, towns, or activities') ?>" aria-label="<?= h(__('common.search')) ?>">
           <button id="heroSearchGo" type="submit" aria-label="<?= h(__('common.search')) ?>">→</button>
         </form>
         <div class="hero-quick">
@@ -385,7 +310,7 @@ $stickerSvg = [
           <span class="vibe-label"><?= h($isEs ? 'Explora por ambiente' : 'Browse by vibe') ?></span>
           <div class="chips" role="group" aria-label="<?= h($isEs ? 'Filtrar por actividad' : 'Filter by activity') ?>">
             <?php foreach ($chipTags as $chipTag): ?>
-            <button class="chip" type="button" data-tag="<?= h($chipTag) ?>" aria-pressed="false"><?= h($chipLabels[$chipTag] ?? __('tags.' . $chipTag)) ?></button>
+            <button class="chip" type="button" data-tag="<?= h($chipTag) ?>" aria-pressed="<?= in_array($chipTag, $rdState['tags'], true) ? 'true' : 'false' ?>"><?= h($chipLabels[$chipTag] ?? __('tags.' . $chipTag)) ?></button>
             <?php endforeach; ?>
           </div>
         </div>
@@ -412,8 +337,8 @@ $stickerSvg = [
           <g class="marker" id="rdMarker"><circle class="ring" id="rdRing" cx="0" cy="0" r="6"/><circle class="pin" id="rdPin" cx="0" cy="0" r="4.2"/></g>
           </svg>
           <?php foreach ($regionMeta as $key => $m): ?>
-          <button class="region<?= $key === 'cays' ? ' cays' : '' ?>" data-region="<?= $key ?>" data-pt="<?= $m[3][0] ?>,<?= $m[3][1] ?>" style="left:<?= $m[1] ?>;top:<?= $m[2] ?>" aria-pressed="false">
-            <span class="rname"><span class="rfull"><?= h($regionNames[$key] ?? $m[0]) ?></span><span class="rshort"><?= h($regionShortNames[$key] ?? ($regionNames[$key] ?? $m[0])) ?></span></span><span class="rcount"><?= $regionCounts[$key] ?> <?= h($rdI18n['beaches']) ?></span>
+          <button class="region<?= $key === 'cays' ? ' cays' : '' ?>" data-region="<?= $key ?>" data-pt="<?= $m[3][0] ?>,<?= $m[3][1] ?>" style="left:<?= $m[1] ?>;top:<?= $m[2] ?>" aria-pressed="<?= $rdState['region'] === $key ? 'true' : 'false' ?>">
+            <span class="rname"><span class="rfull"><?= h($rdT['region'][$key]) ?></span><span class="rshort"><?= h($regionShortNames[$key]) ?></span></span><span class="rcount"><?= $regionCounts[$key] ?> <?= h($rdI18n['beaches']) ?></span>
           </button>
           <?php endforeach; ?>
         </div>
@@ -427,28 +352,31 @@ $stickerSvg = [
 <div class="wrap">
 <section id="beaches" class="beachdir">
   <div class="dir-head">
-    <div><span class="sub" id="rdDirSub"><?= h($rdI18n['wholeIsland']) ?></span><h2 id="rdDirTitle"><?= h($rdI18n['findYourBeach']) ?></h2></div>
-    <span class="dir-count" id="rdDirCount"><?= number_format($total) ?> <?= h($rdI18n['beaches']) ?></span>
+    <div><span class="sub" id="rdDirSub"><?= h($rdState['region'] !== '' ? $rdI18n['byCoast'] : $rdI18n['wholeIsland']) ?></span><h2 id="rdDirTitle"><?= h($rdT['region'][$rdState['region']] ?? $rdI18n['findYourBeach']) ?></h2></div>
+    <span class="dir-count" id="rdDirCount"<?= $rdMapMode ? '' : ' role="status"' ?>><?= h($rdCount(count($rdList))) ?></span>
   </div>
   <div class="dir-toolbar">
-    <div class="dir-search"><svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3" stroke-linecap="round"/></svg><input id="rdSearch" placeholder="<?= h($isEs ? 'Busca una playa o pueblo…' : 'Search a beach or town…') ?>" aria-label="<?= h($isEs ? 'Buscar playas' : 'Search beaches') ?>"></div>
+    <div class="dir-search"><svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3" stroke-linecap="round"/></svg><input id="rdSearch" value="<?= h($rdState['q']) ?>" placeholder="<?= h($isEs ? 'Busca una playa o pueblo…' : 'Search a beach or town…') ?>" aria-label="<?= h($isEs ? 'Buscar playas' : 'Search beaches') ?>"></div>
     <select class="dir-select" id="rdSort" aria-label="<?= h($isEs ? 'Ordenar playas' : 'Sort beaches') ?>">
-      <option value="score"><?= h($isEs ? 'Orden: Puntuación' : 'Sort: Beach Score') ?></option>
-      <option value="rating"><?= h($isEs ? 'Mejor calificadas' : 'Top rated') ?></option>
-      <option value="calm"><?= h($isEs ? 'Aguas más calmadas' : 'Calmest water') ?></option>
-      <option value="crowd"><?= h($isEs ? 'Menos gentío' : 'Least crowded') ?></option>
+      <?php $rdSortOptions(); ?>
     </select>
+    <?php if (!$rdMapMode) { include APP_ROOT . '/components/redesign/discovery-filters.php'; } ?>
   </div>
+  <?php $rdPicks = discoveryPicksHtml($rdList, $rdState, $rdCtx); ?>
+  <div class="rd-picks" id="rdPicks"<?= $rdPicks === '' ? ' hidden' : '' ?>><?= $rdPicks ?></div>
   <div class="dir-body">
     <div>
       <div class="dir-grid" id="rdGrid"><?php
-        // First page server-rendered so the beach links are crawlable without
-        // JS; redesign-home.js re-renders the same markup on filter/sort.
-        foreach (array_slice($rd, 0, 9) as $i => $b) { echo $rdTile($b, $i + 1); }
+        // Server-rendered so the beach links are crawlable without JS and the
+        // page has its full height when a visitor comes back to it.
+        // redesign-home.js draws the same markup when a filter changes.
+        foreach (array_slice($rdList, 0, $rdState['n']) as $i => $b) { echo discoveryTile($b, $i + 1, $rdState, $rdCtx); }
+        echo $rdEmpty;
+        $rdLeft = max(0, count($rdList) - $rdState['n']);
       ?></div>
-      <div class="dir-more">
+      <div class="dir-more"<?= $rdLeft ? '' : ' hidden' ?>>
         <button id="rdMore"><?= h($rdI18n['showMore']) ?></button>
-        <p id="rdMoreNote"><?= h(sprintf($rdI18n['showRemaining'], number_format(max(0, $total - 9)), number_format($total))) ?></p>
+        <p id="rdMoreNote"><?= h(sprintf($rdI18n['showRemaining'], number_format($rdLeft), number_format(count($rdList)))) ?></p>
       </div>
     </div>
     <aside class="dir-side">
@@ -460,21 +388,11 @@ $stickerSvg = [
           <?php endif; ?>
         </div>
         <p class="today-read"><?= h($todayRead) ?></p>
-        <div class="today-picks">
-          <?php foreach ($todayPicks as $pick): ?>
-          <a class="today-pick" href="<?= h($beachUrlPrefix . $pick['slug']) ?>">
-            <span class="pick-score"><?= (int) $pick['pick_score'] ?></span>
-            <span class="pick-copy">
-              <b><?= h($pick['pick_label']) ?></b>
-              <strong><?= h($pick['n']) ?></strong>
-              <small><?= h($pick['m']) ?> · <?= h($pick['pick_reason']) ?></small>
-            </span>
-          </a>
-          <?php endforeach; ?>
-        </div>
+        <p class="today-scope" id="rdTodayScope"><?= h($rdT[$rdFiltered ? 'today_scope' : 'today_all']) ?></p>
+        <div class="today-picks" id="rdToday"><?= discoveryTodayHtml($rdList, $rdState, $rdCtx) ?></div>
         <div class="decision-actions">
           <a href="<?= h($calmUrl) ?>"><?= h($isEs ? 'Ver aguas calmadas' : 'Find calm water') ?></a>
-          <a href="<?= h($mapUrl) ?>"><?= h($isEs ? 'Abrir mapa' : 'Open map') ?></a>
+          <a href="<?= h($rdMapUrl) ?>" data-rd-link="map"><?= h($isEs ? 'Abrir mapa' : 'Open map') ?></a>
         </div>
       </div>
       <div class="card-w decision-card"><h4><?= h($isEs ? 'Populares ahora' : 'Popular now') ?></h4>
@@ -553,17 +471,22 @@ $stickerSvg = [
 </div>
 
 <script <?= cspNonceAttr() ?>>
-window.RD_BEACHES = <?= json_encode($rd, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
+window.RD_BEACHES = <?= json_encode($rd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
 window.RD_CFG = <?= json_encode([
-    'urlPrefix' => $beachUrlPrefix,
+    'state' => $rdState,
+    'prefix' => $beachUrlPrefix,
+    'planner' => $rdCtx['planner'],
+    'home' => ['en' => routeUrl('home', 'en'), 'es' => routeUrl('home', 'es')],
     'authed' => isAuthenticated(),
     'csrf' => function_exists('csrfToken') ? csrfToken() : '',
     'favs' => $favIds,
-    'i18n' => $rdI18n,
-    'regionNames' => $regionNames,
-], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
+    'travel' => travelClientConfig(),
+    'i18n' => $rdI18n + $rdT,
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
 </script>
-<script <?= cspNonceAttr() ?> src="/assets/js/redesign-home.js?v=19"></script>
+<script <?= cspNonceAttr() ?> src="/assets/js/beach-travel.js?v=1"></script>
+<script <?= cspNonceAttr() ?> src="/assets/js/discovery-core.js?v=1"></script>
+<script <?= cspNonceAttr() ?> src="/assets/js/redesign-home.js?v=20"></script>
 <?php if ($hpEditor): ?>
 <!-- Admin homepage-design editor preview (loaded only inside /admin/homepage-design iframe) -->
 <script <?= cspNonceAttr() ?> src="/assets/js/redesign-editor-preview.js?v=1"></script>

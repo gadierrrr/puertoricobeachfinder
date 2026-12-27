@@ -8,13 +8,13 @@ return [
 
     'why_pr' => '
 <h2 id="why-pr" class="text-3xl font-bold text-gray-900 mt-12 mb-6">Why Puerto Rico for Families?</h2>
-<ul class="list-disc list-inside space-y-3 text-gray-700 mb-6"><li><strong>No passport needed</strong> for U.S. citizens—easy travel</li><li><strong>Short flights</strong> from East Coast (3-4 hours)</li><li><strong>English widely spoken</strong> alongside Spanish</li><li><strong>Family-friendly culture</strong>—locals love children</li><li><strong>Safe swimming beaches</strong> with lifeguards and facilities</li><li><strong>Variety beyond beaches</strong>—rainforest, history, caves, bioluminescence</li><li><strong>Familiar infrastructure</strong>—chain hotels, U.S. brands, easy navigation</li></ul>',
+<ul class="list-disc list-inside space-y-3 text-gray-700 mb-6"><li><strong>No passport needed</strong> for U.S. citizens—easy travel</li><li><strong>Short flights</strong> from East Coast (3-4 hours)</li><li><strong>English widely spoken</strong> alongside Spanish</li><li><strong>Family-friendly culture</strong>—locals love children</li><li><strong>Public balnearios</strong> with facilities and swim areas usually staffed in operating hours</li><li><strong>Variety beyond beaches</strong>—rainforest, history, caves, bioluminescence</li><li><strong>Familiar infrastructure</strong>—chain hotels, U.S. brands, easy navigation</li></ul>',
 
     'best_beaches' => '
 <h2 id="best-beaches" class="text-3xl font-bold text-gray-900 mt-12 mb-6">Best Family-Friendly Beaches</h2>',
 
     'best_beaches_after' => '
-<p class="mb-4"><strong>Key features for family beaches:</strong> Lifeguards on duty, calm shallow water, restrooms and showers, food vendors or nearby restaurants, shade (trees or rentals), parking, and easy access.</p>',
+<p class="mb-4"><strong>Key features for family beaches:</strong> A lifeguard on duty that day, calm shallow water, restrooms and showers, food vendors or nearby restaurants, shade (trees or rentals), parking, and easy access.</p>',
 
     'where_stay' => '
 <h2 id="where-stay" class="text-3xl font-bold text-gray-900 mt-12 mb-6">Where to Stay with Families</h2>

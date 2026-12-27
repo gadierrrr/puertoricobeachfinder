@@ -1,0 +1,125 @@
+<?php
+// Visitor-experience copy (discovery), loaded as __('discovery.*').
+// The same strings render the first page in PHP and every later change in
+// public/assets/js/discovery-core.js. Placeholders are :name style.
+return [
+    // Header, menus and footer
+    'menu_plan' => 'Planifica tu día',
+    'nav_compare' => 'Comparar playas',
+    'nav_planner' => 'Playas guardadas y plan del día',
+    'switch_language' => 'Switch to English',
+
+    // Trip filters
+    'filters' => 'Filtros de viaje',
+    'filters_on' => ':count en uso',
+    'base' => 'Te quedas cerca de',
+    'base_any' => 'Cualquier lugar',
+    'max' => 'Tiempo en carro',
+    'max_any' => 'Cualquiera',
+    'max_option' => 'Hasta :min min',
+    'max_needs_base' => 'Elige dónde te quedas para filtrar por tiempo en carro.',
+    'activity' => 'Actividad y grupo',
+    'must_have' => 'Imprescindible',
+    'need' => [
+        'restrooms' => 'Baños',
+        'parking' => 'Estacionamiento',
+        'lifeguard' => 'Salvavidas',
+        'showers' => 'Duchas',
+        'food' => 'Comida',
+        'shade' => 'Sombra',
+    ],
+    'filters_note' => 'Lo imprescindible muestra solo playas cuya ficha lo incluye. Una playa que no aparece podría tenerlo; no lo hemos confirmado. Los tiempos en carro son estimados aproximados según la distancia en línea recta, no una ruta, y excluyen los lugares que requieren ferry, vuelo o bote.',
+    'apply' => 'Ver playas',
+    'sort_closest' => 'Más cerca de tu base',
+
+    // Active filters
+    'region' => [
+        'north' => 'Costa Norte', 'metro' => 'Metro · San Juan', 'west' => 'Porta del Sol',
+        'south' => 'Costa Sur', 'east' => 'Este · Fajardo', 'cays' => 'Los Cayos',
+    ],
+    'active' => 'Filtros activos',
+    'chip_base' => 'Desde :base',
+    'chip_max' => 'Hasta :min min en carro',
+    'chip_near' => 'Cerca de tu ubicación',
+    'remove' => 'Quitar filtro: :label',
+    'clear_all' => 'Borrar todo',
+    'none' => 'Ninguna playa cumple con todos estos filtros.',
+    'drop' => 'Quita “:label” para ver :count',
+    'none_reset' => 'Borrar todos los filtros',
+
+    // Cards
+    'water' => ['calm' => 'calmada', 'small' => 'suave', 'medium' => 'media', 'large' => 'fuerte'],
+    'crowd' => ['low' => 'poco', 'med' => 'medio', 'high' => 'mucho'],
+    'reviews' => 'reseñas de Google',
+    'by_road' => 'Se llega por carretera',
+    'walk_in' => 'Se llega caminando desde la carretera',
+    'boat_only' => 'Solo en bote',
+    'crossing_to' => 'Ferry o vuelo a :place',
+    'crossing_from' => 'Ferry o vuelo desde :place',
+    'drive_from' => 'Unos :min–:max min en carro desde :base',
+    'listed' => 'En la ficha: :items',
+    'not_listed' => 'Servicios sin confirmar',
+    'fact' => [
+        'p' => 'estacionamiento',
+        'r' => 'baños',
+        's' => 'duchas',
+        'l' => 'salvavidas',
+        'f' => 'comida',
+        'h' => 'sombra',
+    ],
+    'save' => 'Guardar :name',
+    'saved' => 'Quitar :name de guardadas',
+    'saved_toast' => 'Guardada en este dispositivo',
+    'unsaved_toast' => 'Quitada de tus playas guardadas',
+    'compare' => 'Comparar',
+    'comparing' => 'Comparando',
+    'compare_add' => 'Añadir :name a la comparación',
+    'compare_remove' => 'Quitar :name de la comparación',
+    'compare_full' => 'Puedes comparar hasta 3 playas',
+
+    // Picks
+    'picks' => 'Opciones según tus filtros',
+    'pick_best' => 'Mejor opción',
+    'pick_both' => 'Mejor opción y más cercana',
+    'pick_closest' => 'Más cercana',
+    'pick_backup' => 'Alternativa',
+    'why_rank' => 'Primera entre :count opciones',
+    'why_rank_within' => 'Primera entre :count opciones a unos :min min o menos',
+    'why_only' => 'La única opción',
+    'why_only_within' => 'La única opción a unos :min min o menos',
+    'why_only_drive' => 'La única opción a la que puedes llegar en carro',
+    'why_nearest' => 'El trayecto estimado más corto desde :base',
+    'why_elsewhere' => 'En :place, por si :other no funciona',
+    'but_farther' => 'Trayecto más largo que :name',
+    'but_lower' => 'Queda por debajo de :name',
+    'but_crossing' => 'Sin estimado en carro: hay que cruzar el agua',
+    'but_norating' => 'Aún sin calificación en Google',
+    'but_fewreviews' => 'Calificación de solo :count reseñas',
+    'but_gaps' => 'Sin confirmar: :items',
+    'plan_here' => 'Planifica un día aquí',
+
+    // Best picks card
+    // Keys are positions in a beach's score list: calm water, family, snorkeling.
+    'today' => [
+        0 => ['Agua calmada', 'Mejor opción para un baño fácil.'],
+        3 => ['Familias', 'Mezcla agua tranquila, acceso y servicios.'],
+        1 => ['Snorkel', 'Mejor potencial para agua clara y arrecife.'],
+    ],
+    'today_all' => 'En toda la isla',
+    'today_scope' => 'Dentro de tus filtros',
+    'today_none' => 'Nada se destaca con estos filtros. Mira la lista completa.',
+
+    // Map
+    'map_group' => ':count playas aquí',
+    'map_group_open' => ':count playas aquí: :names. Acercar',
+    'map_group_list' => ':count playas aquí: :names. Ver la lista',
+    'map_group_more' => 'y :count más',
+    'map_all' => 'Volver a las :count',
+    'map_zoom_in' => 'Acercar',
+    'map_zoom_out' => 'Alejar',
+    'map_reset' => 'Ver toda la isla',
+    'map_hint' => 'Los números son grupos de playas. Toca uno para acercar, o toca un punto para ver una playa.',
+    'map_nopin' => ':count más sin posición en el mapa',
+    'map_close' => 'Cerrar vista previa',
+    'map_open' => 'Abrir playa',
+];

@@ -57,12 +57,12 @@ return [
 </div>',
 
     'beaches_culebra_desc' => '
-<p class="mb-4"><strong>Playa Flamenco</strong> es la joya de Culebra—una media luna de una milla de arena blanca como polvo y agua turquesa constantemente clasificada entre las mejores playas del mundo. Tiene facilidades, salvavidas, vendedores de comida y aguas tranquilas perfectas para nadar. Llega antes de las 10 AM los fines de semana para estacionamiento.</p>
+<p class="mb-4"><strong>Playa Flamenco</strong> es la joya de Culebra—una media luna de una milla de arena blanca como polvo y agua turquesa constantemente clasificada entre las mejores playas del mundo. Tiene facilidades y vendedores de comida, y el agua suele estar tranquila; revisa el oleaje y no cuentes con un salvavidas. Llega antes de las 10 AM los fines de semana para estacionamiento.</p>
 <p class="mb-4"><strong>Playa Tamarindo</strong> ofrece excelente snorkeling con tortugas marinas frecuentemente visibles. Es una caminata corta desde el estacionamiento, manteniendo las multitudes al minimo. El arrecife esta cerca de la orilla, ideal para principiantes.</p>
 <p class="mb-4"><strong>Playa Zoni</strong> en la costa noreste es salvaje y azotada por el viento con vistas dramaticas. Menos concurrida que Flamenco pero con aguas mas agitadas. Excelente para caminatas largas y soledad.</p>',
 
     'beaches_vieques_desc' => '
-<p class="mb-4"><strong>Sun Bay</strong> es la playa publica principal con facilidades, camping y salvavidas los fines de semana. Playa amplia y arenosa con aguas tranquilas buenas para familias. Entrada $5.</p>
+<p class="mb-4"><strong>Sun Bay</strong> es la playa publica principal con facilidades y camping; confirma los salvavidas al llegar. Playa amplia y arenosa con aguas tranquilas buenas para familias. Entrada $5.</p>
 <p class="mb-4"><strong>Media Luna</strong> (Half Moon Bay) hace honor a su nombre con una forma de media luna perfecta. Agua tranquila y poco profunda ideal para snorkeling. Requiere conducir por camino de tierra—se recomienda 4x4.</p>
 <p class="mb-4"><strong>Playa Negra (Black Sand Beach)</strong> es unica con arena volcanica negra. Costa dramatica, buena para explorar pero no para nadar debido al oleaje fuerte.</p>',
 

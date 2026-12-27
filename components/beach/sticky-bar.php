@@ -3,12 +3,11 @@
  * Beach Detail: Sticky Action Bar (Mobile)
  * Fixed bottom bar with Directions, Save, Share buttons.
  *
- * Expects: $beach, $lang, $isFavorite
+ * Expects: $beach, $lang, $arrival (beachArrival)
  */
 ?>
 <!-- Sticky Quick Actions Bar (Mobile Only): Directions / Save / Share -->
 <?php
-$directionsUrl = getDirectionsUrl($beach);
 $isFavorite = false;
 if (isAuthenticated()) {
     $existingFav = queryOne(
@@ -24,14 +23,13 @@ if (isAuthenticated()) {
      data-bf-beach-slug="<?= h($beach['slug']) ?>"
      data-bf-municipality="<?= h($beach['municipality']) ?>"
      data-bf-source="beach_page_sticky">
-    <a href="<?= h($directionsUrl) ?>"
-       target="_blank"
-       rel="noopener"
-       data-bf-track="directions"
+    <a href="<?= h($arrival['external'] ? $arrival['url'] : '#getting-there') ?>"
+       <?php if ($arrival['external']): ?>target="_blank" rel="noopener"<?php endif; ?>
+       data-bf-track="<?= $arrival['external'] ? 'directions' : 'getting-there' ?>"
        class="sticky-directions"
-       aria-label="Get directions">
+       aria-label="<?= h($arrival['label']) ?>">
         <i data-lucide="navigation" class="w-4 h-4" aria-hidden="true"></i>
-        <span><?= h(__('beach.directions')) ?></span>
+        <span><?= h($arrival['label']) ?></span>
     </a>
 
     <button type="button"

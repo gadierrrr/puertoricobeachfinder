@@ -101,6 +101,15 @@ function localeRoutes(): array
             'changefreq' => 'weekly',
             'priority' => '0.7',
         ],
+        // A personal tool, not a landing page: reachable, but not for search.
+        'planner' => [
+            'en' => '/beach-day',
+            'es' => '/es/dia-de-playa',
+            'script' => '/beach-day.php',
+            'indexable' => false,
+            'changefreq' => 'monthly',
+            'priority' => '0.3',
+        ],
         // Single bilingual URL (content follows the language cookie), so no
         // hreflang alternates — but the page is a lead-gen surface that should
         // be indexable and in the sitemap.

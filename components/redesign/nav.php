@@ -23,6 +23,11 @@ if (!is_string($navMapHref) || $navMapHref === '') {
     $navMapHref = $localizedHome . '?view=map';
 }
 
+// The homepage and the map carry their own search, so phones skip this one there.
+$rdNavPath = rtrim((string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/');
+$rdNavIsHome = in_array($rdNavPath, ['', '/es'], true);
+$otherLang = $currentLang === 'es' ? 'en' : 'es';
+
 $rdNavTags = [
     'surfing' => '🏄‍♂️',
     'snorkeling' => '🤿',
@@ -36,16 +41,15 @@ $rdNavTags = [
 <a href="#main-content" class="skip-link sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-cyan-500 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:outline-none">
     <?= h(__('nav.skip_main')) ?>
 </a>
-<?php // this target only exists on the beach-grid pages — a skip link
-      // to a missing anchor fails accessibility audits ?>
-<?php $skipPath = (string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH); ?>
-<?php if (in_array(rtrim($skipPath, '/'), ['', '/es'], true)): ?>
-<a href="#beach-grid" class="skip-link sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-48 focus:z-50 focus:bg-cyan-500 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:outline-none">
+<?php // this target only exists on the homepage — a skip link to a missing
+      // anchor fails accessibility audits ?>
+<?php if ($rdNavIsHome): ?>
+<a href="#beaches" class="skip-link sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-48 focus:z-50 focus:bg-cyan-500 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:outline-none">
     <?= h(__('nav.skip_beaches')) ?>
 </a>
 <?php endif; ?>
 
-<nav id="main-nav" class="rd rd-topnav" role="navigation" aria-label="<?= h(__('nav.main_navigation')) ?>">
+<nav id="main-nav" class="rd rd-topnav<?= $rdNavIsHome ? ' is-home' : '' ?>" role="navigation" aria-label="<?= h(__('nav.main_navigation')) ?>">
     <div class="wrap bar">
         <a href="<?= h($localizedHome) ?>" class="brand" aria-label="<?= h($appName) ?> - <?= h(__('nav.home')) ?>">
             <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke-linecap="round"/></svg>
@@ -69,6 +73,9 @@ $rdNavTags = [
                     <a href="<?= h(getLocalizedTagPageUrl($tag, $currentLang)) ?>"><span class="ic"><?= $emoji ?></span><span><?= h(__('tags.' . $tag)) ?></span></a>
                     <?php endforeach; ?>
                     <a class="all" href="<?= h($localizedHome) ?>#beaches"><?= h(__('nav.view_all_beaches')) ?> →</a>
+                    <div class="menu-label"><?= h(__('discovery.menu_plan')) ?></div>
+                    <a href="<?= h(routeUrl('compare', $currentLang)) ?>"><span class="ic">⚖️</span><span><?= h(__('discovery.nav_compare')) ?></span></a>
+                    <a href="<?= h(routeUrl('planner', $currentLang)) ?>"><span class="ic">🎒</span><span><?= h(__('discovery.nav_planner')) ?></span></a>
                 </div>
             </div>
             <a href="<?= h(routeUrl('guides_index', $currentLang)) ?>" role="menuitem"><?= h(__('nav.guides')) ?></a>
@@ -125,7 +132,14 @@ $rdNavTags = [
             <?php endif; ?>
         </div>
 
-        <!-- Mobile menu button -->
+        <!-- Narrow screens: language and menu stay in the bar -->
+        <button type="button"
+                class="lang-mini"
+                data-target-url="<?= h($otherLang === 'es' ? $langSwitchEsUrl : $langSwitchEnUrl) ?>"
+                data-action="setLanguage"
+                data-action-args='["<?= $otherLang ?>","__this__"]'
+                lang="<?= $otherLang ?>"
+                aria-label="<?= h(__('discovery.switch_language')) ?>"><span><?= strtoupper($otherLang) ?></span></button>
         <button type="button"
                 id="mobile-menu-button"
                 class="burger"
@@ -149,6 +163,8 @@ $rdNavTags = [
         <a href="<?= h(routeUrl('guides_index', $currentLang)) ?>" role="menuitem"><span class="ic">📖</span><span><?= h(__('nav.guides')) ?></span></a>
         <a href="<?= h($localizedQuiz) ?>" role="menuitem"><span class="ic">✨</span><span><?= h(__('nav.find_my_beach_quiz')) ?></span></a>
         <a href="<?= h($navMapHref) ?>" role="menuitem" data-context-map-link><span class="ic">🗺️</span><span><?= h(__('nav.map_view')) ?></span></a>
+        <a href="<?= h(routeUrl('compare', $currentLang)) ?>" role="menuitem"><span class="ic">⚖️</span><span><?= h(__('discovery.nav_compare')) ?></span></a>
+        <a href="<?= h(routeUrl('planner', $currentLang)) ?>" role="menuitem"><span class="ic">🎒</span><span><?= h(__('discovery.nav_planner')) ?></span></a>
 
         <?php if ($user): ?>
         <div class="menu-label"><?= h(__('footer.your_account')) ?></div>

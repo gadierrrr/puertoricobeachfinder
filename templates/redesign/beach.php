@@ -3,7 +3,7 @@
  * Redesign v2 — beach profile template.
  * Rendered inside <main> (header.php already output <head> + body + rd nav).
  * Expects from beach.php scope: $beach (with tags/amenities/tips/gallery/
- * features), $faqs, $lang, $extendedSections, $reviews, $userReviewCount,
+ * features), $arrival, $getting, $faqs, $lang, $extendedSections, $reviews, $userReviewCount,
  * $avgUserRating, $beachReferralHero, $beachReferralMid, $beachReferralBottom.
  *
  * Content parity with the classic beach page is a launch requirement — every
@@ -32,8 +32,11 @@ $regionLabel = [
     'south' => $isEs ? 'Costa Sur' : 'South Coast', 'east' => $isEs ? 'Costa Este' : 'East Coast', 'cays' => $isEs ? 'Los Cayos' : 'The Cays',
 ][$region] ?? '';
 $access = strtolower((string) ($beach['access_label'] ?? ''));
-$isBoat = str_contains($access, 'boat') || str_contains($access, 'kayak');
-$accessBookingUnconfirmed = !empty($beach['practical_reviewed_at']) && in_array($beach['slug'] ?? '', ['cayo-matias-salinas', 'muelle-de-azucar-beach'], true);
+$accessProfile = beachAccessProfile($beach);
+$isBoat = $accessProfile['boat_only'];
+$accessBookingUnconfirmed = $accessProfile['unconfirmed'];
+// Beaches that need more than a directions link get the ordered steps section.
+$hasGettingSteps = $getting['steps'] !== [];
 $byBoatPhrase = str_contains($access, 'kayak')
     ? ($isEs ? 'en bote o kayak' : 'by boat or kayak')
     : ($isEs ? 'en bote' : 'by boat');
@@ -59,7 +62,11 @@ if ($rating <= 0) {
     $rating = (float) ($beach['google_rating'] ?? 0);
 }
 $reviewCountGoogle = (int) ($beach['google_review_count'] ?? 0);
-$dirUrl = $accessBookingUnconfirmed ? '#extended-tips' : 'https://www.google.com/maps/dir/?api=1&destination=' . $lat . ',' . $lng;
+// $lat/$lng are display pins: the arrival link never uses them.
+$arrivalUrl = $arrival['external'] ? $arrival['url'] : '#getting-there';
+$renderArrivalButton = function () use ($arrival, $arrivalUrl): void {
+    ?><a class="btn coral" href="<?= h($arrivalUrl) ?>"<?php if ($arrival['external']): ?> target="_blank" rel="noopener"<?php endif; ?><?php if ($arrival['note'] !== ''): ?> title="<?= h($arrival['note']) ?>"<?php endif; ?> data-bf-track="<?= $arrival['external'] ? 'directions' : 'getting-there' ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 3 21l9-4 9 4z"/></svg><?= h($arrival['label']) ?></a><?php
+};
 
 // hero image (real <img> with srcset for LCP + image search, like classic)
 $heroSrcset = getBeachImageSrcset($beach);
@@ -103,15 +110,15 @@ $glanceFacts = [
     ['🤿', 'Snorkel', $snorkelGood ? ($isEs ? 'Bueno — arrecife' : 'Great — reef') : ($isEs ? 'Limitado' : 'Limited'), $snorkelGood ? 'g' : 'a'],
     ['👨‍👩‍👧‍👦', $isEs ? 'Familia' : 'Family', !empty($beach['safe_for_children']) ? ($isEs ? 'Apta para familias' : 'Family-friendly') : ($isEs ? 'Con precaución' : 'Use caution'), !empty($beach['safe_for_children']) ? 'g' : 'a'],
 ];
-if ($access !== '') {
+if ($access !== '' || $hasGettingSteps) {
     // Boat access is logistics, not danger — amber, not red. The optional 5th
     // element is a [href, label] link rendered after the value.
     $glanceFacts[] = [
-        $isBoat ? '🛥️' : '🧭',
+        $isBoat ? '🛥️' : ($accessProfile['crossing'] ? '⛴️' : '🧭'),
         $isEs ? 'Acceso' : 'Access',
-        $isBoat ? ($isEs ? 'Solo en bote' : 'Boat only') : ucfirst($accessLabel),
-        ($isBoat || str_contains($access, 'hike') || str_contains($access, 'walk')) ? 'a' : 'g',
-        ($isBoat && !$accessBookingUnconfirmed) ? ['#tours', $isEs ? 'Ver tours →' : 'See tours →'] : null,
+        $getting['access'] !== '' ? $getting['access'] : ucfirst($accessLabel),
+        ($hasGettingSteps || $arrival['kind'] === 'map' || $accessProfile['mode'] === 'walk') ? 'a' : 'g',
+        $hasGettingSteps ? ['#getting-there', $isEs ? 'Ver pasos →' : 'See steps →'] : null,
     ];
 }
 
@@ -126,8 +133,8 @@ $heroParking = $isBoat ? '' : $parkingDetails;
 $aiSummary = trim((string) generateAtAGlanceSummary($beach, $lang));
 if ($isBoat && empty($beach['practical_reviewed_at'])) {
     $aiSummary = $isEs
-        ? 'A ' . $nameMain . ' solo se llega ' . $byBoatPhrase . ' — la mayoría de los visitantes reserva un tour o taxi acuático desde ' . $beach['municipality'] . '.'
-        : 'You can only reach ' . $nameMain . ' ' . $byBoatPhrase . ' — most visitors book a tour or water taxi from ' . $beach['municipality'] . '.';
+        ? 'A ' . $nameMain . ' solo se llega ' . $byBoatPhrase . '. ' . $getting['summary']
+        : 'You can only reach ' . $nameMain . ' ' . $byBoatPhrase . '. ' . $getting['summary'];
 }
 
 // about text — real content only, no fabricated fallback
@@ -217,15 +224,9 @@ $factCoveredTags = ['calm-waters', 'snorkeling', 'family-friendly', 'swimming'];
 $bestForChips = array_slice(array_map(fn($t) => getTagLabel($t), array_values(array_diff($tags, $factCoveredTags))), 0, 4);
 // glance getting-there row carries the access mode only — parking, lifeguard,
 // and safety facts live in the Know-before-you-go card on the right
-if ($accessBookingUnconfirmed) {
-    $gettingBody = $isEs ? 'Confirma el acceso antes de viajar; consulta las notas de planificación.' : 'Confirm access before travel; see the planning notes.';
-} elseif ($isBoat) {
-    $gettingBody = $isEs
-        ? 'Bote o taxi acuático desde ' . $beach['municipality'] . '. La mayoría de los visitantes reserva un tour.'
-        : 'Boat or water taxi from ' . $beach['municipality'] . '. Most visitors book a tour.';
-} else {
-    $gettingBody = $heroAccess !== '' ? ucfirst($heroAccess) . '.' : '';
-}
+$gettingBody = $heroAccess !== '' && !$hasGettingSteps && $arrival['kind'] !== 'map'
+    ? ucfirst($heroAccess) . '. ' . $getting['summary']
+    : $getting['summary'];
 // First sentence (or ~110 chars) for the glance card's one-line prose rows;
 // full detail lives in the sections the subnav already links to.
 $firstSentence = function (string $s, int $max = 110): string {
@@ -244,10 +245,9 @@ $firstSentence = function (string $s, int $max = 110): string {
 // Item shape: [icon, title, body, href|null, linkLabel|null, isDanger].
 // Amber = logistics/planning; red (isDanger) = genuine hazards.
 $adviseItems = [];
-if ($isBoat && !$accessBookingUnconfirmed) {
-    $adviseItems[] = ['🛥️', $isEs ? 'Solo en bote' : 'Boat access only',
-        ($isEs ? 'Tours y taxis acuáticos salen desde ' : 'Tours and water taxis depart from ') . $beach['municipality'] . '.',
-        '#tours', $isEs ? 'Ver tours →' : 'See tours →', false];
+if ($hasGettingSteps) {
+    $adviseItems[] = [$isBoat ? '🛥️' : ($accessProfile['crossing'] ? '⛴️' : '🧭'), $getting['access'], $getting['summary'],
+        '#getting-there', $isEs ? 'Ver pasos →' : 'See steps →', false];
 } elseif (str_contains($access, 'hike') || str_contains($access, 'walk')) {
     $adviseItems[] = ['🥾', $isEs ? 'Se llega a pie' : 'Reached on foot', ucfirst($accessLabel) . '.', null, null, false];
 }
@@ -260,23 +260,24 @@ if ($surfWarn) {
 }
 // Beach-specific safety lead: whatever the safety prose says BEFORE the
 // generated boilerplate block ("No lifeguards are present…" onward).
-$safetyLead = trim((string) preg_replace('/\s*(No lifeguards?\b|No hay salvavidas\b).*$/su', '', $safetyInfo));
+$safetyLead = trim((string) preg_replace('/\s*(No lifeguards?|No hay salvavidas|Lifeguard coverage is not|Lifeguard service is listed|No se ha confirmado servicio de salvavidas|Se indica servicio de salvavidas)\b.*$/su', '', $safetyInfo));
 if ($safetyLead !== '' && !($surfWarn && preg_match('/surf|oleaje/i', $safetyLead))) {
     if (mb_strlen($safetyLead) > 200) {
         $safetyLead = $firstSentence($safetyLead, 180);
     }
     $adviseItems[] = ['⚠️', $isEs ? 'Atención' : 'Heads up', $safetyLead, null, null, true];
 }
-// No lifeguard — from the structured column, not prose (411 of 434 beaches).
-if (empty($beach['has_lifeguard']) && empty($beach['practical_reviewed_at'])) {
-    $adviseItems[] = ['🛟', $isEs ? 'Sin salvavidas' : 'No lifeguard',
-        $isEs ? 'Nada acompañado y conoce tus límites.' : 'Swim with a buddy and know your limits.', null, null, false];
+// Lifeguards: no record is not the same as no lifeguard (inc/beach_facts.php).
+$lifeguardStatus = beachAmenityStatus($beach, 'lifeguard');
+if ($lifeguardStatus !== BEACH_FACT_LISTED && empty($beach['practical_reviewed_at'])) {
+    $adviseItems[] = ['🛟', trustText('lifeguard_unconfirmed', $lang),
+        ($lifeguardStatus === BEACH_FACT_CONFLICT ? beachLifeguardSentence($beach, $lang) . ' ' : '') . trustText('lifeguard_advice', $lang), null, null, false];
 }
 if (!$isBoat && $heroParking !== '') {
     $adviseItems[] = ['🅿️', $isEs ? 'Estacionamiento' : 'Parking', $heroParking, null, null, false];
 }
 if (count($amenities) < 2) {
-    $adviseItems[] = ['🚻', $isEs ? 'Servicios limitados' : 'Limited facilities',
+    $adviseItems[] = ['🚻', $isEs ? 'Pocos servicios confirmados' : 'Few facilities confirmed',
         $isEs ? 'Lleva agua, sombra y comida para el día.' : 'Bring water, shade, and food for the day.', null, null, false];
 }
 $similarReason = function (array $row) use ($tags, $isEs): string {
@@ -368,6 +369,7 @@ if (isAuthenticated() && !empty($_SESSION['user_id'])) {
 
 $subnav = array_values(array_filter([
     ['overview', $isEs ? 'Vistazo' : 'Overview', true],
+    ['getting-there', trustText('getting_there', $lang), $hasGettingSteps],
     ['tours', 'Tours', !$accessBookingUnconfirmed],
     ['about', $isEs ? 'Sobre' : 'About', !empty($aboutParas)],
     ['tips', $isEs ? 'Consejos' : 'Tips', !empty($tipList)],
@@ -412,6 +414,9 @@ $subnav = array_values(array_filter([
     </div>
     <h1 class="h-title"><?= h($nameMain) ?><?php if ($nameAlt !== ''): ?> <span class="h-title-alt"><?= h($nameAlt) ?></span><?php endif; ?></h1>
     <div class="h-sub"><?= h($beach['municipality']) ?><?= $regionLabel ? ' · ' . h($regionLabel) : '' ?></div>
+    <?php if ($accessProfile['crossing'] || $accessBookingUnconfirmed || $arrival['kind'] === 'map'): ?>
+    <p class="h-arrive"><?= h($getting['summary']) ?></p>
+    <?php endif; ?>
     <?php if ($rating > 0): ?>
     <a class="h-rating" href="#reviews">
       <span class="stars" aria-hidden="true"><?= str_repeat('★', (int) round($rating)) . str_repeat('☆', 5 - (int) round($rating)) ?></span>
@@ -420,10 +425,9 @@ $subnav = array_values(array_filter([
     <?php endif; ?>
     <div class="h-command">
       <div class="h-actions">
+        <?php $renderArrivalButton(); ?>
         <?php if ($isBoat && !$accessBookingUnconfirmed): ?>
-        <a class="btn coral" href="#tours" data-bf-track="hero-tours">⛵ <?= h($isEs ? 'Ver tours' : 'See tours') ?></a>
-        <?php else: ?>
-        <a class="btn coral" href="<?= h($dirUrl) ?>" target="_blank" rel="noopener" data-bf-track="directions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 21l9-4 9 4z"/></svg><?= h($accessBookingUnconfirmed ? ($isEs ? 'Planifica tu visita' : 'Plan your visit') : ($isEs ? 'Cómo llegar' : 'Directions')) ?></a>
+        <a class="btn" href="#tours" data-bf-track="hero-tours">⛵ <?= h($isEs ? 'Ver tours' : 'See tours') ?></a>
         <?php endif; ?>
         <button class="btn" type="button" id="sticky-favorite-btn"
                 data-action="toggleStickyFavorite"
@@ -469,21 +473,23 @@ $subnav = array_values(array_filter([
             <div class="k"><?= h($isEs ? 'Ideal para' : 'Best for') ?></div>
             <ul>
               <?php foreach ($bestForChips as $chip): ?><li><?= h($chip) ?></li><?php endforeach; ?>
-              <?php foreach ($amenities as $amenity): ?><li>✓ <?= h(getAmenityLabel($amenity)) ?></li><?php endforeach; ?>
+              <?php foreach ($amenities as $amenity): ?><li>✓ <?= h($amenity === 'lifeguard' ? trustText('lifeguard_listed', $lang) : getAmenityLabel($amenity)) ?></li><?php endforeach; ?>
             </ul>
           </div>
         </div>
         <?php endif; ?>
         <div class="glance-plan">
-          <?php if ($gettingBody !== ''): ?>
-          <div class="gplan"><div class="k"><span class="ic" aria-hidden="true"><?= $isBoat ? '🛥️' : '🧭' ?></span><?= h($isEs ? 'Cómo llegar' : 'Getting there') ?></div><p><?= h($gettingBody) ?><?php if ($isBoat && !$accessBookingUnconfirmed): ?> <a class="more" href="#tours"><?= h($isEs ? 'Ver tours →' : 'See tours →') ?></a><?php endif; ?></p></div>
-          <?php endif; ?>
+          <?php // #getting-there is the target of every "how to get there" link. ?>
+          <div class="gplan"<?= $hasGettingSteps ? '' : ' id="getting-there"' ?>><div class="k"><span class="ic" aria-hidden="true"><?= $isBoat ? '🛥️' : '🧭' ?></span><?= h($isEs ? 'Cómo llegar' : 'Getting there') ?></div><p><?= h($gettingBody) ?><?php if ($hasGettingSteps): ?> <a class="more" href="#getting-there"><?= h($isEs ? 'Ver pasos →' : 'See steps →') ?></a><?php endif; ?></p></div>
           <?php if ($bestTime !== ''): ?>
           <div class="gplan"><div class="k"><span class="ic" aria-hidden="true">📅</span><?= h($isEs ? 'Mejor época' : 'Best time') ?></div><p><?= h($firstSentence($bestTime)) ?></p></div>
           <?php endif; ?>
         </div>
       </div>
+      <?php $planBeach = $beach; include APP_ROOT . '/components/beach/plan-actions.php'; ?>
     </section>
+
+    <?php if ($hasGettingSteps) { include APP_ROOT . '/components/beach/getting-there.php'; } ?>
 
     <section class="mobile-planning block" aria-label="<?= h($isEs ? 'Planificación rápida' : 'Quick planning') ?>">
       <?php $renderAdvisoryCard('mobile-card'); ?>
@@ -530,7 +536,7 @@ $subnav = array_values(array_filter([
           $xIdMap = ['local_tips' => 'extended-tips'];
           $xId = 'section-' . str_replace('_', '-', $xIdMap[$section['section_type']] ?? $section['section_type']);
       ?>
-      <details id="<?= h($xId) ?>" class="xsec">
+      <details id="<?= h($xId) ?>" class="xsec"<?= $accessBookingUnconfirmed ? ' open' : '' ?>>
         <summary><span><?= h($xHeading) ?></span><b>+</b></summary>
         <div class="xbody prose"><?= sanitizeContentHtml($xContent) ?></div>
       </details>
@@ -704,11 +710,7 @@ $subnav = array_values(array_filter([
 <?php // Mobile-only sticky action bar — appears once the hero actions scroll away ?>
 <div class="mob-actionbar" id="mob-actionbar" data-bf-beach-id="<?= h($beach['id']) ?>"
      data-bf-beach-slug="<?= h($beach['slug']) ?>" data-bf-source="beach_mobile_actions">
-  <?php if ($isBoat && !$accessBookingUnconfirmed): ?>
-  <a class="btn coral" href="#tours" data-bf-track="sticky-tours">⛵ <?= h($isEs ? 'Ver tours' : 'See tours') ?></a>
-  <?php else: ?>
-  <a class="btn coral" href="<?= h($dirUrl) ?>" target="_blank" rel="noopener" data-bf-track="directions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 21l9-4 9 4z"/></svg><?= h($accessBookingUnconfirmed ? ($isEs ? 'Planifica tu visita' : 'Plan your visit') : ($isEs ? 'Cómo llegar' : 'Directions')) ?></a>
-  <?php endif; ?>
+  <?php $renderArrivalButton(); ?>
   <button class="btn save" type="button" id="mob-fav-btn"
           aria-pressed="<?= $isFavorite ? 'true' : 'false' ?>"
           aria-label="<?= h($isEs ? 'Guardar' : 'Save') ?>">

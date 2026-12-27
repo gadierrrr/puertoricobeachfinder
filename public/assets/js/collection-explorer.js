@@ -11,7 +11,6 @@
     const defaultSort = root.dataset.defaultSort || 'rating';
     const defaultLimit = parseInt(root.dataset.defaultLimit || '15', 10);
     const csrfToken = root.dataset.csrf || '';
-    const isAuthenticated = root.dataset.authenticated === '1';
     const collectionKey = root.dataset.collection || '';
 
     if (!resultsContainer || !collectionKey) {
@@ -30,6 +29,7 @@
         includeAll: false,
         loading: false
     };
+    let queued = false;
 
     function parseStateFromUrl() {
         const params = new URLSearchParams(window.location.search);
@@ -206,7 +206,8 @@
     }
 
     async function fetchResults() {
-        if (state.loading) return;
+        // A change made while results load must still win once they arrive.
+        if (state.loading) { queued = true; return; }
         state.loading = true;
         root.classList.add('is-loading');
 
@@ -227,12 +228,19 @@
             if (window.lucide && typeof window.lucide.createIcons === 'function') {
                 window.lucide.createIcons();
             }
+            if (typeof window.syncSavedBeaches === 'function') {
+                window.syncSavedBeaches();
+            }
             syncMapUi();
         } catch (error) {
             console.error(error);
         } finally {
             state.loading = false;
             root.classList.remove('is-loading');
+            if (queued) {
+                queued = false;
+                fetchResults();
+            }
         }
     }
 
@@ -258,15 +266,6 @@
     }
 
     async function toggleFavorite(button) {
-        if (!isAuthenticated) {
-            if (typeof window.showSignupPrompt === 'function') {
-                window.showSignupPrompt('favorites');
-                return;
-            }
-            window.location.href = '/login.php';
-            return;
-        }
-
         if (button.dataset.loading === '1') return;
         const beachId = button.dataset.beachId;
         if (!beachId || !csrfToken) return;
@@ -401,16 +400,6 @@
         if (action === 'favorite') {
             event.preventDefault();
             toggleFavorite(target);
-            return;
-        }
-
-        if (action === 'favorite-login') {
-            event.preventDefault();
-            if (typeof window.showSignupPrompt === 'function') {
-                window.showSignupPrompt('favorites');
-            } else {
-                window.location.href = '/login.php';
-            }
         }
     });
 

@@ -29,7 +29,7 @@ $placeholders = implode(',', array_fill(0, count($kidBeachSlugs), '?'));
 $kid_beaches = query(
     "SELECT id, slug, name, municipality, lat, lng, cover_image,
         description, google_rating, google_review_count,
-        access_label, has_lifeguard, safe_for_children
+        access_label, place_id, has_lifeguard, safe_for_children
         FROM beaches WHERE publish_status = 'published' AND slug IN ($placeholders) ORDER BY name ASC",
     $kidBeachSlugs
 );
@@ -81,12 +81,12 @@ $relatedGuides = [
 ];
 
 $faqs = [
-    ['question' => 'What is the best kid-friendly beach in Puerto Rico?', 'answer' => 'Luquillo Beach (Balneario La Monserrate) is the strongest all-around choice. It has calm water, lifeguards, restrooms, showers, food kiosks, natural shade from palm trees, and is about 45 minutes from San Juan. Families who prioritize calmer water in a metro setting may prefer Playa El Escambrón instead.'],
-    ['question' => 'Are Puerto Rico beaches safe for toddlers?', 'answer' => 'Many beaches have calm, shallow water that works well for toddlers. Balnearios like Luquillo, Carolina, and Boquerón have lifeguards and restrooms. Natural rock pools at Puerto Nuevo in Vega Baja and Montones in Isabela create protected wading areas perfect for very young children. Always check same-day conditions before letting kids into the water.'],
-    ['question' => 'Which kid-friendly beaches are closest to San Juan?', 'answer' => 'Playa El Escambrón is walking distance from Condado and Old San Juan with reef-buffered calm water. Balneario de Carolina is a short drive from Isla Verde with lifeguards and facilities. The Isla Verde balneario sections are within walking distance of Isla Verde hotels. Luquillo is about 45 minutes east and offers the most complete family beach experience.'],
-    ['question' => 'What does balneario mean in Puerto Rico?', 'answer' => 'A balneario is a government-run public beach. These beaches typically have maintained restrooms, showers, lifeguards during operating hours, and designated parking. They are often the most convenient choice for families because they solve multiple logistical problems at once. The balneario designation signals facilities and maintenance, not water conditions.'],
+    ['question' => 'What is the best kid-friendly beach in Puerto Rico?', 'answer' => 'Luquillo Beach (Balneario La Monserrate) is the strongest all-around choice. It has calm water on typical days, restrooms, showers, food kiosks, natural shade from palm trees, and is about 45 minutes from San Juan. Families who prioritize calmer water in a metro setting may prefer Playa El Escambrón instead.'],
+    ['question' => 'Are Puerto Rico beaches safe for toddlers?', 'answer' => 'Many beaches have calm, shallow water that works well for toddlers. Balnearios like Luquillo, Carolina, and Boquerón have restrooms, and usually staff a swim area during operating hours; confirm a lifeguard is on duty when you arrive. Natural rock pools at Puerto Nuevo in Vega Baja and Montones in Isabela create sheltered wading areas on calm, low-tide days. Always check same-day conditions before letting kids into the water.'],
+    ['question' => 'Which kid-friendly beaches are closest to San Juan?', 'answer' => 'Playa El Escambrón is walking distance from Condado and Old San Juan with reef-buffered calm water. Balneario de Carolina is a short drive from Isla Verde with restrooms, showers, and parking. The Isla Verde balneario sections are within walking distance of Isla Verde hotels. Luquillo is about 45 minutes east and offers the most complete family beach experience.'],
+    ['question' => 'What does balneario mean in Puerto Rico?', 'answer' => 'A balneario is a government-run public beach. These beaches typically have maintained restrooms, showers, and designated parking, and usually staff lifeguards during operating hours; confirm when you arrive. They are often the most convenient choice for families because they solve multiple logistical problems at once. The balneario designation signals facilities and maintenance, not water conditions.'],
     ['question' => 'Do I need to bring my own shade to Puerto Rico beaches?', 'answer' => 'A portable pop-up canopy or beach tent is worth its luggage space. Natural shade is limited at most Puerto Rico beaches outside of the palm-lined sections at Luquillo. Do not rely on finding shade when you arrive, especially if you are visiting with infants or toddlers.'],
-    ['question' => 'Is Flamenco Beach in Culebra good for kids?', 'answer' => 'Yes, Flamenco Beach has calm, crystal-clear water and is genuinely stunning. However, getting there requires a ferry from Ceiba (roughly 45 minutes each way) or a small-plane flight. Ferry reservations fill up on weekends and peak season. It is best treated as a planned excursion for families with older kids who can handle the travel.']
+    ['question' => 'Is Flamenco Beach in Culebra good for kids?', 'answer' => 'It can be. Flamenco Beach has clear, often calm water and is genuinely stunning, but conditions change and lifeguard coverage is not confirmed. Getting there also requires a ferry from Ceiba (roughly 45 minutes each way) or a small-plane flight. Ferry reservations fill up on weekends and peak season. It is best treated as a planned excursion for families with older kids who can handle the travel.']
 ];
 
 $extraHead = $extraHead ?? "";
@@ -123,7 +123,7 @@ include APP_ROOT . '/components/hero-guide.php';
 <h2 id="how-to-choose" class="text-3xl font-bold text-gray-900 mt-12 mb-6">How to Choose a Kid-Friendly Beach</h2>
 
 <h3 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Calm Water Comes First</h3>
-<p class="mb-4">For families with toddlers or non-swimmers, water conditions matter more than scenery. Beaches that are generally calmer under typical conditions — often because of a protective reef, cove shape, or sheltered bay — tend to be easier for young kids to wade in safely.</p>
+<p class="mb-4">For families with toddlers or non-swimmers, water conditions matter more than scenery. Beaches that are generally calmer under typical conditions — often because of a protective reef, cove shape, or sheltered bay — tend to be easier for young kids to wade in.</p>
 <p class="mb-4"><strong>A critical caveat:</strong> no beach in Puerto Rico (or anywhere) is guaranteed calm every day. Swells, storms, and seasonal changes affect conditions significantly. Always check local surf reports and flag conditions the morning of your visit before letting kids into the water.</p>
 
 <h3 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Facilities Can Make or Break the Day</h3>
@@ -131,7 +131,7 @@ include APP_ROOT . '/components/hero-guide.php';
 <p class="mb-4">Shade deserves special attention. Some Puerto Rico beaches have natural tree cover (like the coconut palms at Luquillo), while others are wide-open sand with little protection. If you are visiting with infants or toddlers, bringing a pop-up shade tent is a practical backup regardless of the beach you choose.</p>
 
 <h3 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Why Balnearios Are Often the Easiest Choice</h3>
-<p class="mb-4">A <strong>balneario</strong> is a government-run public beach in Puerto Rico. These maintained beaches typically include restrooms, lifeguards, fenced parking, and other facilities that make a beach day more pleasant. For families, balnearios solve multiple logistical problems at once.</p>
+<p class="mb-4">A <strong>balneario</strong> is a government-run public beach in Puerto Rico. These maintained beaches typically include restrooms, fenced parking, swim areas staffed during operating hours, and other facilities that make a beach day more pleasant. For families, balnearios solve multiple logistical problems at once.</p>
 <p class="mb-6">One thing to keep in mind: "balneario" signals facilities and maintenance, not water conditions. A balneario can still have rough surf on a given day. Treat the balneario designation as a strong indicator of convenience, then check water conditions separately.</p>
 
 <h2 id="quick-picks" class="text-3xl font-bold text-gray-900 mt-12 mb-6">Quick Picks by Use Case</h2>
@@ -179,10 +179,10 @@ include APP_ROOT . '/components/hero-guide.php';
 <!-- Carolina -->
 <h3 class="text-2xl font-bold text-gray-900 mt-10 mb-2"><?php if (isset($gb['carolina'])): ?><a href="/beach/<?= h($gb['carolina']['slug']) ?>" class="text-yellow-400 hover:text-yellow-300 no-underline hover:underline"><?= h($gb['carolina']['name']) ?></a><?php else: ?>Balneario de Carolina<?php endif; ?></h3>
 <p class="text-sm text-gray-500 mb-4">Carolina · Just east of Isla Verde</p>
-<p class="mb-4">Balneario de Carolina sits just east of Isla Verde, making it one of the most accessible options for families staying in the San Juan metro area. A long stretch of sand with maintained facilities across multiple sections, including restrooms, lifeguards, and fenced parking.</p>
+<p class="mb-4">Balneario de Carolina sits just east of Isla Verde, making it one of the most accessible options for families staying in the San Juan metro area. A long stretch of sand with maintained facilities across multiple sections, including restrooms, a balneario swim area, and fenced parking.</p>
 <div class="grid md:grid-cols-2 gap-4 mb-6">
 <div><p class="font-bold text-palm-400 mb-2">Pros</p>
-<ul class="list-disc list-inside space-y-1 text-gray-700 text-sm"><li>Close to San Juan hotels (Isla Verde and Carolina)</li><li>Restrooms, showers, and lifeguards during operating hours</li><li>Long beach stretch with room to spread out</li></ul></div>
+<ul class="list-disc list-inside space-y-1 text-gray-700 text-sm"><li>Close to San Juan hotels (Isla Verde and Carolina)</li><li>Restrooms and showers; confirm lifeguards when you arrive</li><li>Long beach stretch with room to spread out</li></ul></div>
 <div><p class="font-bold text-red-400 mb-2">Cons</p>
 <ul class="list-disc list-inside space-y-1 text-gray-700 text-sm"><li>Water conditions vary — surf can be stronger than Luquillo</li><li>Less natural shade; bring your own canopy</li></ul></div>
 </div>
@@ -283,7 +283,7 @@ include APP_ROOT . '/components/hero-guide.php';
 <div class="rounded-lg p-6 mb-6" style="background:rgba(15,23,42,0.55);border:1px solid rgba(255,255,255,0.1)">
 <h3 class="text-xl font-bold text-gray-900 mb-2">Balneario Cerro Gordo</h3>
 <p class="text-sm text-gray-400 mb-3">Vega Alta · North coast</p>
-<p class="text-gray-300">Calm water with a family atmosphere. This balneario has official parking, bathrooms, showers, lifeguards, and picnic areas with BBQ grills — making it one of the best-equipped options for a full family day out. There is also a nearby ocean-view trail for older kids who want to explore.</p>
+<p class="text-gray-300">Calm water with a family atmosphere. This balneario has official parking, bathrooms, showers, and picnic areas with BBQ grills — making it one of the best-equipped options for a full family day out. There is also a nearby ocean-view trail for older kids who want to explore.</p>
 </div>
 
 <!-- La Posita de Piñones -->
@@ -389,7 +389,7 @@ foreach ($tableBeaches as $i => $tb):
 <p class="mb-6"><strong>Luquillo</strong> is roughly 45 minutes east and offers the most complete package. The drive is worth it for families who want a full beach day with food, shade, and facilities. Weekdays are much easier for parking.</p>
 
 <h3 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Best for Toddlers</h3>
-<p class="mb-4">Parents with toddlers need calm water for safe wading, bathrooms close enough for emergencies, short walks from parking to sand, and enough space for easy supervision.</p>
+<p class="mb-4">Parents with toddlers need calm water for wading, bathrooms close enough for emergencies, short walks from parking to sand, and enough space for easy supervision.</p>
 <ul class="list-disc list-inside space-y-2 text-gray-700 mb-6">
 <li><strong>Playa El Escambrón</strong> — reef-protected calm water, compact beach for easy supervision, restrooms nearby</li>
 <li><strong>Playa Puerto Nuevo</strong> — natural rock pool creates a protected wading area, essentially a natural kiddie pool</li>
@@ -404,8 +404,8 @@ foreach ($tableBeaches as $i => $tb):
 <p class="mb-4">If your top priority is minimizing logistical friction, the balnearios are your starting point.</p>
 <ul class="list-disc list-inside space-y-2 text-gray-700 mb-6">
 <li><strong>Luquillo (Balneario La Monserrate)</strong> — bathrooms, showers, parking, shade, food vendors. Checks more boxes than any other beach.</li>
-<li><strong>Balneario de Carolina</strong> — restrooms, lifeguards, fenced parking. Shade is limited.</li>
-<li><strong>Balneario Cerro Gordo</strong> — bathrooms, showers, lifeguards, picnic areas with BBQ grills, ocean-view trail.</li>
+<li><strong>Balneario de Carolina</strong> — restrooms, fenced parking. Shade is limited.</li>
+<li><strong>Balneario Cerro Gordo</strong> — bathrooms, showers, picnic areas with BBQ grills, ocean-view trail.</li>
 <li><strong>Playa El Escambrón</strong> — free parking and restrooms in a compact setting.</li>
 <li><strong>Seven Seas</strong> — parking, bathrooms, showers, kiosks. Full facility beach on the east coast.</li>
 <li><strong>Boquerón</strong> — bathrooms, showers, parking, plus a walkable town for food and supplies.</li>

@@ -72,6 +72,13 @@ npm run check:design
 php scripts/test-locale-routing.php
 php scripts/test-page-heroes.php
 
+# Beach facts, quiz, discovery and planner, on a disposable synthetic database
+export DB_PATH=/tmp/prbf-fixture.db
+php scripts/init-db.php && php scripts/migrate.php && php scripts/visitor-fixture.php
+for t in travel beach-facts quiz-match discovery beach-plan; do php scripts/test-$t.php; done
+node --test scripts/test-discovery.js scripts/test-beach-plan.js scripts/test-service-worker.js
+unset DB_PATH
+
 # Database state
 php scripts/migrate.php --dry-run
 php scripts/migrate.php --check

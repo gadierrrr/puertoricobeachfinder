@@ -387,18 +387,20 @@ function getBeachDetailUrl($beach) {
     return '/beach/' . urlencode($beach['slug']);
 }
 
+/**
+ * Google Maps link for a beach. With a Place ID it opens directions to that
+ * named place; without one it opens a named search, because we cannot vouch
+ * for a destination. Stored coordinates are display pins, never a destination.
+ * Public pages should offer beachArrival(), which also labels the link and
+ * handles boat-only and unconfirmed access.
+ */
 function getDirectionsUrl($beach) {
-    $name = urlencode($beach['name']);
-
-    // Use beach name + place_id for accurate destination display
-    // When destination is a name (not coordinates), Google Maps uses place_id to resolve the exact location
-    if (!empty($beach['place_id'])) {
-        return "https://www.google.com/maps/dir/?api=1&destination={$name}&destination_place_id={$beach['place_id']}";
+    if (empty($beach['place_id'])) {
+        require_once __DIR__ . '/beach_facts.php';
+        return beachMapSearchUrl($beach);
     }
-
-    // Fallback: use name + Puerto Rico (Google will search for it)
-    $destination = urlencode($beach['name'] . ', Puerto Rico');
-    return "https://www.google.com/maps/dir/?api=1&destination={$destination}";
+    return 'https://www.google.com/maps/dir/?api=1&destination=' . urlencode((string) $beach['name'])
+        . '&destination_place_id=' . rawurlencode((string) $beach['place_id']);
 }
 
 function getShareText($beach) {
@@ -2501,6 +2503,8 @@ function generateAtAGlanceSummary(array $beach, string $lang = 'en'): string {
         return (string) ($reviewEs ? ($beach['description_es'] ?? $beach['description'] ?? '') : ($beach['description'] ?? ''));
     }
 
+    require_once __DIR__ . '/beach_facts.php';
+    $beach = beachReconcileCopy($beach);
     $name = $beach['name'] ?? 'This beach';
     $muni = $beach['municipality'] ?? 'Puerto Rico';
     $tags = $beach['tags'] ?? [];
@@ -2581,9 +2585,9 @@ function generateAtAGlanceSummary(array $beach, string $lang = 'en'): string {
             : ' Facilities include ' . implode(', ', $amenityParts) . '.')
         : '';
 
-    // Lifeguard note
-    $lifeguardStr = !empty($beach['has_lifeguard'])
-        ? ($isEs ? ' Se indica servicio de salvavidas; confirma si está disponible al llegar.' : ' Lifeguard service is listed; confirm availability when you arrive.')
+    // Lifeguard note: only when our record lists the service
+    $lifeguardStr = beachAmenityStatus($beach, 'lifeguard') === BEACH_FACT_LISTED
+        ? ' ' . beachLifeguardSentence($beach, $lang)
         : '';
 
     $summary = $isEs

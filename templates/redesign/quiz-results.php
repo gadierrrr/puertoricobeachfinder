@@ -2,11 +2,12 @@
 /**
  * Redesign v2 — shareable quiz results.
  *
- * Expects: $matches, $beachesById, $beachIds, $token, $qrIsAuthed,
+ * Expects: $matches (each with a 'view' from quizSavedMatchView), $resultsNote, $beachesById, $beachIds, $token, $qrIsAuthed,
  * $qrSaveCount, $qrCsrf, $qrAutoSave, $qrLang, $qrIsEs, $qrLoginRedirect.
  */
 $resultCount = count($matches);
 $localizedQuizUrl = routeUrl('quiz', $qrLang);
+$lang = $qrLang;
 ?>
 <div class="rd rd-qresults">
     <section class="qres-hero managed-page-hero"<?= pageHeroAttributes('quiz-results') ?>>
@@ -71,14 +72,15 @@ $localizedQuizUrl = routeUrl('quiz', $qrLang);
                     <p class="eyebrow"><?= h($qrIsEs ? 'Tu lista corta' : 'Your shortlist') ?></p>
                     <h2 id="qresMatchesHeading"><?= h(__('quiz_results.top_matches')) ?></h2>
                 </div>
-                <p><?= h($qrIsEs ? 'Ordenadas por compatibilidad con tus respuestas.' : 'Ranked by how closely each beach fits your answers.') ?></p>
+                <p><?= h($resultsNote !== '' ? $resultsNote : ($qrIsEs ? 'Ordenadas por compatibilidad con tus respuestas.' : 'Ranked by how closely each beach fits your answers.')) ?> <?= h(trustText(in_array('saved', $matchTypes, true) ? 'saved_score' : 'score_note', $qrLang)) ?></p>
             </div>
 
             <div class="qres-grid">
                 <?php foreach ($matches as $index => $match):
                     $id = (string) ($match['id'] ?? '');
-                    $score = max(0, min(100, (int) ($match['score'] ?? 0)));
-                    $reasons = is_array($match['match_reasons'] ?? null) ? $match['match_reasons'] : [];
+                    $view = $match['view'];
+                    $score = $view['score'];
+                    $reasons = $view['reasons'];
                     $beach = $id !== '' && isset($beachesById[$id]) ? $beachesById[$id] : null;
                     $imageSource = is_array($beach) ? $beach : $match;
                     $slug = (string) ($beach['slug'] ?? ($match['slug'] ?? ''));
@@ -88,7 +90,7 @@ $localizedQuizUrl = routeUrl('quiz', $qrLang);
                     $srcset = is_array($beach) ? getBeachImageSrcset($beach) : '';
                     $beachUrl = routeUrl('beach_detail', $qrLang, ['slug' => $slug]);
                 ?>
-                <article class="qres-card<?= $index === 0 ? ' qres-card-featured' : '' ?>"
+                <article class="qres-card<?= $index === 0 && $view['type'] !== 'near' ? ' qres-card-featured' : '' ?>"
                          data-bf-beach-id="<?= h($id) ?>"
                          data-bf-beach-slug="<?= h($slug) ?>"
                          data-bf-municipality="<?= h($municipality) ?>"
@@ -100,28 +102,29 @@ $localizedQuizUrl = routeUrl('quiz', $qrLang);
                              alt="<?= h(getBeachImageAlt($imageSource, 'quiz result')) ?>"
                              loading="<?= $index < 2 ? 'eager' : 'lazy' ?>">
                         <span class="qres-rank">#<?= $index + 1 ?></span>
-                        <span class="qres-score"><b><?= $score ?></b>% <?= h($qrIsEs ? 'afinidad' : 'match') ?></span>
+                        <?php if ($view['type'] !== 'saved'): ?><span class="qres-score"><b><?= $score ?></b>% <?= h($qrIsEs ? 'afinidad' : 'match') ?></span><?php endif; ?>
                     </a>
                     <div class="qres-card-body">
                         <p class="qres-location"><?= h($municipality) ?></p>
                         <h3><a href="<?= h($beachUrl) ?>"><?= h($name) ?></a></h3>
+                        <?php $missBeach = $beach; include APP_ROOT . '/components/quiz-miss.php'; ?>
                         <?php if ($reasons !== []): ?>
                         <div class="qres-reasons" aria-label="<?= h($qrIsEs ? 'Razones de compatibilidad' : 'Match reasons') ?>">
-                            <?php foreach (array_slice($reasons, 0, 4) as $reason): ?>
+                            <?php foreach ($reasons as $reason): ?>
                             <span><?= h((string) $reason) ?></span>
                             <?php endforeach; ?>
                         </div>
                         <?php endif; ?>
                         <div class="qres-card-actions">
                             <a class="qres-detail" href="<?= h($beachUrl) ?>"><?= h(__('quiz_results.view_details')) ?> →</a>
-                            <?php if (is_array($beach)): ?>
+                            <?php if (is_array($beach)): $arrival = beachArrival($beach, $qrLang); ?>
                             <a class="qres-directions"
-                               href="<?= h(getDirectionsUrl($beach)) ?>"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               data-bf-track="directions"><?= h(__('quiz_results.directions')) ?></a>
+                               href="<?= h($arrival['url']) ?>"
+                               <?php if ($arrival['external']): ?>target="_blank" rel="noopener noreferrer"<?php endif; ?>
+                               data-bf-track="<?= $arrival['external'] ? 'directions' : 'getting-there' ?>"><?= h($arrival['label']) ?></a>
                             <?php endif; ?>
                         </div>
+                        <?php if (is_array($beach)): $planBeach = $beach; include APP_ROOT . '/components/beach/plan-actions.php'; endif; ?>
                     </div>
                 </article>
                 <?php endforeach; ?>

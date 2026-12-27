@@ -18,6 +18,10 @@
         return div.innerHTML;
     }
 
+    function escapeAttr(value) {
+        return escapeHtml(value).replace(/"/g, "&quot;");
+    }
+
     function waitForMapLibre(timeoutMs = 10000) {
         if (typeof window.maplibregl !== "undefined") {
             return Promise.resolve(window.maplibregl);
@@ -189,11 +193,27 @@
             });
         }
 
+        if ((document.documentElement.lang || "").toLowerCase().startsWith("es")) {
+            params.set("lang", "es");
+        }
+
         return "/api/beaches-map.php" + (params.toString() ? `?${params.toString()}` : "");
     }
 
-    function getDirectionsUrl(beach) {
-        return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${beach.lat},${beach.lng}`)}`;
+    // The server decides how to arrive (inc/beach_facts.php). lat/lng are display
+    // pins only, so without that answer the popup offers no directions at all.
+    function buildArrivalHtml(beach) {
+        const arrival = beach.arrival;
+        if (!arrival || !/^(https:\/\/www\.google\.com\/maps\/|\/(?!\/))/.test(arrival.url || "")) {
+            return "";
+        }
+        const target = arrival.external
+            ? ' target="_blank" rel="noopener noreferrer" data-bf-track="directions"'
+            : "";
+        return `<a href="${escapeAttr(arrival.url)}"${target}
+                       class="popup-btn popup-btn-secondary">
+                       ${escapeHtml(arrival.label)}
+                    </a>`;
     }
 
     function buildPopupHtml(beach) {
@@ -201,7 +221,6 @@
         const i18n = (context && context.i18n) || {};
         const beachPrefix = (context && context.beachUrlPrefix) || "/beach/";
         const viewDetailsLabel = i18n.viewDetails || "View Details";
-        const directionsLabel = i18n.directions || "Directions";
         const detailLink = beach.slug
             ? `<a href="${beachPrefix}${encodeURIComponent(beach.slug)}" class="popup-btn popup-btn-primary">${escapeHtml(viewDetailsLabel)}</a>`
             : `<span class="popup-btn popup-btn-primary opacity-60" aria-disabled="true">${escapeHtml(viewDetailsLabel)}</span>`;
@@ -218,12 +237,7 @@
                 </div>
                 <p class="popup-municipality">${escapeHtml(beach.municipality || "")}</p>
                 <div class="popup-actions">
-                    <a href="${getDirectionsUrl(beach)}"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="popup-btn popup-btn-secondary">
-                       ${escapeHtml(directionsLabel)}
-                    </a>
+                    ${buildArrivalHtml(beach)}
                     ${detailLink}
                 </div>
             </div>

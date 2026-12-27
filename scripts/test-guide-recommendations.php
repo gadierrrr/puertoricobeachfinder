@@ -33,7 +33,7 @@ $db->exec('CREATE TABLE beaches (
     id INTEGER PRIMARY KEY, slug TEXT, name TEXT, municipality TEXT,
     publish_status TEXT, lat REAL, lng REAL, cover_image TEXT, description TEXT,
     google_rating REAL, google_review_count INTEGER, access_label TEXT,
-    has_lifeguard INTEGER, safe_for_children INTEGER
+    has_lifeguard INTEGER, safe_for_children INTEGER, place_id TEXT
 )');
 $db->exec('CREATE TABLE beach_tags (beach_id INTEGER, tag TEXT)');
 $db->exec('CREATE TABLE beach_amenities (beach_id INTEGER, amenity TEXT)');

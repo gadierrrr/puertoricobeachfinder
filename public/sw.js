@@ -1,9 +1,14 @@
 /**
  * Beach Finder Service Worker
  * Handles offline caching and background sync
+ *
+ * Only public pages may enter the offline cache. A page is refused when its
+ * path is personal (isPersonalPage) or when the server marked the response
+ * private/no-store, which it does for every signed-in visitor.
+ * scripts/test-service-worker.js runs this file.
  */
 
-const CACHE_VERSION = 'v2.2.0';
+const CACHE_VERSION = 'v2.3.0';
 const CACHE_NAME = `beach-finder-${CACHE_VERSION}`;
 const DATA_CACHE_NAME = `beach-finder-data-${CACHE_VERSION}`;
 
@@ -14,6 +19,8 @@ const PRECACHE_ASSETS = [
     '/manifest.json',
     '/assets/css/styles.css',
     '/assets/css/tailwind.min.css',
+    '/assets/css/redesign.css',
+    '/assets/js/beach-plan-offline.js',
     '/assets/js/app.min.js',
     '/assets/js/map.js',
     '/assets/js/filters.js',
@@ -26,6 +33,49 @@ const PRECACHE_ASSETS = [
 const MAX_IMAGE_CACHE = 200;
 const MAX_DATA_CACHE = 50;
 
+// Personal or per-visitor pages, English and Spanish. A prefix also covers the
+// pages below it and the ".php" form.
+const PERSONAL_PATHS = [
+    '/admin', '/api', '/auth', '/login', '/logout', '/profile', '/favorites',
+    '/lists', '/list', '/onboarding', '/verify', '/unsubscribe', '/quiz-results',
+    '/advertise', '/go', '/ad-out', '/local-out', '/beach-day',
+    '/es/iniciar-sesion', '/es/cerrar-sesion', '/es/perfil', '/es/favoritos',
+    '/es/bienvenida', '/es/verificar', '/es/resultados-quiz-playa', '/es/dia-de-playa'
+];
+const COMPARE_PATHS = ['/compare', '/es/comparar-playas'];
+
+/** True when a page's address alone says it is about one visitor. */
+function isPersonalPage(url) {
+    const path = url.pathname.replace(/\.php$/, '').replace(/\/+$/, '') || '/';
+    if (PERSONAL_PATHS.some((prefix) => path === prefix || path.startsWith(prefix + '/'))) {
+        return true;
+    }
+    // The empty comparison page is public; one with chosen beaches is not.
+    return COMPARE_PATHS.includes(path) && url.search !== '';
+}
+
+/** True when the server allows this response to be kept on the device. */
+function isStorable(response) {
+    if (!response || !response.ok) return false;
+    const control = (response.headers.get('Cache-Control') || '').toLowerCase();
+    return !/(^|[\s,])(no-store|private)(?=$|[\s,=])/.test(control);
+}
+
+function isHtml(response) {
+    return (response.headers.get('Content-Type') || '').toLowerCase().includes('text/html');
+}
+
+/** Keep a copy without delaying the response, and survive a full cache. */
+function keepCopy(event, cacheName, response, maxEntries) {
+    const copy = response.clone();
+    event.waitUntil(
+        caches.open(cacheName)
+            .then((cache) => cache.put(event.request, copy))
+            .then(() => (maxEntries ? trimCache(cacheName, maxEntries) : undefined))
+            .catch(() => {})
+    );
+}
+
 // Install event - cache core assets
 self.addEventListener('install', (event) => {
     // Activate this updated worker immediately so fixes (e.g. the OAuth
@@ -34,7 +84,10 @@ self.addEventListener('install', (event) => {
     self.skipWaiting();
     event.waitUntil(
         caches.open(CACHE_NAME)
-            .then((cache) => cache.addAll(PRECACHE_ASSETS))
+            // Without cookies, so a signed-in visitor's home page is never stored.
+            .then((cache) => cache.addAll(PRECACHE_ASSETS.map(
+                (path) => new Request(path, { credentials: 'omit', cache: 'reload' })
+            )))
             .catch((error) => {
                 console.error('[SW] Precache failed:', error);
             })
@@ -81,15 +134,17 @@ self.addEventListener('activate', (event) => {
 });
 
 /**
- * Trim a cache to a maximum number of entries (LRU eviction).
+ * Trim a cache to a maximum number of entries, oldest first. Precached entries
+ * are the oldest of all and are kept: without them there is no offline page.
  */
 async function trimCache(cacheName, maxEntries) {
     const cache = await caches.open(cacheName);
-    const keys = await cache.keys();
-    if (keys.length > maxEntries) {
-        await cache.delete(keys[0]);
-        return trimCache(cacheName, maxEntries);
-    }
+    const removable = (await cache.keys()).filter((request) => {
+        const url = new URL(request.url);
+        return url.search !== '' || !PRECACHE_ASSETS.includes(url.pathname);
+    });
+    const excess = removable.slice(0, Math.max(0, removable.length - maxEntries));
+    await Promise.all(excess.map((request) => cache.delete(request)));
 }
 
 // Fetch event - serve from cache, fallback to network
@@ -121,12 +176,11 @@ self.addEventListener('fetch', (event) => {
             event.respondWith(
                 fetch(event.request)
                     .then((response) => {
-                        if (response.ok) {
-                            const clone = response.clone();
-                            caches.open(DATA_CACHE_NAME).then((cache) => {
-                                cache.put(event.request, clone);
-                                trimCache(DATA_CACHE_NAME, MAX_DATA_CACHE);
-                            });
+                        // Beach list HTML carries the visitor's saved hearts;
+                        // the detail drawer never does.
+                        if (isStorable(response)
+                            && (!isHtml(response) || url.pathname.includes('beach-detail'))) {
+                            keepCopy(event, DATA_CACHE_NAME, response, MAX_DATA_CACHE);
                         }
                         return response;
                     })
@@ -158,37 +212,21 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // For navigation requests - use preload response if available
+    // Pages: network first. Public ones are kept for offline reading; personal
+    // ones are never stored and fall back to the offline page.
     if (event.request.mode === 'navigate') {
+        const personal = isPersonalPage(url);
         event.respondWith(
             (async () => {
                 try {
-                    // Use navigation preload response if available
-                    const preloadResponse = await event.preloadResponse;
-                    if (preloadResponse) {
-                        // Cache the preloaded response
-                        const clone = preloadResponse.clone();
-                        caches.open(CACHE_NAME).then((cache) => {
-                            cache.put(event.request, clone);
-                        });
-                        return preloadResponse;
-                    }
-
-                    // Otherwise fetch normally
-                    const response = await fetch(event.request);
-                    if (response.ok) {
-                        const clone = response.clone();
-                        caches.open(CACHE_NAME).then((cache) => {
-                            cache.put(event.request, clone);
-                        });
+                    const response = (await event.preloadResponse) || (await fetch(event.request));
+                    if (!personal && !response.redirected && isStorable(response)) {
+                        keepCopy(event, CACHE_NAME, response);
                     }
                     return response;
                 } catch (error) {
-                    // Try cache first
-                    const cached = await caches.match(event.request);
-                    if (cached) return cached;
-                    // Fallback to offline page
-                    return caches.match('/offline');
+                    const cached = personal ? undefined : await caches.match(event.request);
+                    return cached || caches.match('/offline');
                 }
             })()
         );
@@ -204,12 +242,8 @@ self.addEventListener('fetch', (event) => {
 
                     return fetch(event.request)
                         .then((response) => {
-                            if (response.ok) {
-                                const clone = response.clone();
-                                caches.open(CACHE_NAME).then((cache) => {
-                                    cache.put(event.request, clone);
-                                    trimCache(CACHE_NAME, MAX_IMAGE_CACHE);
-                                });
+                            if (isStorable(response)) {
+                                keepCopy(event, CACHE_NAME, response, MAX_IMAGE_CACHE);
                             }
                             return response;
                         })
@@ -231,16 +265,19 @@ self.addEventListener('fetch', (event) => {
             .then((cached) => {
                 const fetchPromise = fetch(event.request)
                     .then((response) => {
-                        if (response.ok) {
-                            const clone = response.clone();
-                            caches.open(CACHE_NAME).then((cache) => {
-                                cache.put(event.request, clone);
-                            });
+                        // Page fragments fetched by scripts may be personal.
+                        if (isStorable(response) && !isHtml(response)) {
+                            keepCopy(event, CACHE_NAME, response);
                         }
                         return response;
                     })
-                    .catch(() => cached);
+                    .catch((error) => {
+                        if (cached) return cached;
+                        throw error;
+                    });
 
+                // Keeps the worker alive to finish the refresh behind a cached copy.
+                event.waitUntil(fetchPromise.catch(() => {}));
                 return cached || fetchPromise;
             })
     );

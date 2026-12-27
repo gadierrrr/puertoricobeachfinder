@@ -17,6 +17,7 @@ require_once APP_ROOT . '/inc/helpers.php';
 require_once APP_ROOT . '/inc/constants.php';
 require_once APP_ROOT . '/inc/locale_routes.php';
 require_once APP_ROOT . '/inc/i18n.php';
+require_once APP_ROOT . '/inc/quiz_match.php';
 
 function renderQuizResultsRedesignState(string $heading, string $description): void
 {
@@ -117,10 +118,33 @@ $beachesById = [];
 if (!empty($beachIds)) {
     $placeholders = implode(',', array_fill(0, count($beachIds), '?'));
     $rows = query("SELECT * FROM beaches WHERE id IN ($placeholders) AND publish_status = 'published'", $beachIds) ?: [];
+    attachBeachMetadata($rows);
     foreach ($rows as $b) {
         $beachesById[$b['id']] = $b;
     }
 }
+
+// Exact matches first; results saved before must-haves were checked are checked here.
+$savedAnswers = json_decode((string) ($row['answers'] ?? '[]'), true);
+$savedAnswers = is_array($savedAnswers) ? $savedAnswers : [];
+foreach ($matches as $index => $m) {
+    if (!is_array($m)) {
+        unset($matches[$index]);
+        continue;
+    }
+    $matches[$index]['view'] = quizSavedMatchView($m, getCurrentLanguage(), $beachesById[$m['id'] ?? ''] ?? null, $savedAnswers);
+}
+// 'saved' entries could not be re-checked, so they come last and show no score.
+$typeOrder = ['exact' => 0, 'near' => 1, 'saved' => 2];
+usort($matches, static fn(array $a, array $b): int => $typeOrder[$a['view']['type']] <=> $typeOrder[$b['view']['type']]);
+$matchTypes = array_column(array_column($matches, 'view'), 'type');
+// Near misses are only added when the whole catalog has too few exact matches,
+// so the count is known. Older lists were not built that way: just explain the label.
+$resultsNote = match (true) {
+    !in_array('near', $matchTypes, true) => '',
+    count(array_column($matches, 'match_type')) < count($matches) => trustText('near_intro', getCurrentLanguage()),
+    default => quizFoundText(count(array_keys($matchTypes, 'exact', true)), getCurrentLanguage()),
+};
 
 $pageTitle = __('quiz_results.your_matches');
 $pageDescription = __('quiz_results.matches_desc');
@@ -132,7 +156,7 @@ $qrCsrf = $qrIsAuthed ? csrfToken() : '';
 $qrAutoSave = ($qrIsAuthed && ($_GET['save'] ?? '') === '1');
 $qrLang = getCurrentLanguage();
 $qrIsEs = ($qrLang === 'es');
-$qrLoginRedirect = '/quiz-results?token=' . rawurlencode($token) . '&save=1&src=quiz';
+$qrLoginRedirect = routeUrl('quiz_results', $qrLang) . '?token=' . rawurlencode($token) . '&save=1&src=quiz';
 include APP_ROOT . '/components/header.php';
 
 if ($redesignLayout) {
@@ -203,12 +227,14 @@ if ($redesignLayout) {
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="bg-warm-50 border border-warm-200 rounded-2xl p-6">
             <h2 class="text-xl font-bold text-warm-900 mb-4"><?= h(__('quiz_results.top_matches')) ?></h2>
+            <?php if ($resultsNote !== ''): ?><p class="mb-4 text-warm-600"><?= h($resultsNote) ?></p><?php endif; ?>
 
             <div class="space-y-4">
                 <?php foreach ($matches as $m):
                     $id = (string)($m['id'] ?? '');
-                    $score = (int)($m['score'] ?? 0);
-                    $reasons = $m['match_reasons'] ?? [];
+                    $view = $m['view'];
+                    $score = $view['score'];
+                    $reasons = $view['reasons'];
                     $b = $id && isset($beachesById[$id]) ? $beachesById[$id] : null;
                     $slug = (string)($b['slug'] ?? ($m['slug'] ?? ''));
                     $name = (string)($b['name'] ?? ($m['name'] ?? __('beach.beach')));
@@ -230,28 +256,30 @@ if ($redesignLayout) {
                                 <div class="text-sm text-warm-500"><?= h($muni) ?></div>
                                 <div class="text-lg font-semibold text-warm-900"><?= h($name) ?></div>
                             </div>
-                            <div class="text-sm font-bold text-sunset-400"><?= $score ?>%</div>
+                            <?php if ($view['type'] !== 'saved'): ?><div class="text-sm font-bold text-sunset-400"><?= $score ?>%</div><?php endif; ?>
                         </div>
-                        <?php if (is_array($reasons) && !empty($reasons)): ?>
+                        <?php $missBeach = $b; include APP_ROOT . '/components/quiz-miss.php'; ?>
+                        <?php if (!empty($reasons)): ?>
                         <div class="flex flex-wrap gap-1.5 mt-2">
-                            <?php foreach (array_slice($reasons, 0, 4) as $reason): ?>
+                            <?php foreach ($reasons as $reason): ?>
                             <span class="text-xs bg-sunset-400/10 text-sunset-400 px-2 py-0.5 rounded-full border border-sunset-400/20"><?= h((string)$reason) ?></span>
                             <?php endforeach; ?>
                         </div>
                         <?php endif; ?>
                         <div class="mt-3 flex flex-wrap gap-2">
-                            <a href="/beach/<?= h($slug) ?>"
+                            <a href="<?= h(routeUrl('beach_detail', $qrLang, ['slug' => $slug])) ?>"
                                class="inline-flex items-center gap-2 bg-warm-100 hover:bg-warm-200 text-warm-900 px-3 py-2 rounded-lg text-sm border border-warm-200 transition-colors">
                                 <?= h(__('quiz_results.view_details')) ?>
                             </a>
-                            <?php if ($b): ?>
-                            <a href="<?= h(getDirectionsUrl($b)) ?>" target="_blank" rel="noopener noreferrer"
-                               data-bf-track="directions"
+                            <?php if ($b): $arrival = beachArrival($b, $qrLang); ?>
+                            <a href="<?= h($arrival['url']) ?>"<?php if ($arrival['external']): ?> target="_blank" rel="noopener noreferrer"<?php endif; ?>
+                               data-bf-track="<?= $arrival['external'] ? 'directions' : 'getting-there' ?>"
                                class="inline-flex items-center gap-2 bg-sunset-400 hover:bg-sunset-300 text-ocean-900 px-3 py-2 rounded-lg text-sm font-semibold transition-colors">
-                                <?= h(__('quiz_results.directions')) ?>
+                                <?= h($arrival['label']) ?>
                             </a>
                             <?php endif; ?>
                         </div>
+                        <?php if ($b): $planBeach = $b; $lang = $qrLang; include APP_ROOT . '/components/beach/plan-actions.php'; endif; ?>
                     </div>
                 </div>
                 <?php endforeach; ?>

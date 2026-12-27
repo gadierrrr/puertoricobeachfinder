@@ -51,6 +51,8 @@ $criticalPaths = [
     '/es/playas-en-vieques',
     '/quiz',
     '/compare',
+    '/es/comparar-playas',
+    '/beach-day',
     '/login',
     '/privacy',
     '/terms',
@@ -58,6 +60,17 @@ $criticalPaths = [
     '/es/mejores-playas',
     '/es/guias/',
     '/es/quiz-playa',
+    '/es/dia-de-playa',
+];
+
+// Redirects are followed and any page answers 200, so a route that lands on the homepage or
+// opens the wrong script would pass. These pages must show they are themselves: container id,
+// language and page name for analytics.
+$visitorPages = [
+    '/compare' => ['compare', 'en'],
+    '/es/comparar-playas' => ['compare', 'es'],
+    '/beach-day' => ['beach-day', 'en'],
+    '/es/dia-de-playa' => ['beach-day', 'es'],
 ];
 
 $sitemap = httpGet($baseUrl . '/sitemap.xml');
@@ -121,6 +134,17 @@ foreach (array_chunk($requests, 16) as $batch) {
                     || stripos($content, '?municipality=' . $island) !== false) {
                     $failures[] = "{$variant} {$path}: missing canonical {$island} guide link";
                 }
+            }
+        }
+        if (isset($visitorPages[$path])) {
+            [$id, $language] = $visitorPages[$path];
+            if (!preg_match('~<div\b[^>]*\bid="' . $id . '"~', $response['body'])
+                || !preg_match('~<html\b[^>]*\blang="' . $language . '\b~', $response['body'])) {
+                $failures[] = "{$variant} {$path}: another page was served in its place";
+            }
+            if (!preg_match('~BF_PRIVATE_TITLE = "[^"]+";~', $response['body'])
+                || (str_contains($response['body'], "gtag('config'") && !str_contains($response['body'], 'page_title: window.BF_PRIVATE_TITLE'))) {
+                $failures[] = "{$variant} {$path}: private-page analytics settings are missing";
             }
         }
         if (!str_contains(strtolower($response['body']), '<!doctype html>')) {

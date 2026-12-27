@@ -456,7 +456,7 @@ Each beach entry contains:
 | **Amenities** | parking |
 | **URL** | https://www.puertoricobeachfinder.com/beach/poza-de-los-pjaros-arecibo-18495-66709 |
 
-**Description**: Poza de los Pájaros is one of Arecibo's most visually stunning coastal destinations. Shallow pool behind reef ledge; best at lower swell; no lifeguards.
+**Description**: Poza de los Pájaros is one of Arecibo's most visually stunning coastal destinations. Shallow pool behind reef ledge; best at lower swell; lifeguard coverage not confirmed.
 
 ---
 
@@ -535,7 +535,7 @@ Each beach entry contains:
 | **Amenities** | parking |
 | **URL** | https://www.puertoricobeachfinder.com/beach/las-palmitas-barceloneta-barceloneta-18471-66547 |
 
-**Description**: Las Palmitas (Barceloneta) is one of Barceloneta's most visually stunning coastal destinations. Neighborhood pocket with palms; variable clarity; no lifeguards.
+**Description**: Las Palmitas (Barceloneta) is one of Barceloneta's most visually stunning coastal destinations. Neighborhood pocket with palms; variable clarity; lifeguard coverage not confirmed.
 
 ---
 
@@ -1004,7 +1004,7 @@ Each beach entry contains:
 | **Amenities** | parking, restrooms |
 | **URL** | https://www.puertoricobeachfinder.com/beach/flamenco-beach-culebra-18329-65318 |
 
-**Description**: Flamenco Beach is one of Culebra's most visually stunning coastal destinations. World‑renowned crescent; lifeguards in season; camp area nearby. (DiscoverPR; latlong)
+**Description**: Flamenco Beach is one of Culebra's most visually stunning coastal destinations. World‑renowned crescent; lifeguard coverage not confirmed; camp area nearby. (DiscoverPR; latlong)
 
 ---
 
@@ -1120,7 +1120,7 @@ Each beach entry contains:
 | **Amenities** | parking |
 | **URL** | https://www.puertoricobeachfinder.com/beach/sardinas-ii-town-beach-culebra-183-65298 |
 
-**Description**: Sardinas II (town beach) is one of Culebra's most visually stunning coastal destinations. Townside shoreline with sandy pockets; boat traffic; no lifeguard.
+**Description**: Sardinas II (town beach) is one of Culebra's most visually stunning coastal destinations. Townside shoreline with sandy pockets; boat traffic; lifeguard coverage not confirmed.
 
 ---
 
@@ -1196,7 +1196,7 @@ Each beach entry contains:
 | **Amenities** | parking |
 | **URL** | https://www.puertoricobeachfinder.com/beach/kikita-beach-dorado-18468-66288 |
 
-**Description**: Kikita Beach is one of Dorado's most visually stunning coastal destinations. Reef break with consistent trades; strong rips when sizable; no lifeguard. (Surf maps; OSM; Google)
+**Description**: Kikita Beach is one of Dorado's most visually stunning coastal destinations. Reef break with consistent trades; strong rips when sizable; lifeguard coverage not confirmed. (Surf maps; OSM; Google)
 
 ---
 
@@ -1736,7 +1736,7 @@ Each beach entry contains:
 | **Amenities** | parking |
 | **URL** | https://www.puertoricobeachfinder.com/beach/pozo-teodoro-isabela-185-6707 |
 
-**Description**: Pozo Teodoro is one of Isabela's most visually stunning coastal destinations. Shallow protected pool area; best at low tide; no lifeguards.
+**Description**: Pozo Teodoro is one of Isabela's most visually stunning coastal destinations. Shallow protected pool area; best at low tide; lifeguard coverage not confirmed.
 
 ---
 
@@ -1931,7 +1931,7 @@ Each beach entry contains:
 | **Amenities** | parking |
 | **URL** | https://www.puertoricobeachfinder.com/beach/la-posita-piones-loza-18457-6598 |
 
-**Description**: La Posita (Piñones) is one of Loíza's most visually stunning coastal destinations. Natural rock pool popular with families; best at low to mid tide; no lifeguard.
+**Description**: La Posita (Piñones) is one of Loíza's most visually stunning coastal destinations. Natural rock pool popular with families; best at low to mid tide; lifeguard coverage not confirmed.
 
 ---
 
@@ -2170,7 +2170,7 @@ Each beach entry contains:
 | **Amenities** | parking |
 | **URL** | https://www.puertoricobeachfinder.com/beach/poza-de-las-mujeres-manat-manat-18487-66521 |
 
-**Description**: Poza de las Mujeres (Manatí) is one of Manatí's most visually stunning coastal destinations. Shallow natural pool behind rock ledge; clearer at low swell; no lifeguard. (Mapcarta; Google)
+**Description**: Poza de las Mujeres (Manatí) is one of Manatí's most visually stunning coastal destinations. Shallow natural pool behind rock ledge; clearer at low swell; lifeguard coverage not confirmed. (Mapcarta; Google)
 
 ---
 
@@ -3359,7 +3359,7 @@ Each beach entry contains:
 | **Amenities** | parking |
 | **URL** | https://www.puertoricobeachfinder.com/beach/mosquito-pier-rompeolas-vieques-18158-6547 |
 
-**Description**: Mosquito Pier (Rompeolas) is one of Vieques's most visually stunning coastal destinations. Long breakwater with snorkel entries on calm days; no lifeguards. (DiscoverPR)
+**Description**: Mosquito Pier (Rompeolas) is one of Vieques's most visually stunning coastal destinations. Long breakwater with snorkel entries on calm days; lifeguard coverage not confirmed. (DiscoverPR)
 
 ---
 
@@ -3587,7 +3587,7 @@ A: Popular kayaking spots include La Parguera (Lajas), Laguna Grande bioluminesc
 ### Practical Questions
 
 **Q: Do Puerto Rico beaches have lifeguards?**
-A: Popular public beaches (balnearios) like Luquillo, Boquerón, Seven Seas, and Escambrón have lifeguards, typically on duty 8:30am-5pm. Remote beaches generally do not have lifeguards.
+A: Popular public beaches (balnearios) like Luquillo, Boquerón, Seven Seas, and Escambrón are the likeliest to have lifeguards. Days and hours change, so confirm coverage on site. Remote beaches may have none.
 
 **Q: Is there parking at Puerto Rico beaches?**
 A: Most popular beaches have parking, typically $5-7 per day at public beaches (balnearios). Some beaches have free street parking. Remote beaches may have limited or no parking.

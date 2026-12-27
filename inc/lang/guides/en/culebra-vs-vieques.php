@@ -58,12 +58,12 @@ return [
 </div>',
 
     'beaches_culebra_desc' => '
-<p class="mb-4"><strong>Flamenco Beach</strong> is Culebra\'s flagship—a mile-long crescent of powder-white sand and turquoise water consistently ranked among the world\'s best beaches. It has facilities, lifeguards, food vendors, and calm waters perfect for swimming. Arrive before 10 AM on weekends for parking.</p>
+<p class="mb-4"><strong>Flamenco Beach</strong> is Culebra\'s flagship—a mile-long crescent of powder-white sand and turquoise water consistently ranked among the world\'s best beaches. It has facilities and food vendors, and the water is often calm; check the surf, and do not count on a lifeguard. Arrive before 10 AM on weekends for parking.</p>
 <p class="mb-4"><strong>Tamarindo Beach</strong> offers excellent snorkeling with sea turtles often visible. It\'s a short hike from the parking area, keeping crowds minimal. The reef is close to shore, ideal for beginners.</p>
 <p class="mb-4"><strong>Zoni Beach</strong> on the northeast coast is wild and windswept with dramatic views. Less crowded than Flamenco but rougher waters. Excellent for long walks and solitude.</p>',
 
     'beaches_vieques_desc' => '
-<p class="mb-4"><strong>Sun Bay</strong> is the main public beach with facilities, camping, and lifeguards on weekends. Wide sandy beach with calm waters good for families. Entrance fee $5.</p>
+<p class="mb-4"><strong>Sun Bay</strong> is the main public beach with facilities and camping; confirm lifeguards when you arrive. Wide sandy beach with calm waters good for families. Entrance fee $5.</p>
 <p class="mb-4"><strong>Media Luna</strong> (Half Moon Bay) lives up to its name with a perfect crescent shape. Calm, shallow water ideal for snorkeling. Requires driving rough dirt road—4WD recommended.</p>
 <p class="mb-4"><strong>Playa Negra (Black Sand Beach)</strong> is unique with volcanic black sand. Dramatic coastline, good for exploring but not swimming due to rough surf.</p>',
 
