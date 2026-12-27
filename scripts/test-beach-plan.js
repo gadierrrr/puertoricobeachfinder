@@ -121,6 +121,55 @@ test('take-away copies hold private parts only when asked, and escape everything
   assert.ok(!/<script|src=|href=/.test(html), 'the file needs no connection');
 });
 
+test('copied text never holds costs or notes', () => {
+  const text = P.shareText(PLAN, FACTS, S, 'A day at Flamenco Beach', 'End');
+  assert.ok(text.startsWith('A day at Flamenco Beach\n\n') && text.endsWith('\n\nEnd'));
+  assert.match(text, /9:00 AM {2}Crossing/);
+  assert.ok(!/Ferry|\$|Total|COSTS|NOTES|Ana|Luna/.test(text), text);
+});
+
+// answers: what the server replies to each switch, in order.
+function remover(...answers) {
+  const calls = [];
+  const remove = P.saveRemover((id) => {
+    calls.push(id);
+    const { ok = true, status = 200, body, lost } = answers.shift();
+    return lost ? Promise.reject(new Error('offline')) : Promise.resolve({ ok, status, json: async () => { if (body === undefined) throw new SyntaxError('not JSON'); return body; } });
+  });
+  return { calls, remove };
+}
+const REMOVED = { body: { success: true, is_favorite: false } }, SAVED = { body: { success: true, is_favorite: true } };
+
+test('an account save counts as removed only when the server says it is not saved', async () => {
+  for (const [answers, calls] of [[[REMOVED], 1], [[SAVED, REMOVED], 2]]) {
+    const run = remover(...answers);
+    await run.remove('7');
+    assert.equal(run.calls.length, calls);
+  }
+  const failed = { ok: false, status: 500, body: REMOVED.body };
+  const unconfirmed = [
+    [failed], [{ lost: true }], [{}], [{ body: { success: false } }], [{ body: { success: true } }], [{ body: null }],
+    [SAVED, failed], [SAVED, { lost: true }], [SAVED, {}], [SAVED, { body: { success: false } }], [SAVED, SAVED]
+  ];
+  for (const answers of unconfirmed) {
+    const run = remover(...answers), sent = answers.length;
+    await assert.rejects(run.remove('7'), JSON.stringify(answers));
+    assert.equal(run.calls.length, sent);
+  }
+});
+
+test('a double click sends one removal, and a failed one can be tried again', async () => {
+  const run = remover({ lost: true }, REMOVED, REMOVED);
+  const first = run.remove('7');
+  assert.equal(run.remove('7'), null);
+  const other = run.remove('8');
+  await assert.rejects(first);
+  await other;
+  assert.deepEqual(run.calls, ['7', '8']);
+  await run.remove('7');
+  assert.deepEqual(run.calls, ['7', '8', '7']);
+});
+
 test('starting on the same island removes the crossing', () => {
   const local = Object.assign({}, PLAN, { from: 'culebra', times: {} });
   const text = P.plainText(P.sections(local, FACTS, S, true));

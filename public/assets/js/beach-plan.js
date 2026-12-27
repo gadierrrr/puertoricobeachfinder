@@ -313,7 +313,7 @@
       setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
       message(S.download_done);
     }
-    else if (how === "text") copy(title + "\n\n" + P.plainText(P.sections(plan, facts, S, true), S.file_footer));
+    else if (how === "text") copy(P.shareText(plan, facts, S, title, S.file_footer));
     else if (how === "link") copy(shareUrl());
     else if (how === "whatsapp") window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + shareUrl()), "_blank", "noopener");
     else if (how === "share") navigator.share({ title: title, text: text, url: shareUrl() }).catch(function () {});
@@ -358,15 +358,9 @@
     go.textContent = P.fill(S.compare_go, { count: chosen.length });
     go.href = config.compareUrl + "?beaches=" + chosen.map(function (b) { return encodeURIComponent(b.id); }).join(",");
   }
-  function removeAccountSave(id) {
-    var body = new URLSearchParams({ beach_id: id, csrf_token: config.csrf });
-    return fetch("/api/toggle-favorite.php?format=json", { method: "POST", body: body }).then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (!d.success) throw new Error("favorite");
-        // It had already been removed elsewhere, so the toggle saved it again: undo that.
-        if (d.is_favorite) return fetch("/api/toggle-favorite.php?format=json", { method: "POST", body: body });
-      });
-  }
+  var removeAccountSave = P.saveRemover(function (id) {
+    return fetch("/api/toggle-favorite.php?format=json", { method: "POST", body: new URLSearchParams({ beach_id: id, csrf_token: config.csrf }) });
+  });
   $("#saved").addEventListener("click", function (e) {
     var item = e.target.closest("[data-shelf-id]");
     if (!item) return;
@@ -376,8 +370,11 @@
       savedStatus.textContent = result === "full" ? S.picker_full : "";
     } else if (e.target.closest("[data-shelf-remove]")) {
       var done = function () { savedStatus.textContent = P.fill(S.removed_named, { name: name }); $("#bday-saved-title").focus(); };
-      if (item.getAttribute("data-shelf-source") === "device") { BFShelf.saves.remove(id); done(); }
-      else removeAccountSave(id).then(function () {
+      if (item.getAttribute("data-shelf-source") === "device") { BFShelf.saves.remove(id); return done(); }
+      var removal = removeAccountSave(id);
+      if (!removal) return; // a second click while the first is still being answered
+      savedStatus.textContent = "";
+      removal.then(function () {
         accountIds.splice(accountIds.indexOf(id), 1); item.remove(); BFShelf.saves.remove(id); done();
         if (!accountIds.length) $('[data-saved-heading="account"]').hidden = true;
         drawSaved();

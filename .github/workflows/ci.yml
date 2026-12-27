@@ -126,7 +126,12 @@ jobs:
           php scripts/test-quiz-match.php
           php scripts/test-discovery.php
           php scripts/test-beach-plan.php
-          node --test scripts/test-discovery.js scripts/test-beach-plan.js scripts/test-service-worker.js
+
+      # Pure Node: the PHP version cannot change the result, so one PHP job runs them.
+      # The PHP and JavaScript parity checks are in test-discovery.php, in both jobs.
+      - name: Verify visitor scripts in Node
+        if: matrix.php-version == '8.3'
+        run: node --test scripts/test-discovery.js scripts/test-beach-plan.js scripts/test-service-worker.js
 
       - name: Verify published beach images
         run: php scripts/test-beach-images.php

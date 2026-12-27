@@ -26,6 +26,7 @@ $pageTitle = count($beaches) > 1
     ? __('compare.title_vs', ['names' => implode(' vs ', array_column($beaches, 'name'))])
     : __('compare.title');
 $pageDescription = __('planner.cmp_description');
+$privateAnalyticsTitle = __('compare.title');
 
 // Breadcrumbs
 $breadcrumbs = [

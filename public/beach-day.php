@@ -58,7 +58,7 @@ $plannerConfig = [
     's' => $plannerStrings,
 ];
 
-$pageTitle = __('planner.title');
+$pageTitle = $privateAnalyticsTitle = __('planner.title');
 $pageDescription = __('planner.description');
 $canonicalUrl = $plannerUrl;
 $robotsOverride = 'noindex, follow';
@@ -139,7 +139,7 @@ ob_start();
     <?php if ($facts) echo $savedSection; ?>
     <?php include APP_ROOT . '/components/planner/beach-picker.php'; ?>
 </div>
-<div class="bday-print" id="beach-day-print"></div>
+<div class="bday-print ph-no-capture" id="beach-day-print" data-ph-mask></div>
 <script type="application/json" id="beach-day-config"><?= json_encode($plannerConfig, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?></script>
 <script defer src="/assets/js/beach-plan-core.js?v=1" <?= cspNonceAttr() ?>></script>
 <script defer src="/assets/js/beach-picker.js?v=1" <?= cspNonceAttr() ?>></script>

@@ -278,6 +278,21 @@
     }
   }
 
+  // The address a link opens on another site, or null.
+  function externalUrl(link) {
+    const href = link ? link.getAttribute("href") || "" : "";
+    if (!href || href.charAt(0) === "#" || href.charAt(0) === "/" || href.indexOf("mailto:") === 0 || href.indexOf("tel:") === 0) return null;
+    try {
+      const url = new URL(href, window.location.origin);
+      return url.hostname === window.location.hostname ? null : url;
+    } catch (e) {
+      return null;
+    }
+  }
+  function isDirectionsUrl(url) {
+    return url.hostname.indexOf("google.com") !== -1 && url.href.indexOf("/maps/dir") !== -1;
+  }
+
   function initDelegatedClickTracking() {
     // Labels that already describe the click, so the link must not count twice.
     const ownClickKinds = ["directions", "planner", "share", "referral-click", "listing-click", "ad-click"];
@@ -286,7 +301,15 @@
       if (!event.target || !event.target.closest) return;
       // The planner, saved list and comparison are the visitor's own: which
       // beaches they hold is never reported (they send plain events instead).
-      if (event.target.closest(".bday")) return;
+      if (event.target.closest(".bday")) {
+        const away = externalUrl(event.target.closest("a[href]"));
+        if (!away) return;
+        if (event.type === "click" && !isDirectionsUrl(away)) window.bfTrack("outbound_click", { domain: away.hostname });
+        // A map link names its beach. Google's own outbound-click measurement reads
+        // the whole address, so this click must not reach its listener.
+        event.stopImmediatePropagation();
+        return;
+      }
       const target = event.target.closest("[data-bf-track]");
       const link = event.target.closest("a[href]");
       const kind = target ? (target.getAttribute("data-bf-track") || "").trim() : "";
@@ -673,18 +696,11 @@
   /* ===== Outbound Link Click Tracking ===== */
   function initOutboundLinkTracking() {
     document.addEventListener("click", function (event) {
-      var link = event.target.closest ? event.target.closest("a[href]") : null;
-      if (!link) return;
-      var href = link.getAttribute("href") || "";
       // Only track external links (not same origin, not anchors, not mailto/tel)
-      if (!href || href.charAt(0) === "#" || href.charAt(0) === "/" || href.indexOf("mailto:") === 0 || href.indexOf("tel:") === 0) return;
-      try {
-        var url = new URL(href, window.location.origin);
-        if (url.hostname === window.location.hostname) return;
-        // Skip Google Maps directions (already tracked as A3)
-        if (url.hostname.indexOf("google.com") !== -1 && href.indexOf("/maps/dir") !== -1) return;
-        window.bfTrack("outbound_click", { url: url.hostname + url.pathname, domain: url.hostname });
-      } catch (e) {}
+      var url = externalUrl(event.target.closest ? event.target.closest("a[href]") : null);
+      // Skip Google Maps directions (already tracked as A3)
+      if (!url || isDirectionsUrl(url)) return;
+      window.bfTrack("outbound_click", { url: url.hostname + url.pathname, domain: url.hostname });
     });
   }
 

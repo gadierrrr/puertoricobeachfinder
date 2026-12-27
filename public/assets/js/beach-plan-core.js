@@ -142,7 +142,7 @@
   }
   /**
    * The plan as titled lists of plain lines. Printing, copying, the download and
-   * the offline page all use this one reading.
+   * the offline page all use this one reading; copied text goes through shareText.
    * facts: text prepared by the server; s: translated labels.
    * includePrivate adds the visitor's costs and notes (their own copies only).
    */
@@ -180,6 +180,39 @@
       return part.title.toUpperCase() + "\n" + part.lines.map(function (l) { return "- " + l; }).join("\n");
     }).concat(footer ? [footer] : []).join("\n\n");
   }
+  /** "Copy as text": made to be pasted to someone else, so never costs or notes. */
+  function shareText(plan, facts, s, title, footer) {
+    return title + "\n\n" + plainText(sections(plan, facts, s, false), footer);
+  }
+  /**
+   * Removes account saves. The endpoint only switches a save on or off, so a beach
+   * counts as removed once the server has answered that it is not saved.
+   * send(id) posts one switch and resolves to the response. The returned function
+   * gives null, and sends nothing, while the same beach is still being removed.
+   */
+  function saveRemover(send) {
+    var busy = {};
+    function flip(id) {
+      return send(id).then(function (r) {
+        if (!r.ok) throw new Error("favorite: HTTP " + r.status);
+        return r.json();
+      }).then(function (d) {
+        if (!d || d.success !== true || typeof d.is_favorite !== "boolean") throw new Error("favorite: no answer");
+        return d.is_favorite;
+      });
+    }
+    return function (id) {
+      if (busy[id]) return null;
+      busy[id] = true;
+      function free() { delete busy[id]; }
+      var job = flip(id)
+        // It had already been removed elsewhere, so this saved it again: switch it back.
+        .then(function (saved) { return saved && flip(id); })
+        .then(function (saved) { if (saved) throw new Error("favorite: still saved"); });
+      job.then(free, free);
+      return job;
+    };
+  }
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
   }
@@ -199,7 +232,8 @@
   var api = {
     TIME_KEYS: TIME_KEYS, fold: fold, search: search, toMinutes: toMinutes, toTime: toTime, showTime: showTime,
     times: times, crosses: crosses, inOrder: inOrder, cents: cents, money: money, total: total, clean: clean, blank: blank,
-    shareQuery: shareQuery, conflicts: conflicts, fill: fill, sections: sections, plainText: plainText, documentHtml: documentHtml
+    shareQuery: shareQuery, conflicts: conflicts, fill: fill, sections: sections, plainText: plainText, shareText: shareText,
+    saveRemover: saveRemover, documentHtml: documentHtml
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else host.BFPlan = api;

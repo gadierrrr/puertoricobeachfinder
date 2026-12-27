@@ -34,6 +34,9 @@ if ($searchLanding !== null && $searchLanding['title'] !== '' && http_response_c
 }
 require_once APP_ROOT . '/inc/analytics.php';
 $analyticsOutcomes = takeAnalyticsOutcomes();
+// The planner and compare pages hold the visitor's own notes, costs and choices. They set
+// this to a plain page name: analytics gets that name and counts, and no session recording.
+$privateAnalyticsTitle = isset($privateAnalyticsTitle) ? (string) $privateAnalyticsTitle : null;
 $allowedBodyVariants = ['default', 'collection-light', 'collection-dark'];
 $requestedBodyVariant = isset($bodyVariant) ? (string) $bodyVariant : 'default';
 $bodyVariant = in_array($requestedBodyVariant, $allowedBodyVariants, true) ? $requestedBodyVariant : 'default';
@@ -263,25 +266,55 @@ if ($bodyVariant === 'collection-light') {
     <!-- PostHog Analytics (Session Replay + Error Tracking) -->
     <script <?= cspNonceAttr() ?>>
         !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        // Set on the planner and compare pages only (see $privateAnalyticsTitle), otherwise null.
+        window.BF_PRIVATE_TITLE = <?= json_encode($privateAnalyticsTitle, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
         // A beach-day plan or a comparison in the address is the visitor's own:
         // analytics may see which page it is, not the beaches, starting town, date or times.
+        // The second pattern is the same address inside a sign-in link (?redirect=%2Fcompare%3F...).
+        var bfPrivateParams = 'beach|beaches|base|from|date|backup|leave|cross|arrive|pack|back|home';
+        var bfInAddress = new RegExp('([?&](?:' + bfPrivateParams + ')=)[^&#"\'\\s]*', 'g');
+        var bfInRedirect = new RegExp('(%(?:25)*(?:3F|26)(?:' + bfPrivateParams + ')%(?:25)*3D)(?:(?!%(?:25)*(?:26|23))[^&#"\'\\s])*', 'gi');
         window.bfCleanUrl = function (text) {
-            return String(text).replace(/([?&](?:beach|beaches|base|from|date|backup|leave|cross|arrive|pack|back|home)=)[^&#"'\s]*/g, '$1');
+            text = String(text).replace(bfInAddress, '$1').replace(bfInRedirect, '$1');
+            // On the visitor's own pages, a beach page they came from is not named either.
+            return window.BF_PRIVATE_TITLE === null ? text
+                : text.replace(/((?:\/|%2F)(?:beach|playa)(?:\/|%2F))[^\/?&#%"'\s]+/gi, '$1');
         };
+        window.bfCleanReferrer = function (url) { return String(url).replace(/^(https?:\/\/[^\/?#]+).*$/, '$1/'); };
         function bfCleanProps(value, depth) {
             if (typeof value === 'string') return window.bfCleanUrl(value);
             if (value && depth < 6 && (Array.isArray(value) || Object.getPrototypeOf(value) === Object.prototype)) {
-                Object.keys(value).forEach(function (key) { value[key] = bfCleanProps(value[key], depth + 1); });
+                Object.keys(value).forEach(function (key) {
+                    // Heatmaps use the page address as a key.
+                    var item = bfCleanProps(value[key], depth + 1), name = window.bfCleanUrl(key);
+                    if (name !== key) {
+                        delete value[key];
+                        if (Array.isArray(value[name]) && Array.isArray(item)) item = value[name].concat(item);
+                    }
+                    value[name] = item;
+                    if (window.BF_PRIVATE_TITLE === null) return;
+                    // Left over from the last beach page, or the address of the largest photo.
+                    if (/^(beach_(id|slug|name)|municipality|last_beach_viewed|attribution)$/.test(key)) delete value[key];
+                    else if (/referrer$/.test(key) && typeof item === 'string') value[key] = window.bfCleanReferrer(item);
+                    else if (key === 'title') value[key] = window.BF_PRIVATE_TITLE;
+                });
             }
             return value;
         }
         posthog.init('phc_vcMhXo3ENA9N3W7hU7sPZvvvMbtojcG38uk4rMGPPwmD', {
             api_host: 'https://t.puertoricobeachfinder.com',
             person_profiles: 'identified_only',
-            autocapture: true,
+            // The feature-flag request carries the first address and referrer without passing
+            // before_send, so private pages skip it and mask what they store for later pages.
+            disable_session_recording: window.BF_PRIVATE_TITLE !== null,
+            advanced_disable_flags: window.BF_PRIVATE_TITLE !== null,
+            mask_personal_data_properties: window.BF_PRIVATE_TITLE !== null,
+            custom_personal_data_properties: bfPrivateParams.split('|'),
+            autocapture: window.BF_PRIVATE_TITLE === null,
             capture_pageview: true,
             capture_pageleave: true,
             before_send: function (event) {
+                if (event && window.BF_PRIVATE_TITLE !== null && /^\$(snapshot|autocapture|rageclick|dead_click|copy_autocapture)$/.test(event.event)) return null;
                 // Replay data has its own hook below and is too large to walk.
                 if (event && event.event !== '$snapshot') {
                     [event.properties, event.$set, event.$set_once].forEach(function (props) { bfCleanProps(props, 0); });
@@ -336,7 +369,10 @@ if ($bodyVariant === 'collection-light') {
                 ['token', 'code', 'state', 'redirect', 'email', 'ref'].forEach(function (key) { url.searchParams.delete(key); });
                 url.hash = '';
                 return window.bfCleanUrl(url.toString());
-            })()<?php if ($gaUserId !== ''): ?>,
+            })()<?php if ($privateAnalyticsTitle !== null): ?>,
+            // Google otherwise reads the document title (compare names its beaches there) and full referrer.
+            page_title: window.BF_PRIVATE_TITLE,
+            page_referrer: window.bfCleanReferrer(document.referrer)<?php endif; ?><?php if ($gaUserId !== ''): ?>,
             user_id: '<?= h($gaUserId) ?>'<?php endif; ?>
         });
     </script>
