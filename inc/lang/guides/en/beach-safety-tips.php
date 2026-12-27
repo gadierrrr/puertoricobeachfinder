@@ -5,7 +5,7 @@
  */
 return [
     'intro' => '<p class="lead text-xl text-gray-700 mb-8">Puerto Rico\'s beaches are stunning, but ocean environments demand respect and awareness. Every year, preventable accidents occur when visitors underestimate water conditions, sun exposure, or marine hazards. This comprehensive safety guide covers everything you need to know to protect yourself, your family, and the environment while enjoying Puerto Rico\'s incredible coastline.</p>
-<p class="mb-8">Looking for <em>where</em> to go rather than how to stay safe? Start with our ranked list of the <a href="/best-beaches">best beaches in Puerto Rico</a>, or — for those staying in the capital — the <a href="/best-beaches-san-juan">best beaches in San Juan</a>. This guide is about making whichever beach you pick a safe one.</p>',
+<p class="mb-8">Looking for <em>where</em> to go rather than how to stay safe? Start with our ranked list of the <a href="/best-beaches">best beaches in Puerto Rico</a>, or — for those staying in the capital — the <a href="/best-beaches-san-juan">best beaches in San Juan</a>. This guide is about what to check at whichever beach you pick.</p>',
 
     'rip_currents' => '
 <h2 id="rip-currents" class="text-3xl font-bold text-gray-900 mt-12 mb-6">Understanding and Surviving Rip Currents</h2>

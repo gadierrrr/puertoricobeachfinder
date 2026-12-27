@@ -130,14 +130,7 @@ async function toggleStickyFavorite() {
     // next signed-in beach-page visit (see bfSyncAnonFavorites below) —
     // no sign-in wall at the moment of highest intent.
     (function () {
-        const KEY = 'bf_anon_favs';
-        let favs = [];
-        try { favs = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
-        const id = <?= json_encode((string) $beach['id']) ?>;
-        const idx = favs.indexOf(id);
-        const isFav = idx < 0;
-        if (isFav) { favs.push(id); } else { favs.splice(idx, 1); }
-        try { localStorage.setItem(KEY, JSON.stringify(favs)); } catch (e) {}
+        const isFav = BFShelf.saves.toggle(<?= json_encode((string) $beach['id']) ?>);
         btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
         icon.textContent = isFav ? '❤️' : '🤍';
         const mIcon = document.getElementById('mob-fav-icon');
@@ -194,38 +187,39 @@ async function toggleStickyFavorite() {
 // Anonymous-save bootstrapping: reflect device-saved state on load, and once
 // the visitor signs in, sync pending saves into their account.
 (function () {
-    const KEY = 'bf_anon_favs';
     <?php if (!isAuthenticated()): ?>
-    try {
-        const favs = JSON.parse(localStorage.getItem(KEY) || '[]');
-        if (favs.indexOf(<?= json_encode((string) $beach['id']) ?>) > -1) {
-            ['sticky-favorite', 'mob-fav'].forEach(function (p) {
-                const b = document.getElementById(p + '-btn');
-                const i = document.getElementById(p + '-icon');
-                if (b) b.setAttribute('aria-pressed', 'true');
-                if (i) i.textContent = '❤️';
-            });
-        }
-    } catch (e) {}
+    if (BFShelf.saves.has(<?= json_encode((string) $beach['id']) ?>)) {
+        ['sticky-favorite', 'mob-fav'].forEach(function (p) {
+            const b = document.getElementById(p + '-btn');
+            const i = document.getElementById(p + '-icon');
+            if (b) b.setAttribute('aria-pressed', 'true');
+            if (i) i.textContent = '❤️';
+        });
+    }
     <?php else: ?>
     (async function () {
-        let pending = [];
-        try { pending = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
-        if (!pending.length) return;
-        try { localStorage.removeItem(KEY); } catch (e) {}
+        async function toggle(id) {
+            const body = new URLSearchParams();
+            body.set('beach_id', id);
+            body.set('csrf_token', <?= json_encode(csrfToken()) ?>);
+            const res = await fetch('/api/toggle-favorite.php?format=json', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: body.toString()
+            });
+            return res.json();
+        }
         let synced = 0;
-        for (const id of pending.slice(0, 30)) {
+        // A save leaves the device only once the account has it.
+        for (const id of BFShelf.saves.list().slice(0, 30)) {
             try {
-                const body = new URLSearchParams();
-                body.set('beach_id', id);
-                body.set('csrf_token', <?= json_encode(csrfToken()) ?>);
-                const res = await fetch('/api/toggle-favorite.php?format=json', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: body.toString()
-                });
-                const p = await res.json();
-                if (p && p.success && p.is_favorite) synced++;
+                let p = await toggle(id);
+                // Already in the account: the toggle removed it, so put it back.
+                if (p && p.success && !p.is_favorite) p = await toggle(id);
+                if (p && p.success && p.is_favorite) {
+                    BFShelf.saves.remove(id);
+                    synced++;
+                }
             } catch (e) {}
         }
         if (synced && typeof showToast === 'function') {

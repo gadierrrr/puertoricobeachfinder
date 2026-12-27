@@ -32,12 +32,6 @@
     color: var(--color-primary-muted);
 }
 
-/* --- Compare bar --- */
-[data-theme="dark"] #compare-bar {
-    background: var(--color-card-bg);
-    border-color: var(--color-border);
-}
-
 /* --- Empty states --- */
 [data-theme="dark"] .empty-state {
     background: var(--color-bg-tertiary);

@@ -7,13 +7,13 @@ return [
 
     'why_pr' => '
 <h2 id="why-pr" class="text-3xl font-bold text-gray-900 mt-12 mb-6">Por que Puerto Rico para Familias?</h2>
-<ul class="list-disc list-inside space-y-3 text-gray-700 mb-6"><li><strong>Sin pasaporte</strong> para ciudadanos de EE.UU.—viaje facil</li><li><strong>Vuelos cortos</strong> desde la Costa Este (3-4 horas)</li><li><strong>Ingles ampliamente hablado</strong> junto con el espanol</li><li><strong>Cultura familiar</strong>—los locales adoran a los ninos</li><li><strong>Playas seguras para nadar</strong> con salvavidas e instalaciones</li><li><strong>Variedad mas alla de playas</strong>—bosque tropical, historia, cuevas, bioluminiscencia</li><li><strong>Infraestructura familiar</strong>—cadenas de hoteles, marcas de EE.UU., navegacion facil</li></ul>',
+<ul class="list-disc list-inside space-y-3 text-gray-700 mb-6"><li><strong>Sin pasaporte</strong> para ciudadanos de EE.UU.—viaje facil</li><li><strong>Vuelos cortos</strong> desde la Costa Este (3-4 horas)</li><li><strong>Ingles ampliamente hablado</strong> junto con el espanol</li><li><strong>Cultura familiar</strong>—los locales adoran a los ninos</li><li><strong>Balnearios publicos</strong> con instalaciones y areas de nado que suelen tener personal en horario de operacion</li><li><strong>Variedad mas alla de playas</strong>—bosque tropical, historia, cuevas, bioluminiscencia</li><li><strong>Infraestructura familiar</strong>—cadenas de hoteles, marcas de EE.UU., navegacion facil</li></ul>',
 
     'best_beaches' => '
 <h2 id="best-beaches" class="text-3xl font-bold text-gray-900 mt-12 mb-6">Mejores Playas para Familias</h2>',
 
     'best_beaches_after' => '
-<p class="mb-4"><strong>Caracteristicas clave de playas familiares:</strong> Salvavidas de turno, agua calmada y poco profunda, banos y duchas, vendedores de comida o restaurantes cercanos, sombra (arboles o alquiler), estacionamiento y facil acceso.</p>',
+<p class="mb-4"><strong>Caracteristicas clave de playas familiares:</strong> Un salvavidas de turno ese dia, agua calmada y poco profunda, banos y duchas, vendedores de comida o restaurantes cercanos, sombra (arboles o alquiler), estacionamiento y facil acceso.</p>',
 
     'where_stay' => '
 <h2 id="where-stay" class="text-3xl font-bold text-gray-900 mt-12 mb-6">Donde Hospedarse con la Familia</h2>

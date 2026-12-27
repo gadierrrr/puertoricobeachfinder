@@ -11,6 +11,9 @@ require_once APP_ROOT . '/inc/helpers.php';
 require_once APP_ROOT . '/inc/constants.php';
 require_once APP_ROOT . '/inc/locale_routes.php';
 require_once APP_ROOT . '/inc/i18n.php';
+require_once APP_ROOT . '/inc/quiz_match.php';
+
+$lang = getCurrentLanguage();
 
 // Page metadata
 $pageTitle = __('quiz.title');
@@ -90,6 +93,11 @@ $breadcrumbs = [
 <!-- Quiz Container -->
 <section class="<?= $redesignLayout ? 'quiz-shell wrap' : 'py-8 md:py-12' ?>">
     <div class="<?= $redesignLayout ? 'quiz-layout' : 'max-w-2xl mx-auto px-4 sm:px-6 lg:px-8' ?>">
+
+        <p id="quiz-restore" class="quiz-restore hidden">
+            <?= h(trustText('results_saved', $lang)) ?>
+            <button type="button" id="quiz-restore-btn"><?= h(__('quiz_results.your_matches')) ?> →</button>
+        </p>
 
         <!-- Quiz Card -->
         <div id="quiz-container" class="<?= $redesignLayout ? 'quiz-panel' : 'bg-white border border-warm-200 rounded-2xl shadow-card overflow-hidden' ?>">
@@ -331,12 +339,14 @@ $breadcrumbs = [
                     <div class="text-center mb-8">
                         <i data-lucide="trophy" class="w-12 h-12 mx-auto text-sunset-400 mb-4" aria-hidden="true"></i>
                         <h2 class="text-2xl font-bold text-warm-900"><?= h(__('quiz.results_heading')) ?></h2>
-                        <p class="text-warm-500 mt-1"><?= h(__('quiz.results_sub')) ?></p>
+                        <p id="quiz-found" class="text-warm-500 mt-1" role="status"><?= h(__('quiz.results_sub')) ?></p>
                     </div>
 
                     <div id="results-list" class="space-y-4">
                         <!-- Results populated by JavaScript -->
                     </div>
+
+                    <p class="quiz-score-note"><?= h(trustText('score_note', $lang)) ?></p>
 
                     <!-- Unlock Block -->
                     <div id="quiz-unlock" class="mt-8 bg-warm-50 border border-warm-200 rounded-xl p-5">
@@ -527,8 +537,17 @@ window.QUIZ_STRINGS = <?= json_encode([
     'email_error' => __('quiz.email_error'),
     'saved_favorites' => __('quiz.saved_favorites'),
     'save_error' => __('quiz.save_error'),
-]) ?>;
+    'results_sub' => __('quiz.results_sub'),
+    'plan' => trustText('plan_this_beach', $lang),
+    'compare_add' => trustText('compare_add', $lang),
+    'exact_heading' => trustText('exact_heading', $lang),
+    'near_heading' => trustText('near_heading', $lang),
+    'near_intro' => trustText('near_intro', $lang),
+    'near_badge' => trustText('near_badge', $lang),
+    'near_label' => trustText('near_label', $lang),
+], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
 </script>
+<?php include APP_ROOT . '/components/beach/plan-actions-script.php'; ?>
 
 <script <?= cspNonceAttr() ?>>
 // Quiz state
@@ -543,12 +562,14 @@ const quizState = {
         location: null
     },
     resultsToken: null,
+    resultsUrl: '',
     matches: [],
     unlocked: false
 };
 
 const QUIZ_AUTHENTICATED = <?= isAuthenticated() ? 'true' : 'false' ?>;
 const QUIZ_CSRF = <?= json_encode(csrfToken()) ?>;
+const QUIZ_LANG = <?= json_encode($lang) ?>;
 
 // Initialize quiz
 document.addEventListener('DOMContentLoaded', () => {
@@ -637,8 +658,50 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    document.getElementById('quiz-send-form')?.addEventListener('submit', sendResults);
+    document.getElementById('quiz-save-btn')?.addEventListener('click', saveResults);
+    document.getElementById('quiz-restore-btn')?.addEventListener('click', restoreResults);
+
     updateProgress();
+
+    // Back from a beach page: "#results" marks the results view of this tab.
+    const saved = savedResults();
+    if (saved && window.location.hash === RESULTS_HASH) {
+        restoreResults();
+    } else if (saved) {
+        document.getElementById('quiz-restore').classList.remove('hidden');
+    }
 });
+
+// The last results stay in this tab only, so Back can bring them straight back.
+const RESULTS_KEY = 'bf_quiz_results';
+const RESULTS_HASH = '#results';
+
+function savedResults() {
+    try {
+        const saved = JSON.parse(sessionStorage.getItem(RESULTS_KEY) || 'null');
+        return saved && saved.lang === QUIZ_LANG && Array.isArray(saved.data?.matches) ? saved : null;
+    } catch (error) {
+        return null;
+    }
+}
+
+function rememberResults(data) {
+    try {
+        sessionStorage.setItem(RESULTS_KEY, JSON.stringify({ lang: QUIZ_LANG, data }));
+    } catch (error) { /* private mode: the results link still works */ }
+    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search + RESULTS_HASH);
+}
+
+function restoreResults() {
+    const saved = savedResults();
+    if (!saved) return;
+    document.querySelectorAll('.quiz-step').forEach(step => step.classList.add('hidden'));
+    document.getElementById('quiz-nav').classList.add('hidden');
+    document.getElementById('progress-bar').style.width = '100%';
+    applyResults(saved.data);
+    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search + RESULTS_HASH);
+}
 
 function nextStep() {
     if (quizState.currentStep < quizState.totalSteps) {
@@ -688,15 +751,17 @@ async function submitQuiz() {
         const response = await fetch('/api/quiz/match.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(quizState.answers)
+            body: JSON.stringify({ ...quizState.answers, lang: QUIZ_LANG })
         });
 
         const data = await response.json();
 
         if (data.success) {
-            quizState.resultsToken = data.results_token || null;
-            quizState.matches = data.matches || [];
-            displayResults(data.matches);
+            rememberResults(data);
+            applyResults(data);
+            if (typeof window.bfTrack === 'function') {
+                window.bfTrack('A2_quiz_complete', { source: 'quiz' });
+            }
         } else {
             throw new Error(data.error || 'Failed to get results');
         }
@@ -707,118 +772,128 @@ async function submitQuiz() {
     }
 }
 
-function displayResults(matches) {
-    document.getElementById('quiz-loading').classList.add('hidden');
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
 
-    const resultsList = document.getElementById('results-list');
-    const top3 = (matches || []).slice(0, 3);
-    resultsList.innerHTML = top3.map((beach, index) => `
-        <div class="result-card">
-            <img src="${beach.cover_image || '/images/beaches/placeholder-beach.webp'}"
+function applyResults(data) {
+    quizState.resultsToken = data.results_token || null;
+    quizState.resultsUrl = data.results_url || '';
+    quizState.matches = data.matches || [];
+    document.getElementById('quiz-restore').classList.add('hidden');
+    document.getElementById('quiz-loading').classList.add('hidden');
+    document.getElementById('quiz-found').textContent = data.message || QUIZ_STRINGS.results_sub;
+    renderMatches(document.getElementById('results-list'), quizState.matches.slice(0, 3));
+    document.getElementById('quiz-results').classList.remove('hidden');
+    linkResults();
+}
+
+// Near misses are always under their own heading and always say why.
+function renderMatches(container, matches) {
+    const exact = matches.filter((beach) => beach.match_type !== 'near');
+    const near = matches.filter((beach) => beach.match_type === 'near');
+    container.innerHTML = [
+        exact.length ? `<h3 class="quiz-group">${escapeHtml(QUIZ_STRINGS.exact_heading)}</h3>` : '',
+        ...exact.map(resultCard),
+        near.length ? `<h3 class="quiz-group">${escapeHtml(QUIZ_STRINGS.near_heading)}</h3><p class="quiz-group-intro">${escapeHtml(QUIZ_STRINGS.near_intro)}</p>` : '',
+        ...near.map(resultCard)
+    ].join('');
+    if (typeof window.bfSyncShelfButtons === 'function') window.bfSyncShelfButtons();
+}
+
+function resultCard(beach) {
+    const near = beach.match_type === 'near';
+    const image = beach.cover_image || '/images/beaches/placeholder-beach.webp';
+    const chips = (beach.access_note ? [beach.access_note] : []).concat(beach.match_reasons || []);
+    return `
+        <article class="result-card${near ? ' is-near' : ''}" data-bf-beach-id="${escapeHtml(beach.id)}" data-bf-beach-slug="${escapeHtml(beach.slug)}" data-bf-source="quiz">
+            <img src="${escapeHtml(image)}"
                  data-fallback-src="/images/beaches/placeholder-beach.webp"
-                 alt="${beach.name}"
+                 alt="${escapeHtml(beach.name)}"
                  class="w-24 h-24 object-cover rounded-lg shrink-0">
             <div class="flex-1 min-w-0">
                 <div class="flex items-start justify-between gap-2">
-                    <div>
-                        <h3 class="font-semibold text-warm-900">${beach.name}</h3>
-                        <p class="text-sm text-warm-500">${beach.municipality}</p>
+                    <div class="min-w-0">
+                        <h4 class="font-semibold text-warm-900"><a href="${escapeHtml(beach.url)}">${escapeHtml(beach.name)}</a></h4>
+                        <p class="text-sm text-warm-500">${escapeHtml(beach.municipality)}</p>
                     </div>
-                    <div class="match-score ${beach.score >= 90 ? 'excellent' : beach.score >= 75 ? 'great' : 'good'}">
-                        ${beach.score}%
-                    </div>
+                    <div class="match-score ${near ? 'near' : beach.score >= 90 ? 'excellent' : beach.score >= 75 ? 'great' : 'good'}">${Number(beach.score) || 0}%</div>
                 </div>
-                ${beach.match_reasons ? `
-                    <div class="flex flex-wrap gap-1 mt-2">
-                        ${beach.match_reasons.slice(0, 3).map(reason => `
-                            <span class="text-xs bg-sunset-400/20 text-sunset-400 px-2 py-0.5 rounded-full">${reason}</span>
-                        `).join('')}
-                    </div>
-                ` : ''}
-                <div class="mt-3">
-                    <button data-action="openBeachDrawer" data-action-args='["${beach.id}"]'
-                            class="text-sm text-sunset-400 hover:text-sunset-400 font-medium">
-                        ${QUIZ_STRINGS.view_details} →
-                    </button>
+                ${near ? `<div class="quiz-miss"><b>${escapeHtml(QUIZ_STRINGS.near_badge)}</b><ul aria-label="${escapeHtml(QUIZ_STRINGS.near_label)}">${(beach.miss_reasons || []).map((miss) => `<li>${escapeHtml(miss)}</li>`).join('')}</ul></div>` : ''}
+                ${chips.length ? `<ul class="quiz-why">${chips.map((reason) => `<li>${escapeHtml(reason)}</li>`).join('')}</ul>` : ''}
+                <div class="quiz-card-actions">
+                    <a class="quiz-details" href="${escapeHtml(beach.url)}">${escapeHtml(QUIZ_STRINGS.view_details)} →</a>
+                    <a href="${escapeHtml(beach.plan_url)}" data-bf-track="planner">${escapeHtml(QUIZ_STRINGS.plan)}</a>
+                    <button type="button" aria-pressed="false" data-shelf-compare="${escapeHtml(beach.id)}" data-name="${escapeHtml(beach.name)}" data-image="${escapeHtml(image)}"><span data-shelf-label>${escapeHtml(QUIZ_STRINGS.compare_add)}</span></button>
                 </div>
             </div>
-        </div>
-    `).join('');
-
-    document.getElementById('quiz-results').classList.remove('hidden');
-
-    if (typeof window.bfTrack === 'function') {
-        window.bfTrack('A2_quiz_complete', { source: 'quiz' });
-    }
-
-    initUnlockBlock();
+        </article>
+    `;
 }
 
-function initUnlockBlock() {
-    const token = quizState.resultsToken;
-    const unlock = document.getElementById('quiz-unlock');
+function linkResults() {
+    if (!quizState.resultsUrl) return;
+    const resultsUrl = window.location.origin + quizState.resultsUrl;
     const linkEl = document.getElementById('quiz-results-link');
     const waEl = document.getElementById('quiz-whatsapp-link');
-    if (!unlock || !token) return;
-
-    const resultsUrl = `${window.location.origin}/quiz-results?token=${encodeURIComponent(token)}`;
     if (linkEl) linkEl.href = resultsUrl;
     if (waEl) waEl.href = `https://wa.me/?text=${encodeURIComponent(QUIZ_STRINGS.whatsapp_share + resultsUrl)}`;
+}
 
-    const form = document.getElementById('quiz-send-form');
-    form?.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const email = document.getElementById('quiz-send-email')?.value?.trim() || '';
-        if (!email) return;
+async function sendResults(event) {
+    event.preventDefault();
+    const token = quizState.resultsToken;
+    const email = document.getElementById('quiz-send-email')?.value?.trim() || '';
+    if (!token || !email) return;
 
-        try {
-            const fd = new FormData();
-            fd.set('email', email);
-            fd.set('results_token', token);
-            fd.set('website', '');
-            const res = await fetch('/api/send-quiz-results.php', { method: 'POST', body: fd });
-            const payload = await res.json();
-            if (!res.ok || !payload.success) throw new Error(payload.error || 'Send failed');
+    try {
+        const fd = new FormData();
+        fd.set('email', email);
+        fd.set('results_token', token);
+        fd.set('website', '');
+        const res = await fetch('/api/send-quiz-results.php', { method: 'POST', body: fd });
+        const payload = await res.json();
+        if (!res.ok || !payload.success) throw new Error(payload.error || 'Send failed');
 
-            if (typeof showToast === 'function') showToast(QUIZ_STRINGS.email_sent, 'success', 3500);
-            if (typeof window.bfTrack === 'function') window.bfTrack('L1_results_sent', { source: 'quiz' });
-            unlockFullList();
-        } catch (err) {
-            if (typeof showToast === 'function') showToast(QUIZ_STRINGS.email_error, 'error', 4000);
+        if (typeof showToast === 'function') showToast(QUIZ_STRINGS.email_sent, 'success', 3500);
+        if (typeof window.bfTrack === 'function') window.bfTrack('L1_results_sent', { source: 'quiz' });
+        unlockFullList();
+    } catch (err) {
+        if (typeof showToast === 'function') showToast(QUIZ_STRINGS.email_error, 'error', 4000);
+    }
+}
+
+async function saveResults() {
+    const token = quizState.resultsToken;
+    if (!token) return;
+
+    if (!QUIZ_AUTHENTICATED) {
+        // Thread the results token through login so the matches actually get saved
+        // afterward (the old '/quiz?src=quiz' target restarted the SPA and lost the
+        // token, so the post-login save silently never happened). /quiz-results?save=1
+        // auto-saves on landing once the user is authenticated.
+        const saveReturn = quizState.resultsUrl + '&save=1&src=quiz';
+        if (typeof showSignupPrompt === 'function') {
+            showSignupPrompt('quiz', saveReturn);
+        } else {
+            window.location.href = '/login?redirect=' + encodeURIComponent(saveReturn);
         }
-    }, { once: true });
+        return;
+    }
 
-    document.getElementById('quiz-save-btn')?.addEventListener('click', async () => {
-        if (!token) return;
+    try {
+        const fd = new FormData();
+        fd.set('results_token', token);
+        if (QUIZ_CSRF) fd.set('csrf_token', QUIZ_CSRF);
+        const res = await fetch('/api/favorites/bulk-add.php', { method: 'POST', body: fd });
+        const payload = await res.json();
+        if (!res.ok || !payload.success) throw new Error(payload.error || 'Save failed');
 
-        if (!QUIZ_AUTHENTICATED) {
-            // Thread the results token through login so the matches actually get saved
-            // afterward (the old '/quiz?src=quiz' target restarted the SPA and lost the
-            // token, so the post-login save silently never happened). /quiz-results?save=1
-            // auto-saves on landing once the user is authenticated.
-            const saveReturn = '/quiz-results?token=' + encodeURIComponent(token) + '&save=1&src=quiz';
-            if (typeof showSignupPrompt === 'function') {
-                showSignupPrompt('quiz', saveReturn);
-            } else {
-                window.location.href = '/login?redirect=' + encodeURIComponent(saveReturn);
-            }
-            return;
-        }
-
-        try {
-            const fd = new FormData();
-            fd.set('results_token', token);
-            if (QUIZ_CSRF) fd.set('csrf_token', QUIZ_CSRF);
-            const res = await fetch('/api/favorites/bulk-add.php', { method: 'POST', body: fd });
-            const payload = await res.json();
-            if (!res.ok || !payload.success) throw new Error(payload.error || 'Save failed');
-
-            if (typeof showToast === 'function') showToast(QUIZ_STRINGS.saved_favorites, 'success', 3000);
-            unlockFullList();
-        } catch (err) {
-            if (typeof showToast === 'function') showToast(QUIZ_STRINGS.save_error, 'error', 4000);
-        }
-    }, { once: true });
+        if (typeof showToast === 'function') showToast(QUIZ_STRINGS.saved_favorites, 'success', 3000);
+        unlockFullList();
+    } catch (err) {
+        if (typeof showToast === 'function') showToast(QUIZ_STRINGS.save_error, 'error', 4000);
+    }
 }
 
 function unlockFullList() {
@@ -826,34 +901,8 @@ function unlockFullList() {
     quizState.unlocked = true;
     const full = document.getElementById('quiz-full-list');
     const fullList = document.getElementById('results-full-list');
-    const matches = quizState.matches || [];
     if (!full || !fullList) return;
-
-    fullList.innerHTML = matches.slice(0, 8).map((beach) => `
-        <div class="result-card">
-            <img src="${beach.cover_image || '/images/beaches/placeholder-beach.webp'}"
-                 data-fallback-src="/images/beaches/placeholder-beach.webp"
-                 alt="${beach.name}"
-                 class="w-20 h-20 object-cover rounded-lg shrink-0">
-            <div class="flex-1 min-w-0">
-                <div class="flex items-start justify-between gap-2">
-                    <div>
-                        <h3 class="font-semibold text-warm-900">${beach.name}</h3>
-                        <p class="text-sm text-warm-500">${beach.municipality}</p>
-                    </div>
-                    <div class="match-score ${beach.score >= 90 ? 'excellent' : beach.score >= 75 ? 'great' : 'good'}">
-                        ${beach.score}%
-                    </div>
-                </div>
-                <div class="mt-2">
-                    <button data-action="openBeachDrawer" data-action-args='["${beach.id}"]'
-                            class="text-sm text-sunset-400 hover:text-sunset-400 font-medium">
-                        ${QUIZ_STRINGS.view_details} →
-                    </button>
-                </div>
-            </div>
-        </div>
-    `).join('');
+    renderMatches(fullList, (quizState.matches || []).slice(0, 8));
     full.classList.remove('hidden');
 }
 
@@ -882,8 +931,13 @@ function restartQuiz() {
     document.getElementById('quiz-nav').classList.remove('hidden');
 
     quizState.resultsToken = null;
+    quizState.resultsUrl = '';
     quizState.matches = [];
     quizState.unlocked = false;
+    document.getElementById('quiz-restore').classList.add('hidden');
+    if (window.location.hash === RESULTS_HASH) {
+        window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    }
 
     document.getElementById('quiz-full-list')?.classList.add('hidden');
     const fullList = document.getElementById('results-full-list');

@@ -72,7 +72,7 @@ $faqs = $isEs ? [
     ['question' => '¿Necesito dar mi ubicación para usar esta página?',
      'answer'   => 'No. Sin permiso de ubicación puedes explorar por municipio o por área más abajo — cada municipio costero de Puerto Rico tiene su propia página con todas sus playas.'],
     ['question' => '¿Qué playas tienen estacionamiento y baños cerca?',
-     'answer'   => 'Los balnearios públicos suelen tener estacionamiento, baños y salvavidas durante horas de operación. Cada página de playa indica estacionamiento, facilidades y acceso.'],
+     'answer'   => 'Los balnearios públicos son los que más suelen tener estacionamiento y baños. Los salvavidas y horarios cambian: confírmalos antes de ir. Cada página de playa indica estacionamiento, facilidades y acceso.'],
 ] : [
     ['question' => 'How do I find the beach closest to me?',
      'answer'   => 'Tap "Use my location" on this page and your browser will ask permission to share your position. We rank all ' . $totalBeaches . ' published Puerto Rico beaches by actual distance from where you are. Your location is used only in your browser to calculate distances — we never store it.'],
@@ -81,7 +81,7 @@ $faqs = $isEs ? [
     ['question' => 'Do I have to share my location to use this page?',
      'answer'   => 'No. Without location access you can browse by municipality or by area below — every coastal municipality in Puerto Rico has its own page listing all of its beaches.'],
     ['question' => 'Which beaches have parking and restrooms nearby?',
-     'answer'   => 'Public balnearios generally have parking, restrooms and lifeguards during operating hours. Every beach page lists parking, facilities and access details.'],
+     'answer'   => 'Public balnearios are the likeliest to have parking and restrooms. Lifeguard coverage and hours change, so confirm them before you go. Every beach page lists parking, facilities and access details.'],
 ];
 
 $extraHead = websiteSchema() . faqSchema($faqs);

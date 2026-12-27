@@ -7,6 +7,7 @@
 // Include helper functions for schema generation
 require_once __DIR__ . '/../inc/helpers.php';
 require_once __DIR__ . '/../inc/constants.php';
+require_once __DIR__ . '/../inc/beach_facts.php';
 
 /**
  * Wrap an image URL in ImageObject schema with dimensions
@@ -576,52 +577,39 @@ function generateBeachFAQs(array $beach): array {
     // Location FAQ
     $faqs[] = [
         'question' => $isEs ? "¿Dónde está ubicada {$name}?" : "Where is {$name} located?",
-        'answer' => $isEs
-            ? "{$name} está ubicada en {$municipality}, Puerto Rico. Las coordenadas exactas son {$beach['lat']}, {$beach['lng']}. Puedes usar navegación GPS o seguir las señales hacia {$municipality} y buscar los accesos a la playa."
-            : "{$name} is located in {$municipality}, Puerto Rico. The exact coordinates are {$beach['lat']}, {$beach['lng']}. You can use GPS navigation or follow signs to {$municipality} and look for beach access points."
+        'answer' => ($isEs ? "{$name} está ubicada en {$municipality}, Puerto Rico. " : "{$name} is located in {$municipality}, Puerto Rico. ")
+            . beachGettingThere($beach, $isEs ? 'es' : 'en')['summary'],
     ];
 
-    // Swimming FAQ
+    // Swimming FAQ: what we list, what to check, and what we have not confirmed
     if ($isEs) {
-        $swimmingInfo = "Sí, {$name} es una playa pública abierta para nadar.";
-        if (in_array('calm-waters', $tags)) {
-            $swimmingInfo .= " La playa tiene aguas tranquilas, ideal para nadar.";
-        } elseif (in_array('surfing', $tags)) {
-            $swimmingInfo .= " Ten en cuenta que esta playa es conocida por sus condiciones de surf, por lo que las olas pueden ser fuertes.";
-        }
-        if (in_array('lifeguard', $amenities)) {
-            $swimmingInfo .= " Hay salvavidas disponibles.";
-        }
+        $swimmingInfo = match (true) {
+            in_array('surfing', $tags, true) => "{$name} es conocida por sus condiciones de surf, así que las olas y corrientes pueden ser fuertes.",
+            in_array('calm-waters', $tags, true) => "{$name} aparece como playa de aguas tranquilas, pero las condiciones cambian.",
+            default => "Depende de las condiciones del día en {$name}.",
+        } . ' Revisa el oleaje y las banderas o avisos antes de entrar al agua.';
     } else {
-        $swimmingInfo = "Yes, {$name} is a public beach open for swimming.";
-        if (in_array('calm-waters', $tags)) {
-            $swimmingInfo .= " The beach has calm waters, making it ideal for swimming.";
-        } elseif (in_array('surfing', $tags)) {
-            $swimmingInfo .= " Note that this beach is known for surfing conditions, so waves can be strong.";
-        }
-        if (in_array('lifeguard', $amenities)) {
-            $swimmingInfo .= " Lifeguards are available on duty.";
-        }
+        $swimmingInfo = match (true) {
+            in_array('surfing', $tags, true) => "{$name} is known for surfing conditions, so waves and currents can be strong.",
+            in_array('calm-waters', $tags, true) => "{$name} is listed as a calm-water beach, but conditions change.",
+            default => "It depends on the day's conditions at {$name}.",
+        } . ' Check the surf and any posted flags or notices before you go in.';
     }
     $faqs[] = [
         'question' => $isEs ? "¿Es {$name} buena para nadar?" : "Is {$name} good for swimming?",
-        'answer' => $swimmingInfo
+        'answer' => $swimmingInfo . ' ' . beachLifeguardSentence($beach, $isEs ? 'es' : 'en'),
     ];
 
     // Facilities FAQ
-    $facilitiesAnswer = "";
     if (!empty($amenities)) {
-        $amenityNames = array_map(function($a) use ($isEs) {
-            if ($isEs && function_exists('getAmenityLabel')) return getAmenityLabel($a);
-            return ucwords(str_replace('-', ' ', $a));
-        }, $amenities);
+        $amenityNames = array_map(static fn($a) => $isEs ? getAmenityLabel($a) : ucwords(str_replace('-', ' ', $a)), $amenities);
         $facilitiesAnswer = $isEs
-            ? "{$name} ofrece las siguientes instalaciones: " . implode(', ', $amenityNames) . "."
-            : "{$name} offers the following facilities: " . implode(', ', $amenityNames) . ".";
+            ? "Nuestro registro de {$name} incluye: " . implode(', ', $amenityNames) . '. Confirma los servicios al llegar.'
+            : "Our record for {$name} lists: " . implode(', ', $amenityNames) . '. Confirm services when you arrive.';
     } else {
         $facilitiesAnswer = $isEs
-            ? "{$name} es una playa natural. Las instalaciones pueden ser limitadas, así que considera traer tus propios suministros."
-            : "{$name} is a natural beach. Facilities may be limited, so consider bringing your own supplies.";
+            ? "No tenemos instalaciones confirmadas en {$name}. Lleva tus propios suministros."
+            : "We have no confirmed facilities at {$name}. Bring your own supplies.";
     }
     $faqs[] = [
         'question' => $isEs ? "¿Qué instalaciones hay en {$name}?" : "What facilities are available at {$name}?",
@@ -638,12 +626,11 @@ function generateBeachFAQs(array $beach): array {
         if (in_array('paddleboarding', $tags)) $activities[] = 'paddleboard';
         if (in_array('fishing', $tags)) $activities[] = 'pesca';
         if (in_array('hiking', $tags)) $activities[] = 'senderismo cercano';
-        if (empty($activities)) $activities = ['natación', 'relajación', 'tomar el sol'];
+        if (empty($activities)) $activities = ['relajación', 'tomar el sol'];
         $faqs[] = [
             'question' => "¿Qué actividades puedo hacer en {$name}?",
             'answer' => "Las actividades populares en {$name} incluyen " . implode(', ', $activities) .
-                       ". La playa es " . (in_array('family-friendly', $tags) ? "familiar y " : "") .
-                       "perfecta para una excursión desde " . $municipality . "."
+                       "." . (in_array('family-friendly', $tags) ? " Está indicada como playa familiar." : "")
         ];
     } else {
         $activities = [];
@@ -654,12 +641,11 @@ function generateBeachFAQs(array $beach): array {
         if (in_array('paddleboarding', $tags)) $activities[] = 'paddleboarding';
         if (in_array('fishing', $tags)) $activities[] = 'fishing';
         if (in_array('hiking', $tags)) $activities[] = 'hiking nearby';
-        if (empty($activities)) $activities = ['swimming', 'relaxing', 'sunbathing'];
+        if (empty($activities)) $activities = ['relaxing', 'sunbathing'];
         $faqs[] = [
             'question' => "What activities can I do at {$name}?",
             'answer' => "Popular activities at {$name} include " . implode(', ', $activities) .
-                       ". The beach is " . (in_array('family-friendly', $tags) ? "family-friendly and " : "") .
-                       "perfect for a day trip from " . $municipality . "."
+                       "." . (in_array('family-friendly', $tags) ? " It is listed as family-friendly." : "")
         ];
     }
 
@@ -667,8 +653,8 @@ function generateBeachFAQs(array $beach): array {
     $parkingAnswer = "";
     if (in_array('parking', $amenities) || in_array('free-parking', $amenities)) {
         $parkingAnswer = $isEs
-            ? "Sí, {$name} tiene estacionamiento disponible" . (in_array('free-parking', $amenities) ? " y es gratis" : "") . "."
-            : "Yes, {$name} has parking available" . (in_array('free-parking', $amenities) ? " and it's free" : "") . ".";
+            ? "Sí, nuestro registro indica estacionamiento" . (in_array('free-parking', $amenities) ? " gratis" : "") . " en {$name}. Confirma el espacio y las tarifas al llegar."
+            : "Yes, our record lists " . (in_array('free-parking', $amenities) ? "free " : "") . "parking at {$name}. Confirm space and fees when you arrive.";
     } else {
         $parkingAnswer = $isEs
             ? "El estacionamiento cerca de {$name} puede ser limitado. Se recomienda llegar temprano, especialmente los fines de semana y días feriados."

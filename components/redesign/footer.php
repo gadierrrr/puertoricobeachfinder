@@ -54,7 +54,8 @@ $rdFootMoreGuides = [
                     <ul>
                         <li><a href="<?= h(routeUrl('quiz', $currentLang)) ?>"><?= h(__('footer.beach_match_quiz')) ?></a></li>
                         <li><a href="<?= h(routeUrl('compare', $currentLang)) ?>"><?= h(__('footer.compare_beaches')) ?></a></li>
-                        <li><a href="<?= h($homePath . '?view=map') ?>"><?= h(__('footer.interactive_map')) ?></a></li>
+                        <li><a href="<?= h(routeUrl('planner', $currentLang)) ?>"><?= h(__('discovery.nav_planner')) ?></a></li>
+                        <li><a href="<?= h($homePath . '?view=map') ?>" data-rd-link="map"><?= h(__('footer.interactive_map')) ?></a></li>
                         <li><a href="<?= h(routeUrl('advertise', $currentLang)) ?>"><?= h($currentLang === 'es' ? 'Anuncia tu negocio' : 'Advertise your business') ?></a></li>
                     </ul>
                 </div>

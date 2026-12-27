@@ -1,0 +1,53 @@
+/* Arrival, amenity and quiz-result additions. Tokens come from .rd in redesign.css. */
+
+/* Hero: what comes before the last leg (island crossing, unconfirmed access) */
+.rd-beach .hero .h-arrive{margin:10px 0 0;max-width:46ch;font-size:.98rem;line-height:1.45;color:#fff}
+
+/* Four actions do not fit a phone; the Tours tab right below does the same job. */
+@media(max-width:640px){.rd-beach .hero .btn[data-bf-track="hero-tours"]{display:none}}
+
+/* Getting there, in order. Shared with the classic layout, so colors carry fallbacks. */
+.getthere{scroll-margin-top:130px}
+.rd-beach .gplan[id]{scroll-margin-top:130px}
+.getthere .getthere-title{margin:0 0 12px;font-size:1.5rem;font-weight:700;line-height:1.2}
+.getthere .getthere-sum{margin:0 0 14px;max-width:66ch;line-height:1.55}
+.getthere .getthere-steps{list-style:none;counter-reset:leg;margin:0;padding:0;display:grid;gap:14px}
+.getthere .getthere-steps li{counter-increment:leg;position:relative;padding:0 0 0 42px;min-width:0}
+.getthere .getthere-steps li::before{content:counter(leg);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--sea-deep,#0b4a5e);color:#fff;font-family:var(--data,inherit);font-weight:700;font-size:.85rem}
+.getthere .getthere-steps li:not(:last-child)::after{content:"";position:absolute;left:13px;top:34px;bottom:-8px;width:2px;background:var(--ink-14,#e7e0d6)}
+.getthere .getthere-steps b{display:block;line-height:28px}
+.getthere .getthere-steps p{margin:2px 0 0;max-width:62ch;line-height:1.55}
+.getthere .getthere-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#1E6FA7;text-decoration:underline;text-underline-offset:3px}
+.getthere .getthere-note{margin:10px 0 0;font-size:.88rem;color:var(--ink-60,#5b6670)}
+
+/* Plan this beach / compare */
+.planrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.planrow-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 16px;border:1.5px solid var(--ink-14,#d9d2c4);border-radius:999px;background:#fff;color:var(--ink,#132024);font-family:var(--data,inherit);font-weight:700;font-size:.9rem;line-height:1.2;text-decoration:none;cursor:pointer}
+.planrow-btn:hover{border-color:var(--ink,#132024)}
+.planrow-btn:focus-visible,.getthere-link:focus-visible,.quiz-miss a:focus-visible{outline:3px solid #1E6FA7;outline-offset:2px}
+.planrow-btn[aria-pressed="true"]{background:var(--ink,#132024);border-color:var(--ink,#132024);color:#fff}
+
+/* Quiz results: exact matches, then labeled near misses */
+.quiz-group{margin:6px 0 0;font-size:1.05rem;font-weight:700;color:var(--ink,#132024)}
+.rd-quiz .quiz-group{font-family:var(--disp);font-weight:400;font-size:1.35rem;line-height:1.1}
+.rd-quiz .result-card h4 a:hover{color:var(--sea-deep)}
+.quiz-group-intro{margin:0;font-size:.9rem}
+.result-card.is-near,.rd-quiz .result-card.is-near{border-style:dashed}
+.match-score{flex:0 0 auto}
+.match-score.near,.rd-quiz .match-score.near{background:#fff;border:2px solid var(--ink-14,#d9d2c4);color:var(--ink,#132024)}
+.quiz-miss{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:9px;padding:8px 11px;border-radius:9px;background:#fdf0e6;color:#7a3414;font-size:.85rem;line-height:1.4}
+.quiz-miss b{font-weight:800}
+.quiz-miss ul{display:contents;list-style:none;margin:0;padding:0}
+.quiz-miss li:not(:last-child)::after{content:" ·"}
+.quiz-access{margin:8px 0 0;font-weight:700;font-size:.88rem;color:var(--ink,#132024)}
+.quiz-why{display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:9px 0 0;padding:0}
+.quiz-why li{padding:3px 8px;border-radius:999px;background:#fff7e0;border:1px solid rgba(233,185,72,.45);color:#4a4436;font-size:.75rem;line-height:1.35}
+.quiz-card-actions{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:8px}
+.quiz-card-actions a,.result-card .quiz-card-actions a[href],.quiz-card-actions button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:#1E6FA7;font-weight:700;font-size:.88rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.result-card .quiz-card-actions a.quiz-details{color:#C2252E}
+.quiz-card-actions button[aria-pressed="true"]{color:var(--ink,#132024)}
+.quiz-card-actions a:focus-visible,.quiz-card-actions button:focus-visible,.quiz-restore button:focus-visible{outline:3px solid #1E6FA7;outline-offset:2px;border-radius:4px}
+.quiz-score-note{margin:16px 0 0;font-size:.85rem;color:var(--ink-60,#5b6670)}
+.quiz-restore{margin:0 0 14px;font-size:.95rem;color:var(--ink,#132024)}
+.quiz-restore button{min-height:44px;padding:0 4px;border:0;background:none;color:#1E6FA7;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:480px){.rd-quiz .result-card img.w-24{width:4.25rem;height:4.25rem}}

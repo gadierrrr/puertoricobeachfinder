@@ -14,6 +14,7 @@ require_once APP_ROOT . '/inc/db.php';
 require_once APP_ROOT . '/inc/helpers.php';
 require_once APP_ROOT . '/inc/constants.php';
 require_once APP_ROOT . '/inc/collection_query.php';
+require_once APP_ROOT . '/inc/beach_facts.php';
 
 header('Content-Type: application/json');
 header('Cache-Control: public, max-age=86400, s-maxage=86400');
@@ -80,7 +81,7 @@ if (!empty($validIds)) {
     }
 
     $sql = 'SELECT b.id, b.slug, b.name, b.municipality, b.lat, b.lng,
-                   b.cover_image, b.google_rating
+                   b.cover_image, b.google_rating, b.access_label, b.place_id
             FROM beaches b
             WHERE b.publish_status = "published"
             AND b.id IN (' . implode(', ', $idPlaceholders) . ')';
@@ -168,7 +169,8 @@ if (!empty($validIds)) {
     }
 
     if ($hasLifeguard) {
-        $where[] = 'b.has_lifeguard = 1';
+        // The amenity is the listed record; the flag alone can contradict it.
+        $where[] = 'EXISTS (SELECT 1 FROM beach_amenities la WHERE la.beach_id = b.id AND la.amenity = "lifeguard")';
     }
 
     if ($searchQuery !== '') {
@@ -190,7 +192,7 @@ if (!empty($validIds)) {
     }
 
     $sql = 'SELECT b.id, b.slug, b.name, b.municipality, b.lat, b.lng,
-                   b.cover_image, b.google_rating
+                   b.cover_image, b.google_rating, b.access_label, b.place_id
             FROM beaches b' . $whereClause . '
             ORDER BY ' . $orderBy . '
             LIMIT 500';
@@ -207,6 +209,14 @@ if (!empty($validIds)) {
         'sort' => $sort,
     ];
 }
+
+// The arrival action the pages use: lat/lng here are display pins, not destinations.
+// The response is publicly cached, so the language can only come from the URL.
+$arrivalLang = ($_GET['lang'] ?? '') === 'es' ? 'es' : 'en';
+foreach ($beaches as &$mapBeach) {
+    $mapBeach['arrival'] = beachArrival($mapBeach, $arrivalLang);
+}
+unset($mapBeach);
 
 $meta['returned_ids_count'] = count($beaches);
 

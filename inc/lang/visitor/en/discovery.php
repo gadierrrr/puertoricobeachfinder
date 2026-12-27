@@ -1,0 +1,125 @@
+<?php
+// Visitor-experience copy (discovery), loaded as __('discovery.*').
+// The same strings render the first page in PHP and every later change in
+// public/assets/js/discovery-core.js. Placeholders are :name style.
+return [
+    // Header, menus and footer
+    'menu_plan' => 'Plan your day',
+    'nav_compare' => 'Compare beaches',
+    'nav_planner' => 'Saved beaches and day plan',
+    'switch_language' => 'Cambiar a español',
+
+    // Trip filters
+    'filters' => 'Trip filters',
+    'filters_on' => ':count on',
+    'base' => 'Staying near',
+    'base_any' => 'Anywhere',
+    'max' => 'Drive time',
+    'max_any' => 'Any drive',
+    'max_option' => 'Up to :min min',
+    'max_needs_base' => 'Choose where you are staying to filter by drive time.',
+    'activity' => 'Activity and party',
+    'must_have' => 'Must have',
+    'need' => [
+        'restrooms' => 'Restrooms',
+        'parking' => 'Parking',
+        'lifeguard' => 'Lifeguard',
+        'showers' => 'Showers',
+        'food' => 'Food',
+        'shade' => 'Shade',
+    ],
+    'filters_note' => 'Must-haves show only beaches whose record lists them. A beach left out may still have them; we have not confirmed it. Drive times are rough estimates from straight-line distance, not directions, and leave out anywhere that needs a ferry, flight or boat.',
+    'apply' => 'Show beaches',
+    'sort_closest' => 'Closest to your base',
+
+    // Active filters
+    'region' => [
+        'north' => 'North Coast', 'metro' => 'Metro · San Juan', 'west' => 'Porta del Sol',
+        'south' => 'South Coast', 'east' => 'East · Fajardo', 'cays' => 'The Cays',
+    ],
+    'active' => 'Active filters',
+    'chip_base' => 'From :base',
+    'chip_max' => 'Up to :min min drive',
+    'chip_near' => 'Near your location',
+    'remove' => 'Remove filter: :label',
+    'clear_all' => 'Clear all',
+    'none' => 'No beaches match all of these filters.',
+    'drop' => 'Remove “:label” to see :count',
+    'none_reset' => 'Clear all filters',
+
+    // Cards
+    'water' => ['calm' => 'calm', 'small' => 'small', 'medium' => 'medium', 'large' => 'large'],
+    'crowd' => ['low' => 'low', 'med' => 'med', 'high' => 'high'],
+    'reviews' => 'Google reviews',
+    'by_road' => 'Reached by road',
+    'walk_in' => 'Walk in from the road',
+    'boat_only' => 'By boat only',
+    'crossing_to' => 'Ferry or flight to :place',
+    'crossing_from' => 'Ferry or flight from :place',
+    'drive_from' => 'About :min–:max min drive from :base',
+    'listed' => 'Listed: :items',
+    'not_listed' => 'Facilities not confirmed',
+    'fact' => [
+        'p' => 'parking',
+        'r' => 'restrooms',
+        's' => 'showers',
+        'l' => 'lifeguard',
+        'f' => 'food',
+        'h' => 'shade',
+    ],
+    'save' => 'Save :name',
+    'saved' => 'Remove :name from saved',
+    'saved_toast' => 'Saved on this device',
+    'unsaved_toast' => 'Removed from your saved beaches',
+    'compare' => 'Compare',
+    'comparing' => 'Comparing',
+    'compare_add' => 'Add :name to compare',
+    'compare_remove' => 'Remove :name from compare',
+    'compare_full' => 'You can compare up to 3 beaches',
+
+    // Picks
+    'picks' => 'Picks from your filters',
+    'pick_best' => 'Best fit',
+    'pick_both' => 'Best fit and closest',
+    'pick_closest' => 'Closest',
+    'pick_backup' => 'Backup',
+    'why_rank' => 'Ranks first of :count matches',
+    'why_rank_within' => 'Ranks first of :count matches within about :min min',
+    'why_only' => 'The only match',
+    'why_only_within' => 'The only match within about :min min',
+    'why_only_drive' => 'The only match you can drive to',
+    'why_nearest' => 'Shortest estimated drive from :base',
+    'why_elsewhere' => 'In :place, if :other does not work out',
+    'but_farther' => 'Longer drive than :name',
+    'but_lower' => 'Ranks below :name',
+    'but_crossing' => 'No drive estimate: you must cross water',
+    'but_norating' => 'No Google rating yet',
+    'but_fewreviews' => 'Rating from only :count reviews',
+    'but_gaps' => 'Not confirmed: :items',
+    'plan_here' => 'Plan a day here',
+
+    // Best picks card
+    // Keys are positions in a beach's score list: calm water, family, snorkeling.
+    'today' => [
+        0 => ['Calm water', 'Best shot for an easier swim.'],
+        3 => ['Families', 'Balances calmer water, access, and facilities.'],
+        1 => ['Snorkeling', 'Best clear-water and reef potential.'],
+    ],
+    'today_all' => 'Across the whole island',
+    'today_scope' => 'Within your filters',
+    'today_none' => 'Nothing in these filters stands out. Try the full list.',
+
+    // Map
+    'map_group' => ':count beaches here',
+    'map_group_open' => ':count beaches here: :names. Zoom in',
+    'map_group_list' => ':count beaches here: :names. Show the list',
+    'map_group_more' => 'and :count more',
+    'map_all' => 'Back to all :count',
+    'map_zoom_in' => 'Zoom in',
+    'map_zoom_out' => 'Zoom out',
+    'map_reset' => 'Show the whole island',
+    'map_hint' => 'Numbers are groups of beaches. Tap one to zoom in, or tap a dot to preview a beach.',
+    'map_nopin' => ':count more without a map position',
+    'map_close' => 'Close preview',
+    'map_open' => 'Open beach',
+];

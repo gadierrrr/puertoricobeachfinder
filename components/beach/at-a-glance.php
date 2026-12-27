@@ -60,8 +60,9 @@ if ($hasSurfTag) {
 // 4. Family-Friendly
 $isFamilyFriendly = !empty($beach['safe_for_children']) || in_array('family-friendly', $beach['tags'] ?? [], true);
 if ($isFamilyFriendly) {
-    $hasLifeguard = !empty($beach['has_lifeguard']);
-    $familyDetail = $hasLifeguard ? __('glance.lifeguard_on_duty') : __('glance.safe_for_kids');
+    $familyDetail = beachAmenityStatus($beach, 'lifeguard') === BEACH_FACT_LISTED
+        ? trustText('lifeguard_listed', $lang)
+        : trustText('lifeguard_unconfirmed', $lang);
     // Check features for roped area
     foreach ($beach['features'] ?? [] as $f) {
         $fTitle = strtolower($f['title'] ?? '');

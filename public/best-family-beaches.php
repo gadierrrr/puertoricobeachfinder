@@ -275,6 +275,6 @@ include APP_ROOT . '/components/collection/explorer.php';
 
 <?php
 $skipAppScripts = true;
-$extraScripts = '<script defer src="/assets/js/collection-explorer.min.js?v=2.0" ' . cspNonceAttr() . '></script>';
+$extraScripts = '<script defer src="/assets/js/collection-explorer.min.js?v=2.1" ' . cspNonceAttr() . '></script>';
 ?>
 <?php include APP_ROOT . '/components/footer.php'; ?>

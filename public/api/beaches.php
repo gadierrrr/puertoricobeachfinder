@@ -60,7 +60,7 @@ if ($municipality && !isValidMunicipality($municipality)) {
 
 // Build query
 $sql = 'SELECT DISTINCT b.id, b.slug, b.name, b.municipality, b.lat, b.lng,
-               b.sargassum, b.surf, b.wind, b.cover_image, b.access_label,
+               b.sargassum, b.surf, b.wind, b.cover_image, b.access_label, b.place_id,
                b.google_rating, b.google_review_count
         FROM beaches b';
 
@@ -87,8 +87,9 @@ if ($municipality) {
     $params[':municipality'] = $municipality;
 }
 
+// Only 'listed' beaches (beachAmenityStatus()); the flag alone is not enough.
 if ($hasLifeguard) {
-    $where[] = 'b.has_lifeguard = 1';
+    $where[] = "EXISTS (SELECT 1 FROM beach_amenities ba WHERE ba.beach_id = b.id AND ba.amenity = 'lifeguard')";
 }
 
 // Search query filter - searches name, municipality, and description

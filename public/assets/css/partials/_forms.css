@@ -1,17 +1,12 @@
 /* ==========================================================
-   _forms.css — Compare bar, range sliders, login animations, Tom Select
-   Used by: footer.php (compare), filters.php (range), auth pages
+   _forms.css — Compare buttons, range sliders, login animations, Tom Select
+   Used by: compare-bar.js (compare buttons), filters.php (range), auth pages
    Dependencies: _variables.css
    ========================================================== */
 
 /* ========================================
-   COMPARISON BAR
+   COMPARE BUTTONS (the bar itself is in _planner.css)
    ======================================== */
-
-#compare-bar {
-    background: var(--color-card-bg);
-    border-color: var(--color-border);
-}
 
 /* Compare button active state - layered specificity */
 .compare-btn.active,
@@ -20,59 +15,6 @@ button.compare-btn.active,
 button.compare-btn[aria-pressed="true"] {
     background-color: var(--color-primary-hover);
     color: white;
-}
-
-/* Mobile comparison bar */
-/* Required HTML classes: .compare-bar-inner, .compare-bar-header, .compare-bar-count, .compare-bar-actions */
-@media (max-width: 640px) {
-    #compare-bar .compare-bar-inner {
-        padding-left: 0.75rem;
-        padding-right: 0.75rem;
-    }
-
-    #compare-bar .compare-bar-header {
-        flex-wrap: wrap;
-        gap: 0.5rem;
-    }
-
-    #compare-bar .compare-bar-count {
-        width: 100%;
-        justify-content: center;
-        padding-bottom: 0.5rem;
-        border-bottom: 1px solid var(--color-border-light);
-    }
-
-    #compare-beaches {
-        width: 100%;
-        justify-content: center;
-        gap: 0.375rem;
-        padding: 0.5rem 0;
-    }
-
-    #compare-beaches > div {
-        padding: 0.25rem 0.5rem;
-    }
-
-    #compare-beaches img {
-        width: 1.5rem;
-        height: 1.5rem;
-    }
-
-    #compare-beaches .compare-beach-name {
-        max-width: 4rem;
-        font-size: 0.75rem;
-    }
-
-    #compare-bar .compare-bar-actions {
-        width: 100%;
-        justify-content: center;
-        padding-top: 0.5rem;
-    }
-
-    #compare-bar #compare-go-btn {
-        flex: 1;
-        max-width: 200px;
-    }
 }
 
 /* ========================================

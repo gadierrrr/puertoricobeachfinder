@@ -165,6 +165,8 @@ body.collection-dark {
 }
 
 .collection-toolbar__sort {
+    min-width: 0;
+    max-width: 100%;
     min-height: 48px;
     border-radius: 0.75rem;
     border: 1px solid var(--color-border);

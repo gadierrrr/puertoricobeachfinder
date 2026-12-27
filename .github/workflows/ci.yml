@@ -114,6 +114,20 @@ jobs:
           php scripts/test-referral-tracking.php
           php scripts/test-referral-reporting.php
 
+      - name: Verify visitor planning and discovery
+        env:
+          DB_PATH: /tmp/beach-finder-ci-fixture.db
+        run: |
+          php scripts/init-db.php
+          php scripts/migrate.php
+          php scripts/visitor-fixture.php
+          php scripts/test-travel.php
+          php scripts/test-beach-facts.php
+          php scripts/test-quiz-match.php
+          php scripts/test-discovery.php
+          php scripts/test-beach-plan.php
+          node --test scripts/test-discovery.js scripts/test-beach-plan.js scripts/test-service-worker.js
+
       - name: Verify published beach images
         run: php scripts/test-beach-images.php
 

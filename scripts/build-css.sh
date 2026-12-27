@@ -30,6 +30,9 @@ cat "$PARTIALS_DIR/_variables.css" \
     "$PARTIALS_DIR/_forms.css" \
     "$PARTIALS_DIR/_advertising.css" \
     "$PARTIALS_DIR/_chat.css" \
+    "$PARTIALS_DIR/_trust.css" \
+    "$PARTIALS_DIR/_discovery.css" \
+    "$PARTIALS_DIR/_planner.css" \
     "$PARTIALS_DIR/_accessibility.css" \
     "$PARTIALS_DIR/_dark-mode.css" \
     "$PARTIALS_DIR/_responsive.css" \

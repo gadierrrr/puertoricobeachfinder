@@ -118,5 +118,5 @@ if ($toursHtml !== ''): ?>
 <section class="py-12"><div class="max-w-4xl mx-auto px-4"><?= $toursHtml ?></div></section>
 <?php endif;
 $skipAppScripts = true;
-$extraScripts = '<script defer src="/assets/js/collection-explorer.min.js?v=2.0" ' . cspNonceAttr() . '></script>';
+$extraScripts = '<script defer src="/assets/js/collection-explorer.min.js?v=2.1" ' . cspNonceAttr() . '></script>';
 include APP_ROOT . '/components/footer.php';

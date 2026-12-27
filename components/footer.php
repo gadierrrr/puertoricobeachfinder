@@ -187,7 +187,7 @@ if (!function_exists('isGoogleOAuthEnabled')) {
             src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"
             integrity="sha384-3WUbXI7T+/GIrWP/5MDMjhzLyHQ+0utF3PnJ7ozD7UeN1/bbZ96Hk+Vvd024VYfW"
             crossorigin="anonymous" <?= cspNonceAttr() ?>></script>
-    <script defer src="/assets/js/context-map-view.js?v=2.1" <?= cspNonceAttr() ?>></script>
+    <script defer src="/assets/js/context-map-view.js?v=2.2" <?= cspNonceAttr() ?>></script>
     <?php endif; ?>
 
     <?php if (!isset($skipAppScripts) || !$skipAppScripts): ?>
@@ -257,7 +257,7 @@ if (!function_exists('isGoogleOAuthEnabled')) {
     ], JSON_UNESCAPED_UNICODE) ?>;
     </script>
     <!-- App JavaScript (defer for non-blocking load) -->
-    <script defer src="/assets/js/app.min.js?v=2.1" <?= cspNonceAttr() ?>></script>
+    <script defer src="/assets/js/app.min.js?v=2.2" <?= cspNonceAttr() ?>></script>
     <script defer src="/assets/js/geolocation.js?v=2.2" <?= cspNonceAttr() ?>></script>
     <script <?= cspNonceAttr() ?>>
     // Achievement badge celebration (shared across favorite/review/photo/check-in flows).
@@ -310,7 +310,7 @@ if (!function_exists('isGoogleOAuthEnabled')) {
     }
     <?php endif; ?>
     </script>
-    <script defer src="/assets/js/analytics.js?v=3.0" <?= cspNonceAttr() ?>></script>
+    <script defer src="/assets/js/analytics.js?v=3.1" <?= cspNonceAttr() ?>></script>
 
     <!-- Initialize Lucide Icons -->
     <script <?= cspNonceAttr() ?>>
@@ -1189,171 +1189,20 @@ if (!function_exists('isGoogleOAuthEnabled')) {
     ?>
     <script defer src="/assets/js/chat.min.js?v=1.4" <?= cspNonceAttr() ?>></script>
 
-    <!-- Beach Comparison Bar -->
-    <div id="compare-bar" class="fixed bottom-0 left-0 right-0 bg-ocean-800 border-t border-ocean-700 shadow-glass transform translate-y-full transition-transform duration-300 z-40" role="region" aria-label="<?= __('aria.comparison') ?>">
-        <div class="max-w-7xl mx-auto px-4 py-3">
-            <div class="flex items-center gap-4">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="git-compare" class="w-5 h-5 text-sunset-400" aria-hidden="true"></i>
-                    <span class="font-medium text-white"><?= h(__('footer.compare_label')) ?></span>
-                    <span id="compare-count" class="bg-sunset-400 text-ocean-900 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
-                </div>
-
-                <div id="compare-beaches" class="flex-1 flex gap-2 overflow-x-auto" role="list">
-                    <!-- Beach thumbnails added here by JS -->
-                </div>
-
-                <div class="flex gap-2 flex-shrink-0">
-                    <button type="button"
-                            data-action="goToCompare"
-                            id="compare-go-btn"
-                            disabled
-                            class="bg-sunset-400 hover:bg-sunset-300 disabled:bg-gray-600 disabled:cursor-not-allowed text-ocean-900 px-4 py-2 rounded-lg font-medium transition-colors text-sm">
-                        <?= h(__('footer.compare_now')) ?>
-                    </button>
-                    <button type="button"
-                            data-action="clearCompareSelection"
-                            class="text-gray-400 hover:text-white p-2 transition-colors"
-                            aria-label="<?= __('aria.clear_comparison') ?>">
-                        <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
-                    </button>
-                </div>
-            </div>
+    <!-- Beach Comparison Bar (public/assets/js/compare-bar.js, styles in _planner.css) -->
+    <div id="compare-bar" class="cmpbar ph-no-capture" role="region" aria-label="<?= h(__('planner.bar_label')) ?>"
+         data-url="<?= h(routeUrl('compare', $currentLang)) ?>"
+         data-count="<?= h(__('planner.bar_count')) ?>"
+         data-add="<?= h(__('planner.bar_add')) ?>"
+         data-remove="<?= h(__('planner.bar_remove')) ?>"
+         data-full="<?= h(__('planner.picker_full')) ?>">
+        <div class="cmpbar__in">
+            <span class="cmpbar__count"><b><?= h(__('footer.compare_label')) ?></b> <span id="compare-count" role="status"></span></span>
+            <ul id="compare-beaches" class="cmpbar__list"></ul>
+            <button type="button" id="compare-go-btn" class="cmpbar__go" data-action="goToCompare"><?= h(__('footer.compare_now')) ?></button>
+            <button type="button" class="cmpbar__clear" data-action="clearCompareSelection" aria-label="<?= h(__('planner.bar_clear')) ?>">×</button>
         </div>
     </div>
-
-    <!-- Comparison JavaScript -->
-    <script <?= cspNonceAttr() ?>>
-    // Comparison state stored in localStorage
-    const COMPARE_KEY = 'beach-compare';
-    const MAX_COMPARE = 3;
-
-    function getCompareBeaches() {
-        try {
-            return JSON.parse(localStorage.getItem(COMPARE_KEY)) || [];
-        } catch {
-            return [];
-        }
-    }
-
-    function setCompareBeaches(beaches) {
-        localStorage.setItem(COMPARE_KEY, JSON.stringify(beaches));
-        updateCompareBar();
-        updateCompareButtons();
-    }
-
-    function toggleCompare(beachId, beachName, coverImage, btn) {
-        let beaches = getCompareBeaches();
-        const existing = beaches.findIndex(b => b.id === beachId);
-
-        if (existing >= 0) {
-            // Remove from comparison
-            beaches.splice(existing, 1);
-            btn.classList.remove('bg-cyan-500', 'text-white');
-            btn.classList.add('bg-amber-100', 'text-stone-700');
-            btn.setAttribute('aria-label', `Add ${beachName} to comparison`);
-        } else {
-            // Add to comparison
-            if (beaches.length >= MAX_COMPARE) {
-                const _S = window.BF_STRINGS || {};
-                showToast((_S.compare_max || 'Maximum :count beaches can be compared').replace(':count', MAX_COMPARE), 'warning', 3000);
-                return;
-            }
-            beaches.push({ id: beachId, name: beachName, image: coverImage });
-            btn.classList.remove('bg-amber-100', 'text-stone-700');
-            btn.classList.add('bg-cyan-500', 'text-white');
-            btn.setAttribute('aria-label', `Remove ${beachName} from comparison`);
-        }
-
-        setCompareBeaches(beaches);
-    }
-
-    function removeFromCompareBar(beachId) {
-        let beaches = getCompareBeaches();
-        beaches = beaches.filter(b => b.id !== beachId);
-        setCompareBeaches(beaches);
-    }
-
-    function clearCompareSelection() {
-        setCompareBeaches([]);
-    }
-
-    function goToCompare() {
-        const beaches = getCompareBeaches();
-        if (beaches.length >= 2) {
-            window.location.href = '/compare?beaches=' + beaches.map(b => b.id).join(',');
-        }
-    }
-
-    function updateCompareBar() {
-        const beaches = getCompareBeaches();
-        const bar = document.getElementById('compare-bar');
-        const container = document.getElementById('compare-beaches');
-        const countEl = document.getElementById('compare-count');
-        const goBtn = document.getElementById('compare-go-btn');
-
-        if (!bar || !container) return;
-
-        // Update count
-        countEl.textContent = beaches.length;
-
-        // Show/hide bar
-        if (beaches.length > 0) {
-            bar.classList.remove('translate-y-full');
-        } else {
-            bar.classList.add('translate-y-full');
-        }
-
-        // Enable/disable compare button
-        goBtn.disabled = beaches.length < 2;
-
-        // Render beach thumbnails
-        container.innerHTML = beaches.map(beach => `
-            <div class="flex items-center gap-2 bg-white/10 rounded-lg px-2 py-1.5 flex-shrink-0 border border-ocean-700" role="listitem">
-                <img src="${beach.image || '/images/beaches/placeholder-beach.webp'}" alt="" class="w-8 h-8 rounded object-cover">
-                <span class="text-sm font-medium text-white max-w-24 truncate">${escapeHtmlCompare(beach.name)}</span>
-                <button data-action="removeFromCompareBar" data-action-args='["${beach.id}"]' class="text-gray-400 hover:text-red-400 p-0.5 transition-colors" aria-label="Remove ${escapeHtmlCompare(beach.name)} from comparison">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-        `).join('');
-
-        // Re-init icons
-        if (typeof lucide !== 'undefined') lucide.createIcons();
-    }
-
-    function updateCompareButtons() {
-        const beaches = getCompareBeaches();
-        const beachIds = beaches.map(b => b.id);
-
-        document.querySelectorAll('.compare-btn').forEach(btn => {
-            const beachId = btn.dataset.beachId;
-            if (beachIds.includes(beachId)) {
-                btn.classList.remove('bg-amber-100', 'text-stone-700');
-                btn.classList.add('bg-cyan-500', 'text-white');
-            } else {
-                btn.classList.remove('bg-cyan-500', 'text-white');
-                btn.classList.add('bg-amber-100', 'text-stone-700');
-            }
-        });
-    }
-
-    function escapeHtmlCompare(str) {
-        const div = document.createElement('div');
-        div.textContent = str;
-        return div.innerHTML;
-    }
-
-    // Initialize on page load
-    document.addEventListener('DOMContentLoaded', () => {
-        updateCompareBar();
-        updateCompareButtons();
-    });
-
-    // Update after HTMX swaps (new beach cards loaded)
-    document.body.addEventListener('htmx:afterSwap', () => {
-        updateCompareButtons();
-    });
-    </script>
+    <script defer src="/assets/js/compare-bar.js?v=1" <?= cspNonceAttr() ?>></script>
 </body>
 </html>

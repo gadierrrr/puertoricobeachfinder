@@ -409,6 +409,6 @@ if ($redesignLayout) {
 </section>
 
 <?php
-$extraScripts = '<script defer src="/assets/js/map.js?v=2.0" ' . cspNonceAttr() . '></script>';
+$extraScripts = '<script defer src="/assets/js/map.js?v=2.5" ' . cspNonceAttr() . '></script>';
 include APP_ROOT . '/components/footer.php';
 ?>

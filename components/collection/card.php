@@ -9,6 +9,9 @@
  * - $isFavorite (bool)
  */
 
+require_once APP_ROOT . '/inc/beach_facts.php';
+require_once APP_ROOT . '/inc/discovery.php';
+
 $cardViewMode = in_array($viewMode ?? 'cards', ['cards', 'list', 'grid'], true) ? $viewMode : 'cards';
 $name = $beach['name'] ?? (function_exists('__') ? __('beach.unknown') : 'Unknown Beach');
 $slug = $beach['slug'] ?? '';
@@ -17,6 +20,7 @@ $_t = function_exists('__');
 $imageUrl = function_exists('getBeachImageUrl')
     ? getBeachImageUrl($beach, 'medium')
     : ($beach['cover_image'] ?? '/images/beaches/placeholder-beach.webp');
+$beach = beachReconcileCopy($beach); // drop claims our records do not support
 $description = trim((string)($beach['description'] ?? ''));
 $_lang = function_exists('getCurrentLanguage') ? getCurrentLanguage() : 'en';
 if ($_lang === 'es' && !empty($beach['description_es'])) {
@@ -43,18 +47,23 @@ if ($distanceKm !== null) {
         ? __('collection.km_away', ['distance' => number_format($distanceKm, 1)])
         : number_format($distanceKm, 1) . ' km away';
 }
-if (!empty($beach['access_label'])) {
+$crossing = beachCrossingLabel($beach);
+if ($crossing !== '') {
+    $traits[] = $crossing;
+} elseif (!empty($beach['access_label'])) {
     $traits[] = ucfirst(str_replace('-', ' ', (string)$beach['access_label']));
 }
 if (in_array('parking', $amenities, true)) {
     $traits[] = $_t ? __('collection.parking_available') : 'Parking available';
 }
-if (!empty($beach['has_lifeguard'])) {
+$lifeguardListed = beachAmenityStatus($beach, 'lifeguard') === BEACH_FACT_LISTED;
+if ($lifeguardListed) {
     $traits[] = $_t ? __('collection.lifeguard') : 'Lifeguard';
 }
 if (!empty($beach['safe_for_children'])) {
     $traits[] = $_t ? __('collection.family_friendly') : 'Family-friendly';
 }
+$arrival = beachArrival($beach, $_lang);
 $traits = array_slice(array_values(array_unique($traits)), 0, 3);
 
 // Editorial guide fields (results.php sets $cardEditorialNs for curated guide
@@ -110,8 +119,13 @@ if (!empty($cardEditorialNs) && is_string($cardEditorialNs) && $slug !== '' && $
 
         <button type="button"
                 class="collection-card__favorite"
-                data-ce-action="<?= isAuthenticated() ? 'favorite' : 'favorite-login' ?>"
+                <?php if (isAuthenticated()): ?>
+                data-ce-action="favorite"
                 data-beach-id="<?= h($beach['id'] ?? '') ?>"
+                <?php else: // kept on this device by nav-scripts.php ?>
+                data-bf-save="<?= h($beach['id'] ?? '') ?>" data-glyphs="&#x1F90D; &#x2764;&#xFE0F;"
+                data-label-save="<?= h(__('discovery.save', ['name' => $name])) ?>" data-label-saved="<?= h(__('discovery.saved', ['name' => $name])) ?>"
+                <?php endif; ?>
                 data-favorite="<?= $isFavorite ? '1' : '0' ?>"
                 aria-label="<?= h($isFavorite ? ($_t ? __('collection.remove_favorite') : 'Remove from favorites') : ($_t ? __('collection.add_favorite') : 'Add to favorites')) ?>"
                 aria-pressed="<?= $isFavorite ? 'true' : 'false' ?>">
@@ -150,7 +164,7 @@ if (!empty($cardEditorialNs) && is_string($cardEditorialNs) && $slug !== '' && $
         <dl class="collection-card__facts">
             <?php if ($guideFields['lifeguards'] !== ''): ?>
             <div class="collection-card__fact--lifeguards">
-                <dt>&#x2713; <?= h($guideFields['label_lifeguards']) ?></dt>
+                <dt><?= $lifeguardListed ? '&#x2713; ' : '' ?><?= h($guideFields['label_lifeguards']) ?></dt>
                 <dd><?= $guideFields['lifeguards'] ?></dd>
             </div>
             <?php endif; ?>
@@ -194,9 +208,9 @@ if (!empty($cardEditorialNs) && is_string($cardEditorialNs) && $slug !== '' && $
                 <i data-lucide="book-open" aria-hidden="true"></i>
                 <?= h($_t ? __('collection.view_details') : 'View Details') ?>
             </a>
-            <a class="collection-card__secondary" href="<?= h(getDirectionsUrl($beach)) ?>" target="_blank" rel="noopener noreferrer">
+            <a class="collection-card__secondary" href="<?= h($arrival['url']) ?>"<?= $arrival['external'] ? ' target="_blank" rel="noopener noreferrer"' : '' ?>>
                 <i data-lucide="navigation" aria-hidden="true"></i>
-                <?= h($_t ? __('collection.get_directions') : 'Directions') ?>
+                <?= h($arrival['kind'] === 'directions' && $_t ? __('collection.get_directions') : $arrival['label']) ?>
             </a>
         </div>
     </div>

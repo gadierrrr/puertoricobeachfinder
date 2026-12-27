@@ -14,6 +14,7 @@ require_once APP_ROOT . '/inc/helpers.php';
 require_once APP_ROOT . '/inc/constants.php';
 require_once APP_ROOT . '/inc/locale_routes.php';
 require_once APP_ROOT . '/inc/i18n.php';
+require_once APP_ROOT . '/inc/beach_facts.php';
 
 // Get beach by ID or slug
 $beachId = $_GET['id'] ?? '';
@@ -84,6 +85,11 @@ $beach['tips'] = query(
     'SELECT category, tip, tip_es FROM beach_tips WHERE beach_id = :id ORDER BY position',
     [':id' => $beach['id']]
 );
+
+// Same corrections as the full page, for both the drawer and the JSON.
+$beach = beachReconcileCopy($beach);
+$beach['arrival'] = beachArrival($beach, $lang);
+$beach['lifeguard_status'] = beachAmenityStatus($beach, 'lifeguard');
 
 // Fetch user reviews (latest 5 for drawer)
 $reviews = query("

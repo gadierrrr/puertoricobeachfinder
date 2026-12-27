@@ -20,7 +20,7 @@
     window.BeachFinderMeta = { authenticated: <?= isAuthenticated() ? '1' : '0' ?> };
     window.BF_CONFIG = Object.assign({}, window.BF_CONFIG || {}, { appEnv: <?= json_encode(appEnv()) ?> });
     </script>
-    <script defer src="/assets/js/analytics.js?v=3.0" <?= cspNonceAttr() ?>></script>
+    <script defer src="/assets/js/analytics.js?v=3.1" <?= cspNonceAttr() ?>></script>
     <!-- Minimal JS - only what's needed for auth pages -->
     <script <?= cspNonceAttr() ?>>
     // Toast notifications
@@ -42,7 +42,8 @@
     }
     function removeToast(toast) {
         toast.classList.remove('show');
-        toast.addEventListener('transitionend', () => toast.remove(), { once: true });
+        toast.classList.add('removing');
+        setTimeout(() => toast.remove(), 300);
     }
 
     // Initialize Lucide icons

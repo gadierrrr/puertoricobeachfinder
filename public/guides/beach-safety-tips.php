@@ -34,13 +34,13 @@ $featuredBeaches = query("
     LIMIT 3
 ");
 
-// Fallback to known guarded beaches if canonical slug variants are unavailable.
+// Fallback to beaches that list a lifeguard if canonical slug variants are unavailable.
 if (empty($featuredBeaches)) {
     $featuredBeaches = query("
         SELECT DISTINCT b.id, b.name, b.municipality, b.slug
         FROM beaches b
         INNER JOIN beach_amenities a ON a.beach_id = b.id
-        WHERE a.amenity = 'lifeguard'
+        WHERE a.amenity = 'lifeguard' AND b.publish_status = 'published'
         ORDER BY b.name ASC
         LIMIT 3
     ");

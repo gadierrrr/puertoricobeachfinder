@@ -99,13 +99,13 @@ if ($requestPath === '/es' && isset($_GET['municipality'], $_GET['tags'])) {
 // Add structured data for homepage
 $extraHead = websiteSchema() . organizationSchema();
 
+require_once APP_ROOT . '/inc/discovery.php';
+
 // Get filter parameters from URL
 $selectedTags = [];
 if (isset($_GET['tags'])) {
-    $selectedTags = array_merge($selectedTags, (array)$_GET['tags']);
-}
-if (isset($_GET['tags[]'])) {
-    $selectedTags = array_merge($selectedTags, (array)$_GET['tags[]']);
+    // tags[]=a&tags[]=b, and the tags=a,b form the redesign homepage writes.
+    $selectedTags = discoveryList($_GET['tags']);
 }
 if (isset($_GET['activity']) && is_string($_GET['activity'])) {
     $selectedTags[] = $_GET['activity'];
@@ -150,6 +150,9 @@ if ($redesignLayout) {
     // classic MapLibre stack.
     $skipMapCSS = true;
     $skipMapScripts = true;
+    $rdState = discoveryState($_GET);
+    // The header's Map link keeps whatever the visitor is filtering by.
+    $navMapHref = discoveryUrl($rdState, getCurrentLanguage(), ['view' => 'map']);
 }
 
 // Build query
@@ -174,9 +177,10 @@ if ($selectedMunicipality) {
     $params[':municipality'] = $selectedMunicipality;
 }
 
-// Lifeguard filter
+// Lifeguard filter: only beaches whose record lists one ('listed' in
+// beachAmenityStatus()); the has_lifeguard flag alone is not enough.
 if ($hasLifeguard) {
-    $where[] = 'b.has_lifeguard = 1';
+    $where[] = "EXISTS (SELECT 1 FROM beach_amenities ba WHERE ba.beach_id = b.id AND ba.amenity = 'lifeguard')";
 }
 
 // Search query filter - searches name, municipality, and description
@@ -370,9 +374,12 @@ if (empty($userFavorites) && isAuthenticated() && !empty($_SESSION['user_id'])) 
 
     if (!searchInput || !autocomplete || !resultsContainer) return;
 
+    // Match "escambron" to "Escambrón"; names still display with their accents.
+    const fold = (text) => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
     searchInput.addEventListener('input', function() {
         clearTimeout(debounceTimer);
-        const query = this.value.trim().toLowerCase();
+        const query = fold(this.value.trim());
 
         if (query.length < 2) {
             autocomplete.classList.add('hidden');
@@ -381,9 +388,9 @@ if (empty($userFavorites) && isAuthenticated() && !empty($_SESSION['user_id'])) 
 
         debounceTimer = setTimeout(function() {
             const results = beaches.filter(function(beach) {
-                return beach.name.toLowerCase().includes(query) ||
-                       beach.municipality.toLowerCase().includes(query) ||
-                       (beach.tags && beach.tags.some(function(t) { return t.toLowerCase().includes(query); }));
+                return fold(beach.name).includes(query) ||
+                       fold(beach.municipality).includes(query) ||
+                       (beach.tags && beach.tags.some(function(t) { return fold(t).includes(query); }));
             }).slice(0, 6);
 
             if (results.length === 0) {
@@ -769,6 +776,7 @@ window.BeachFinder = {
         const mapParams = new URLSearchParams(window.location.search);
         mapParams.delete('view');
         mapParams.delete('page');
+        if (document.documentElement.lang.startsWith('es')) mapParams.set('lang', 'es');
         const mapUrl = '/api/beaches-map.php' + (mapParams.toString() ? '?' + mapParams.toString() : '');
         return fetch(mapUrl)
             .then(r => r.json())
@@ -819,6 +827,6 @@ window.BeachFinder = {
 
 <?php
 // Extra scripts for map
-$extraScripts = '<script defer src="/assets/js/map.js?v=2.3" ' . cspNonceAttr() . '></script>';
+$extraScripts = '<script defer src="/assets/js/map.js?v=2.5" ' . cspNonceAttr() . '></script>';
 include APP_ROOT . '/components/footer.php';
 ?>

@@ -284,6 +284,9 @@
 
     function trackClick(event) {
       if (!event.target || !event.target.closest) return;
+      // The planner, saved list and comparison are the visitor's own: which
+      // beaches they hold is never reported (they send plain events instead).
+      if (event.target.closest(".bday")) return;
       const target = event.target.closest("[data-bf-track]");
       const link = event.target.closest("a[href]");
       const kind = target ? (target.getAttribute("data-bf-track") || "").trim() : "";
@@ -742,12 +745,12 @@
 
   /* ===== Compare Page View Tracking ===== */
   function initCompareTracking() {
-    if (window.location.pathname.indexOf("/compare") === -1) return;
+    if (!/^\/(compare|es\/comparar-playas)\/?$/.test(window.location.pathname)) return;
     var params = new URLSearchParams(window.location.search);
     var beaches = params.get("beaches") || "";
     if (!beaches) return;
-    var slugs = beaches.split(",").filter(Boolean);
-    window.bfTrack("compare_page_view", { beach_count: slugs.length, beaches: slugs.join(",") });
+    // How many, never which: the selection is the visitor's own shortlist.
+    window.bfTrack("compare_page_view", { beach_count: beaches.split(",").filter(Boolean).length });
   }
 
   /* ===== PostHog Page Context ===== */

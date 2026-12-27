@@ -3,7 +3,7 @@
  * Beach Detail: Sidebar (Right Column)
  * Weather widget, map, amenities, practical info.
  *
- * Expects: $beach, $lang, $sunTimes
+ * Expects: $beach, $lang, $sunTimes, $arrival (beachArrival)
  */
 ?>
             <!-- Right Column: Sidebar -->
@@ -40,15 +40,19 @@
                             <span class="text-xs text-warm-500"><?= number_format($beach['lat'], 4) ?>°N, <?= number_format(abs($beach['lng']), 4) ?>°W</span>
                             <?php endif; ?>
                         </div>
-                        <a href="<?= h(getDirectionsUrl($beach)) ?>" target="_blank"
-                           data-bf-track="directions"
+                        <a href="<?= h($arrival['external'] ? $arrival['url'] : '#getting-there') ?>"
+                           <?php if ($arrival['external']): ?>target="_blank" rel="noopener"<?php endif; ?>
+                           data-bf-track="<?= $arrival['external'] ? 'directions' : 'getting-there' ?>"
                            data-bf-beach-id="<?= h($beach['id']) ?>"
                            data-bf-beach-slug="<?= h($beach['slug']) ?>"
                            data-bf-municipality="<?= h($beach['municipality']) ?>"
                            data-bf-source="beach_page_map"
                            class="mt-2 block w-full text-center bg-sunset-400 hover:bg-sunset-300 text-ocean-900 py-2 rounded-lg font-medium text-sm transition-colors">
-                            <?= h(__('beach.get_directions')) ?>
+                            <?= h($arrival['label']) ?>
                         </a>
+                        <?php if ($arrival['note'] !== ''): ?>
+                        <p class="text-xs text-warm-500 mt-2 text-center"><?= h($arrival['note']) ?></p>
+                        <?php endif; ?>
                     </div>
                 </div>
 
@@ -73,7 +77,7 @@
                         <?php foreach ($beach['amenities'] as $amenity): ?>
                         <span class="inline-flex items-center gap-1 text-xs bg-warm-50 text-warm-600 px-2 py-1 rounded">
                             <i data-lucide="check" class="w-3 h-3 text-palm-400" aria-hidden="true"></i>
-                            <?= h(getAmenityLabel($amenity)) ?>
+                            <?= h($amenity === 'lifeguard' ? trustText('lifeguard_listed', $lang) : getAmenityLabel($amenity)) ?>
                         </span>
                         <?php endforeach; ?>
                     </div>

@@ -16,9 +16,10 @@ require_once __DIR__ . '/../inc/geo.php';
 require_once __DIR__ . '/../inc/weather.php';
 require_once __DIR__ . '/../inc/locale_routes.php';
 require_once __DIR__ . '/../inc/i18n.php';
+require_once __DIR__ . '/../inc/beach_facts.php';
 
 // $beach should be set before including this file
-$beach = $beach ?? [];
+$beach = beachReconcileCopy($beach ?? []);
 $reviews = $reviews ?? [];
 $safety = $safety ?? [];
 $lang = $lang ?? getCurrentLanguage();
@@ -50,7 +51,9 @@ $userReviewCount = $beach['user_review_count'] ?? 0;
 
 // Safety data
 $swimDifficulty = $beach['swim_difficulty'] ?? $safety['swim_difficulty'] ?? 3;
-$hasLifeguard = $beach['has_lifeguard'] ?? $safety['has_lifeguard'] ?? 0;
+$lifeguardListed = beachAmenityStatus($beach, 'lifeguard') === BEACH_FACT_LISTED;
+$arrival = beachArrival($beach, $lang);
+$getting = beachGettingThere($beach, $lang);
 $safeForChildren = $beach['safe_for_children'] ?? $safety['safe_for_children'] ?? 1;
 
 // Related data
@@ -154,10 +157,10 @@ $beachUrl = routeUrl('beach_detail', $lang, ['slug' => $beach['slug'] ?? '']);
         <?php endif; ?>
 
         <!-- Safety Badges -->
-        <?php if ($hasLifeguard): ?>
+        <?php if ($lifeguardListed): ?>
         <div class="flex items-center gap-1 bg-green-500/20 text-green-400 px-3 py-1.5 rounded-full text-sm border border-green-500/30">
             <i data-lucide="life-buoy" class="w-4 h-4" aria-hidden="true"></i>
-            <span><?= h(__('beach.lifeguard')) ?></span>
+            <span><?= h(trustText('lifeguard_listed', $lang)) ?></span>
         </div>
         <?php endif; ?>
 
@@ -223,12 +226,12 @@ $beachUrl = routeUrl('beach_detail', $lang, ['slug' => $beach['slug'] ?? '']);
             <div class="bg-warm-50 p-3 rounded-lg border border-warm-200">
                 <div class="text-warm-500 text-xs mb-1"><?= h(__('beach.lifeguard')) ?></div>
                 <div class="font-medium flex items-center gap-1">
-                    <?php if ($hasLifeguard): ?>
+                    <?php if ($lifeguardListed): ?>
                     <i data-lucide="check" class="w-4 h-4 text-green-400" aria-hidden="true"></i>
                     <span class="text-green-400"><?= h(__('beach.lifeguard_available')) ?></span>
                     <?php else: ?>
-                    <i data-lucide="x" class="w-4 h-4 text-warm-400" aria-hidden="true"></i>
-                    <span class="text-warm-400"><?= h(__('beach.lifeguard_not_available')) ?></span>
+                    <i data-lucide="help-circle" class="w-4 h-4 text-warm-500" aria-hidden="true"></i>
+                    <span class="text-warm-600"><?= h(__('beach.lifeguard_not_available')) ?></span>
                     <?php endif; ?>
                 </div>
             </div>
@@ -296,7 +299,7 @@ $beachUrl = routeUrl('beach_detail', $lang, ['slug' => $beach['slug'] ?? '']);
             <?php foreach ($amenities as $amenity): ?>
             <div class="flex items-center gap-2 text-sm text-warm-700">
                 <i data-lucide="check" class="w-4 h-4 text-green-400" aria-hidden="true"></i>
-                <?= h(getAmenityLabel($amenity)) ?>
+                <?= h($amenity === 'lifeguard' ? trustText('lifeguard_listed', $lang) : getAmenityLabel($amenity)) ?>
             </div>
             <?php endforeach; ?>
         </div>
@@ -369,7 +372,7 @@ $beachUrl = routeUrl('beach_detail', $lang, ['slug' => $beach['slug'] ?? '']);
                 <i data-lucide="route" class="w-4 h-4 text-sunset-400" aria-hidden="true"></i>
                 <?= h(__('beach.access')) ?>
             </h4>
-            <p class="text-warm-500 text-sm"><?= h($accessLabel) ?></p>
+            <p class="text-warm-500 text-sm"><?= h($getting['access'] !== '' ? $getting['access'] : $accessLabel) ?></p>
         </div>
         <?php endif; ?>
     </div>
@@ -467,15 +470,17 @@ $beachUrl = routeUrl('beach_detail', $lang, ['slug' => $beach['slug'] ?? '']);
     <?php endif; ?>
 
     <!-- Actions -->
-    <div class="flex gap-3 pt-4 border-t border-warm-200">
-        <a href="<?= h(getDirectionsUrl($beach)) ?>"
-           target="_blank"
-           rel="noopener noreferrer"
-           data-bf-track="directions"
+    <?php if ($getting['steps'] !== [] || $arrival['kind'] === 'map'): ?>
+    <p class="text-warm-600 text-sm pt-4 border-t border-warm-200"><?= h($getting['summary']) ?></p>
+    <?php endif; ?>
+    <div class="flex gap-3 pt-4 <?= $getting['steps'] !== [] || $arrival['kind'] === 'map' ? '' : 'border-t border-warm-200' ?>">
+        <a href="<?= h($arrival['url']) ?>"
+           <?php if ($arrival['external']): ?>target="_blank" rel="noopener noreferrer"<?php endif; ?>
+           data-bf-track="<?= $arrival['external'] ? 'directions' : 'getting-there' ?>"
            class="flex-1 flex items-center justify-center gap-2 bg-sunset-400 hover:bg-sunset-300 text-ocean-900 py-3 rounded-lg font-semibold transition-colors"
-           aria-label="<?= h(__('beach.get_directions')) ?> - <?= h($name) ?>">
+           aria-label="<?= h($arrival['label']) ?> - <?= h($name) ?>">
             <i data-lucide="navigation" class="w-5 h-5" aria-hidden="true"></i>
-            <?= h(__('beach.get_directions')) ?>
+            <?= h($arrival['label']) ?>
         </a>
         <button data-action="shareBeach" data-action-args='["<?= h($beach['slug']) ?>","<?= h(addslashes($name)) ?>"]'
                 class="flex items-center justify-center gap-2 bg-warm-100 hover:bg-warm-200 text-warm-700 px-4 py-3 rounded-lg font-medium transition-colors border border-warm-200"

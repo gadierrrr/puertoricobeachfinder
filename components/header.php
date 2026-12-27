@@ -263,14 +263,37 @@ if ($bodyVariant === 'collection-light') {
     <!-- PostHog Analytics (Session Replay + Error Tracking) -->
     <script <?= cspNonceAttr() ?>>
         !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        // A beach-day plan or a comparison in the address is the visitor's own:
+        // analytics may see which page it is, not the beaches, starting town, date or times.
+        window.bfCleanUrl = function (text) {
+            return String(text).replace(/([?&](?:beach|beaches|base|from|date|backup|leave|cross|arrive|pack|back|home)=)[^&#"'\s]*/g, '$1');
+        };
+        function bfCleanProps(value, depth) {
+            if (typeof value === 'string') return window.bfCleanUrl(value);
+            if (value && depth < 6 && (Array.isArray(value) || Object.getPrototypeOf(value) === Object.prototype)) {
+                Object.keys(value).forEach(function (key) { value[key] = bfCleanProps(value[key], depth + 1); });
+            }
+            return value;
+        }
         posthog.init('phc_vcMhXo3ENA9N3W7hU7sPZvvvMbtojcG38uk4rMGPPwmD', {
             api_host: 'https://t.puertoricobeachfinder.com',
             person_profiles: 'identified_only',
             autocapture: true,
             capture_pageview: true,
             capture_pageleave: true,
+            before_send: function (event) {
+                // Replay data has its own hook below and is too large to walk.
+                if (event && event.event !== '$snapshot') {
+                    [event.properties, event.$set, event.$set_once].forEach(function (props) { bfCleanProps(props, 0); });
+                }
+                return event;
+            },
             session_recording: {
                 maskAllInputs: true,
+                maskCapturedNetworkRequestFn: function (request) {
+                    if (request && request.name) request.name = window.bfCleanUrl(request.name);
+                    return request;
+                },
                 maskTextSelector: '[data-ph-mask]'
             }
         })
@@ -312,7 +335,7 @@ if ($bodyVariant === 'collection-light') {
                 var url = new URL(location.href);
                 ['token', 'code', 'state', 'redirect', 'email', 'ref'].forEach(function (key) { url.searchParams.delete(key); });
                 url.hash = '';
-                return url.toString();
+                return window.bfCleanUrl(url.toString());
             })()<?php if ($gaUserId !== ''): ?>,
             user_id: '<?= h($gaUserId) ?>'<?php endif; ?>
         });
@@ -358,15 +381,15 @@ if ($bodyVariant === 'collection-light') {
     <?php endif; ?>
 
     <!-- Preload critical CSS -->
-    <link rel="preload" href="/assets/css/tailwind.min.css?v=4.1" as="style">
-    <link rel="preload" href="/assets/css/styles.css?v=5.7" as="style">
+    <link rel="preload" href="/assets/css/tailwind.min.css?v=4.2" as="style">
+    <link rel="preload" href="/assets/css/styles.css?v=5.8" as="style">
 
     <!-- DM Sans + DM Serif Display Fonts - loaded asynchronously to avoid render blocking -->
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" as="style" data-lazy-style>
     <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"></noscript>
 
     <!-- Tailwind CSS (local build - no render-blocking JS) -->
-    <link rel="stylesheet" href="/assets/css/tailwind.min.css?v=4.1">
+    <link rel="stylesheet" href="/assets/css/tailwind.min.css?v=4.2">
 
     <?php if (!isset($skipMapCSS) || !$skipMapCSS): ?>
     <!-- MapLibre GL CSS - loaded asynchronously to avoid render blocking -->
@@ -388,9 +411,10 @@ if ($bodyVariant === 'collection-light') {
 
     <!-- CSP event delegation (must load before page scripts) -->
     <script src="/assets/js/csp-bindings.js" <?= cspNonceAttr() ?>></script>
+    <script src="/assets/js/beach-shelf.js?v=2" <?= cspNonceAttr() ?>></script>
 
     <!-- Custom styles -->
-    <link rel="stylesheet" href="/assets/css/styles.css?v=5.7">
+    <link rel="stylesheet" href="/assets/css/styles.css?v=5.8">
 
     <?php if (!empty($redesignLayout)): ?>
     <!-- Redesign v2 (tropical) fonts + standalone stylesheet.
@@ -411,7 +435,7 @@ if ($bodyVariant === 'collection-light') {
     ?>
     <link rel="preload" href="<?= h(redesignFontsUrl($rdDesign['font'], $rdEditorMode)) ?>" as="style" data-lazy-style>
     <noscript><link href="<?= h(redesignFontsUrl($rdDesign['font'], $rdEditorMode)) ?>" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="/assets/css/redesign.css?v=86">
+    <link rel="stylesheet" href="/assets/css/redesign.css?v=87">
     <?php endif; ?>
 
     <!-- Deferred scripts (non-blocking) -->

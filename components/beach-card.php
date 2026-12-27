@@ -10,6 +10,8 @@
  */
 
 require_once __DIR__ . '/../inc/helpers.php';
+require_once __DIR__ . '/../inc/beach_facts.php';
+require_once __DIR__ . '/../inc/discovery.php';
 require_once __DIR__ . '/../inc/constants.php';
 if (!function_exists('__')) {
     require_once __DIR__ . '/../inc/i18n.php';
@@ -62,6 +64,10 @@ $beachUrl = function_exists('routeUrl')
     ? routeUrl('beach_detail', $_cardLang, ['slug' => $slug])
     : '/beach/' . $slug;
 
+$arrival = beachArrival($beach, $_cardLang);
+$cardAccess = beachCrossingLabel($beach);
+$saveLabels = 'data-label-save="' . h(__('discovery.save', ['name' => $name])) . '" data-label-saved="' . h(__('discovery.saved', ['name' => $name])) . '"';
+
 // Get WebP version if available
 $webpImage = getWebPImage($coverImage);
 
@@ -111,9 +117,9 @@ if (!empty($redesignLayout)) {
             <?php else: ?>
             <button class="rd-fav"
                     type="button"
-                    data-action-stop data-action="showSignupPrompt" data-action-args='["favorites"]'
-                    aria-label="<?= h($cardT('beach.sign_in_to_save', 'Sign in to save this beach')) ?>"
-                    title="<?= h($cardT('beach.sign_in_to_save', 'Sign in to save this beach')) ?>">♡</button>
+                    data-bf-save="<?= h($beachId) ?>" <?= $saveLabels ?>
+                    aria-label="<?= h(__('discovery.save', ['name' => $name])) ?>"
+                    aria-pressed="false">♡</button>
             <?php endif; ?>
             <span class="rd-card-chip"><?= h($primaryTag) ?></span>
         </div>
@@ -134,6 +140,9 @@ if (!empty($redesignLayout)) {
             <?php if ($ratingText !== ''): ?>
             <span>★ <?= h($ratingText) ?><?php if ($googleReviewCount): ?> <em>(<?= number_format((int)$googleReviewCount) ?>)</em><?php endif; ?></span>
             <?php endif; ?>
+            <?php if ($cardAccess !== ''): ?>
+            <span><?= h($cardAccess) ?></span>
+            <?php endif; ?>
             <?php foreach (array_slice($tags, 1, 2) as $tag): ?>
             <span><?= h(getTagLabel($tag)) ?></span>
             <?php endforeach; ?>
@@ -150,16 +159,15 @@ if (!empty($redesignLayout)) {
                     data-bf-source="card-drawer">
                 <?= h($cardT('beach.details', 'Details')) ?>
             </button>
-            <a href="<?= h(getDirectionsUrl($beach)) ?>"
-               target="_blank"
-               rel="noopener noreferrer"
+            <a href="<?= h($arrival['url']) ?>"
+               <?php if ($arrival['external']): ?>target="_blank" rel="noopener noreferrer"<?php endif; ?>
                data-action-stop data-action="noop" data-on="click"
-               data-bf-track="directions"
+               data-bf-track="<?= $arrival['external'] ? 'directions' : 'A1_list_to_detail_click' ?>"
                data-bf-beach-id="<?= h($beachId) ?>"
                data-bf-beach-slug="<?= h($slug) ?>"
                data-bf-municipality="<?= h($municipality) ?>"
                data-bf-source="card">
-                <?= h($cardT('beach.directions', 'Directions')) ?>
+                <?= h($arrival['label']) ?>
             </a>
             <button type="button"
                     data-action-stop data-action="shareBeach" data-action-args='["<?= h($slug) ?>","<?= h(addslashes($name)) ?>"]'
@@ -224,10 +232,11 @@ if (!empty($redesignLayout)) {
                 <i data-lucide="heart" class="w-4 h-4 <?= $isFavorite ? 'text-red-400 fill-red-400' : 'text-white/80' ?>" aria-hidden="true"></i>
             </button>
             <?php else: ?>
-            <button class="favorite-btn w-9 h-9 flex items-center justify-center rounded-full bg-black/40 backdrop-blur-sm border border-white/20 hover:bg-black/60 transition-colors"
-                    data-action-stop data-action="showSignupPrompt" data-action-args='["favorites"]'
-                    aria-label="<?= h($cardT('beach.sign_in_to_save', 'Sign in to save this beach')) ?>"
-                    title="<?= h($cardT('beach.sign_in_to_save', 'Sign in to save this beach')) ?>">
+            <button type="button"
+                    class="favorite-btn w-9 h-9 flex items-center justify-center rounded-full bg-black/40 backdrop-blur-sm border border-white/20 hover:bg-black/60 transition-colors"
+                    data-bf-save="<?= h($beach['id'] ?? '') ?>" <?= $saveLabels ?>
+                    aria-label="<?= h(__('discovery.save', ['name' => $name])) ?>"
+                    aria-pressed="false">
                 <i data-lucide="heart" class="w-4 h-4 text-white/50" aria-hidden="true"></i>
             </button>
             <?php endif; ?>
@@ -291,19 +300,18 @@ if (!empty($redesignLayout)) {
                 <span><?= h($cardT('beach.details', 'Details')) ?></span>
             </button>
             <div class="flex gap-2">
-                <a href="<?= h(getDirectionsUrl($beach)) ?>"
-                   target="_blank"
-                   rel="noopener noreferrer"
+                <a href="<?= h($arrival['url']) ?>"
+                   <?php if ($arrival['external']): ?>target="_blank" rel="noopener noreferrer"<?php endif; ?>
                    data-action-stop data-action="noop" data-on="click"
-                   data-bf-track="directions"
+                   data-bf-track="<?= $arrival['external'] ? 'directions' : 'A1_list_to_detail_click' ?>"
                    data-bf-beach-id="<?= h($beach['id']) ?>"
                    data-bf-beach-slug="<?= h($slug) ?>"
                    data-bf-municipality="<?= h($municipality) ?>"
                    data-bf-source="card"
                    class="flex-1 flex items-center justify-center gap-1.5 bg-warm-100 hover:bg-warm-200 text-warm-700 text-sm font-medium h-10 px-3 rounded-lg transition-colors border border-warm-200"
-                   aria-label="<?= h($cardT('beach.directions', 'Directions')) ?> <?= h($name) ?>">
+                   aria-label="<?= h($arrival['label']) ?>: <?= h($name) ?>">
                     <i data-lucide="compass" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
-                    <span><?= h($cardT('beach.directions', 'Directions')) ?></span>
+                    <span><?= h($arrival['label']) ?></span>
                 </a>
                 <button type="button"
                         data-action-stop data-action="shareBeach" data-action-args='["<?= h($slug) ?>","<?= h(addslashes($name)) ?>"]'

@@ -51,6 +51,7 @@ $criticalPaths = [
     '/es/playas-en-vieques',
     '/quiz',
     '/compare',
+    '/beach-day',
     '/login',
     '/privacy',
     '/terms',
@@ -58,6 +59,7 @@ $criticalPaths = [
     '/es/mejores-playas',
     '/es/guias/',
     '/es/quiz-playa',
+    '/es/dia-de-playa',
 ];
 
 $sitemap = httpGet($baseUrl . '/sitemap.xml');

@@ -111,6 +111,13 @@ $extendedSections = query("
     ORDER BY display_order ASC
 ", [':id' => $beach['id']]);
 
+// Correct stored copy once, before any of it reaches the page, its metadata or
+// its JSON-LD: lifeguard claims have to match the record (inc/beach_facts.php).
+$extendedSections = beachReconcileSections($beach, $extendedSections ?: []);
+$beach = beachReconcileCopy($beach);
+$arrival = beachArrival($beach, $lang);
+$getting = beachGettingThere($beach, $lang);
+
 // Fetch user reviews
 $reviews = query("
     SELECT
@@ -196,8 +203,7 @@ $extraHead .= breadcrumbSchema([
 // BEFORE the schema is built so JSON-LD always matches the visible FAQ:
 // parking questions on boat/kayak-only beaches (there is no parking on a
 // cay), and best-time questions the glance card already answers.
-$faqAccess = strtolower((string) ($beach['access_label'] ?? ''));
-$faqIsBoat = str_contains($faqAccess, 'boat') || str_contains($faqAccess, 'kayak');
+$faqIsBoat = beachAccessProfile($beach)['boat_only'];
 $faqBestTime = trim((string) ($beach['best_time'] ?? ''));
 $faqs = array_values(array_filter(generateBeachFAQs($beach), function ($f) use ($faqIsBoat, $faqBestTime) {
     $q = strtolower((string) ($f['question'] ?? ''));
@@ -285,7 +291,9 @@ if ($redesignLayout) {
 
             <div id="section-overview" class="scroll-mt-[120px]">
                 <?php include APP_ROOT . "/components/beach/at-a-glance.php"; ?>
+                <?php $planBeach = $beach; include APP_ROOT . '/components/beach/plan-actions.php'; ?>
             </div>
+            <?php include APP_ROOT . '/components/beach/getting-there.php'; ?>
             <!-- Mobile Weather Strip (hidden on desktop) -->
             <div class="lg:hidden weather-strip"
                  data-lat="<?= h($beach['lat']) ?>" data-lng="<?= h($beach['lng']) ?>">
